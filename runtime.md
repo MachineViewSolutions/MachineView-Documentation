@@ -1,0 +1,131 @@
+# Runtime operation
+
+This topic is for operators and for those who set up operator stations. It describes what you see and do in Run mode.
+
+## Opening the runtime
+
+- Open the server address in a browser, for example `https://mv-server:5001`. The startup project's Main screen
+  opens.
+- Or open a project or screen directly: `/run/Line1`, or `/run/Line1/Boiler`.
+- From the designer, select **Run** (administrators).
+
+Bookmark the address you need, or set the browser to open it at startup (see [Operator stations](#operator-stations)).
+
+## The screen
+
+| Area | Contents |
+|---|---|
+| Menu bar | **MachineView**, **Navigation**, **Reports** (when the project has reports), **Theme**, **Pan**, the project name, **Design** (administrators), the user, **Login** / **Logout**, **Full screen** |
+| Screen | The diagram, scaled to fill the window |
+| Overlay (top right) | **Home** (back to the Main screen), on screens other than the Main one |
+| Status bar | The server connection |
+
+The screen scales to any window size and keeps its proportions. The layout spreads across wider screens. Resizing
+the window, or going full screen, re-fits the screen.
+
+## Viewing and operating
+
+By default, anyone can **view** screens without signing in: values, alarms, trends and navigation work, and the menu
+bar shows **View only**. To **operate**, you must sign in with **Login**:
+
+| Needs a sign-in | Examples |
+|---|---|
+| Writing values | Buttons, switches, sliders, numeric and text inputs, touch actions |
+| Acknowledging alarms | Acknowledge buttons and the banner's acknowledge icons |
+| Recipes | Save Edits and Download |
+| Reports | The Reports menu |
+
+When you are not signed in, a write shows *Sign in to operate*, and the control returns to the tag's value. Your
+access level then decides which screens and controls you may use (see [Users and security](security.html)). An
+administrator can switch view-only access off, so that the runtime needs a sign-in for everything.
+
+## Navigation
+
+- **Navigation** menu: every screen marked as a navigation diagram, in folders. The current screen is checked.
+  Screens above your access level are greyed out with a lock.
+- **Navigation buttons** on the screens open other screens or popups.
+- **Previous** buttons go back to the screen shown before.
+- **Home** (top right) returns to the Main screen.
+- Clicking equipment may open a faceplate popup, if the project is set up that way.
+
+**Popups** open on top of the screen. Close a popup with the **×** at its top right.
+Several popups can be open at once.
+
+## Using controls
+
+| Control | How to use it |
+|---|---|
+| **Pushbutton / Button** | *Momentary*: active while you hold it. *Maintained*: each click switches it on or off. |
+| **Selector switch** | Click the left, center or right part to turn it to that position |
+| **Switch** | Click to switch on or off |
+| **Slider** | Drag the thumb; the value is written when you release it |
+| **Numeric Input** | Type a value, or use the arrows. The value is limited to the control's range. |
+| **Text Input** | Type, then press <kbd>Enter</kbd> or leave the box to write; <kbd>Esc</kbd> cancels |
+| **Touch areas** | Some objects act as buttons or open popups when clicked |
+
+If a control needs a higher access level than yours, you see *Access denied - Changing this needs access level N or
+higher*, and nothing is written.
+
+### Virtual keyboard
+
+On screens set up for touch panels, an on-screen keyboard opens when you tap a text or number box.
+
+## Alarms
+
+The **Alarm Banner** lists the alarms:
+
+- **Red, blinking**: active and not acknowledged. **Red**: active and acknowledged. **Amber**: back to normal, but not
+  acknowledged.
+- Click a row to select it. Then select **Acknowledge** (in the banner's top bar, or an Acknowledge button) to
+  acknowledge it, or **Acknowledge All** to acknowledge every alarm the banner shows.
+- **Filter** narrows the list, for example to one class or to high priorities. **Reset Filter** goes back to the
+  default.
+- **Alarm Up** / **Alarm Down** buttons move the selection on touch screens.
+- New alarms may be announced by speech or a sound. Click the page once after it opens, so the browser allows sound.
+
+## Trends
+
+- <kbd>Ctrl</kbd>+drag across a trend to zoom into that time range; <kbd>Ctrl</kbd>+click to zoom in 2×.
+- Trend buttons move the view up, down, left and right; **Pause** freezes the trend.
+- **Reset** returns to the normal moving view.
+- In the trend's top bar, *Show last [n] [unit]* changes the time span for this screen.
+
+## Recipes
+
+1. Select the recipe in the **Recipe Selection**.
+2. Check the values in the **Recipe Table**. The *live* column shows the controller's current values.
+3. Change values if needed (values outside their range turn red).
+4. Select **Download** and confirm, to write the values to the controller.
+5. **Save Edits** keeps your changes in the recipe. **Upload** copies the controller's current values into the table.
+
+## Reports
+
+**Reports** in the menu bar lists the project's reports. **View now** makes a PDF with the latest values. The saved
+PDFs of each report are listed below it. PDFs open in a new browser tab.
+
+## Pan, zoom and full screen
+
+- **Pan**: when on, drag the screen to move it and use the mouse wheel to zoom. Turn it off to fit the screen to the
+  window again.
+- **Full screen** (top right) hides the browser bars, for a cleaner operator display. Press <kbd>Esc</kbd> or <kbd>F11</kbd> to leave.
+- **Theme**: Light or Dark.
+
+## Connection
+
+The status bar shows the connection to the server. If the connection drops, the screen reconnects by itself, and
+values flow again. With [redundancy](redundancy.html), the screen moves to the active server by itself, after a
+*Switching to the active server* notice.
+
+!!! warning
+    When values stop updating or the connection is lost, the last values on the screen may be out of date. Follow
+    your site's procedures; do not operate equipment on stale values.
+
+## Operator stations
+
+For a dedicated operator PC or panel:
+
+- Start the browser in **kiosk / app mode** on the runtime address, for example
+  `chrome --kiosk --autoplay-policy=no-user-gesture-required https://mv-server:5001/run/Line1`.
+- Set the screen resolution to the one the screens were designed for, if possible.
+- Turn on the diagrams' **Virtual keyboard** for touch panels without a keyboard.
+- Give each operator their own user account, so that the event log shows who did what.

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communication drivers | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html" aria-current="page">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
+<article><h1 id="communication-drivers">Communication drivers</h1>
+<p>A <em>driver</em> is a connection from MachineView to one PLC or device. Each device tag names the driver it is read through.
+All drivers run in the hub (MachineView.HubService). No OPC server or gateway is needed between MachineView and the
+PLC.</p>
+<h2 id="supported-protocols">Supported protocols</h2>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Brand</th>
+<th>Example address</th>
+<th>Browse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allen-Bradley ControlLogix / CompactLogix (CIP)</td>
+<td>Allen-Bradley</td>
+<td><code>Program:MainProgram.Speed</code>, <code>Motor1.Speed</code>, <code>Status.5</code> (bit), <code>Data[3]</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Allen-Bradley SLC / MicroLogix / PLC-5 (PCCC)</td>
+<td>Allen-Bradley</td>
+<td><code>N7:0</code>, <code>F8:2</code>, <code>B3:0/5</code> (bit)</td>
+<td></td>
+</tr>
+<tr>
+<td>Allen-Bradley CSP (port 2222)</td>
+<td>Allen-Bradley</td>
+<td><code>N7:0</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Modbus TCP</td>
+<td>Modbus</td>
+<td><code>40001</code> (holding register), <code>30001</code> (input register), <code>00001</code> (coil), <code>10001</code> (discrete input), <code>40010.3</code> (bit of a register)</td>
+<td></td>
+</tr>
+<tr>
+<td>Siemens S7 (S7-200 / 300 / 400 / 1200 / 1500)</td>
+<td>Siemens</td>
+<td><code>DB1.DBW0</code>, <code>DB1.DBD4</code>, <code>DB1.DBX0.0</code>, <code>M10.0</code>, <code>I0.0</code>, <code>Q0.1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Siemens S7 Plus (S7-1200 / 1500)</td>
+<td>Siemens</td>
+<td>Symbolic, picked with Browse</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Mitsubishi MELSEC MC (Q / L series)</td>
+<td>Mitsubishi</td>
+<td><code>D100</code>, <code>M10</code>, <code>D100.3</code> (bit of a word)</td>
+<td></td>
+</tr>
+<tr>
+<td>Mitsubishi MELSEC MC (iQ-R series)</td>
+<td>Mitsubishi</td>
+<td><code>D100</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Mitsubishi (CIP)</td>
+<td>Mitsubishi</td>
+<td>Controller tag names</td>
+<td></td>
+</tr>
+<tr>
+<td>Omron FINS/TCP</td>
+<td>Omron</td>
+<td><code>D100</code>, <code>W100</code>, <code>H100</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Omron NJ / NX (CIP)</td>
+<td>Omron</td>
+<td>Variable names</td>
+<td></td>
+</tr>
+<tr>
+<td>Keyence KV (MC protocol)</td>
+<td>Keyence</td>
+<td><code>DM100</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GE SRTP</td>
+<td>GE / Emerson</td>
+<td><code>R1</code>, <code>%R100</code>, <code>%AI1</code>, <code>%AQ1</code>, <code>%M10.3</code> (bit)</td>
+<td></td>
+</tr>
+<tr>
+<td>LS Electric XGT (FEnet)</td>
+<td>LS Electric</td>
+<td>The XGT device notation of the PLC</td>
+<td></td>
+</tr>
+<tr>
+<td>Beckhoff TwinCAT ADS</td>
+<td>Beckhoff</td>
+<td><code>MAIN.Speed</code>, <code>GVL.Motor.Running</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>JTEKT TOYOPUC</td>
+<td>JTEKT</td>
+<td>The TOYOPUC device notation of the PLC</td>
+<td></td>
+</tr>
+<tr>
+<td>OPC UA Client</td>
+<td>OPC UA</td>
+<td><code>ns=2;s=MotorSpeed</code>, <code>ns=3;i=1001</code></td>
+<td></td>
+</tr>
+<tr>
+<td>MQTT Client</td>
+<td>MQTT</td>
+<td><code>plant/motor/speed</code> (a topic on an external broker)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sparkplug B Edge Node</td>
+<td>MQTT / Sparkplug B</td>
+<td><code>Motor/Speed</code> (a metric of this node)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sparkplug B Device</td>
+<td>MQTT / Sparkplug B</td>
+<td><code>Motor/Speed</code> (a metric of this device)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sparkplug B Primary Host</td>
+<td>MQTT / Sparkplug B</td>
+<td><code>Plant/Edge/Device:Motor/Speed</code>, <code>Plant/Edge:Motor/Speed</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Protocol</strong> list in the driver dialog is the authority: it shows every protocol your installation provides.
+The address syntax follows the PLC maker's own notation. Check your PLC's documentation for the memory areas and data
+types it supports.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For devices that can publish MQTT themselves, you may not need a driver at all. Turn on the project's
+<a href="mqtt.html">MQTT broker</a> and point the devices at MachineView; then create <strong>MQTT tags</strong>.</p>
+</div>
+<h2 id="adding-a-driver">Adding a driver</h2>
+<ol>
+<li>Right-click <strong>Drivers</strong> → <strong>Add New Driver...</strong>, or open <strong>Drivers</strong> and select <strong>Add Driver</strong>.</li>
+<li>
+<p>Fill in the dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Unique in the project. Tags refer to the driver by this name in imports and exports.</td>
+</tr>
+<tr>
+<td><strong>Poll rate (ms)</strong></td>
+<td>The fastest rate at which any tag of this driver is read (minimum 10 ms, default 1000). Tags may be read slower when nothing needs them faster.</td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>A disabled driver is not connected; its tags have no values.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>Protocol</strong></td>
+<td>The protocol (see above)</td>
+</tr>
+<tr>
+<td><strong>Connection</strong></td>
+<td>The protocol's connection fields: IP address or host, port, slot, station, rack, PLC model, broker settings and so on. Required fields are marked *, and defaults are shown.</td>
+</tr>
+<tr>
+<td><strong>Advanced settings</strong></td>
+<td>Optional protocol settings, such as timeouts and block-read gap limits. Leave a field blank to use the driver's default.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Test Connection</strong>. MachineView connects (up to 10 seconds), disconnects and shows the result. This does not
+   read any tags.</p>
+</li>
+<li>Select <strong>Save</strong>. The hub starts the driver within a moment.</li>
+</ol>
+<p>The Drivers list shows each driver's name, protocol, connection, poll rate, enabled state and how many tags use it.
+Use <strong>Edit</strong> (or double-click), <strong>Duplicate</strong> and <strong>Delete</strong>. A driver that tags use cannot be deleted. Move or delete
+its tags first.</p>
+<h3 id="common-connection-fields">Common connection fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP address / host</td>
+<td>The PLC's Ethernet address</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>Leave the default unless the device uses another port (EtherNet/IP 44818, Modbus 502, S7 102, ADS 48898, FINS 9600, XGT 2004, OPC UA 4840, MQTT 1883)</td>
+</tr>
+<tr>
+<td>Slot / path</td>
+<td>Logix: the controller's slot in the chassis (often 0)</td>
+</tr>
+<tr>
+<td>Rack / slot, PLC model</td>
+<td>Siemens S7: rack and slot of the CPU, and the CPU family</td>
+</tr>
+<tr>
+<td>Station / unit id</td>
+<td>Modbus unit id; network and station numbers for Melsec, FINS and others</td>
+</tr>
+<tr>
+<td>AMS Net Id</td>
+<td>TwinCAT: the target's AMS Net Id (for example <code>5.12.34.56.1.1</code>) and port (851 for the first PLC runtime)</td>
+</tr>
+<tr>
+<td>Endpoint, security</td>
+<td>OPC UA: server address, endpoint path, user name and password</td>
+</tr>
+<tr>
+<td>Broker, client id, topics</td>
+<td>MQTT and Sparkplug: the broker's address and credentials, group / node / device ids</td>
+</tr>
+</tbody>
+</table>
+<h2 id="browsing-plc-tags">Browsing PLC tags</h2>
+<p>For <strong>Allen-Bradley Logix (CIP)</strong>, <strong>Beckhoff TwinCAT ADS</strong> and <strong>Siemens S7 Plus</strong> drivers, the tag dialog has a
+<strong>Browse</strong> button next to <strong>Address</strong>. It connects to the controller and reads its tag tree:</p>
+<ul>
+<li>Select a single value and select <strong>OK</strong> (or double-click it). The address and data type are filled in, and the
+  tag is named by its path (<code>Pump1.RunCommand</code> → <code>Pump1_RunCommand</code>; <code>Line.Motors[2].Speed</code> → <code>Line_Motors_2_Speed</code>).</li>
+<li>Select a <strong>structure (UDT)</strong> or an <strong>array</strong> and select <strong>OK</strong> to add all its members as tags. MachineView first
+  shows how many tags and folders it will create and how many members it will skip. It then creates a tag folder named
+  after the structure, a tag for every member and sub folders for nested structures. At most 5000 tags are added at a
+  time.</li>
+</ul>
+<p>See <a href="tags.html#browsing-and-structures">Data tags</a>.</p>
+<h2 id="how-tags-are-read">How tags are read</h2>
+<ul>
+<li>The hub reads only the tags that something needs right now: open screens, alarms, logging, expressions, e-mail
+  alerts, reports, OPC UA clients. A tag nobody needs is read for 10 seconds more and then dropped.</li>
+<li>Each tag is read at the fastest rate any user asked for, rounded down to a scan class (100, 250, 500, 1000, 2000,
+  5000 ms ...), never faster than the driver's poll rate. Screens ask for 500 ms, alarms for 1000 ms, and logging for
+  its interval.</li>
+<li>Tags are read in batches: many tags per request where the protocol allows, and neighbouring addresses as one block.
+  One bad address fails only its own tag.</li>
+<li>A driver uses one connection per 1000 tags, plus one more when a connection cannot keep up, up to 2 connections per
+  device. Many PLCs accept only a few connections, so keep these limits low (see
+  <a href="architecture.html#settings-appsettingsjson">System architecture</a>).</li>
+<li>When a connection is lost, its tags get bad quality, and the hub reconnects with a growing delay of 1 to 30 seconds.</li>
+</ul>
+<h2 id="writing">Writing</h2>
+<p>Writes come from screen controls, recipes, expressions and OPC UA clients. A write is queued on the connection that
+reads the tag, done between reads, and read back at once. If no connection reads the tag, the driver is opened just
+for the write. Scaled tags are converted back from engineering units to raw values before the write.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Writes go straight to the PLC. Make sure the PLC program accepts and checks values written from the HMI, and
+protect important controls with <a href="security.html#control-security">node security</a>.</p>
+</div>
+<h2 id="commissioning-a-driver">Commissioning a driver</h2>
+<ol>
+<li>Start with a few read-only tags and a moderate poll rate (500–1000 ms).</li>
+<li>Open a test screen with those tags, or check them in <strong>Diagnostics → Runtime</strong>.</li>
+<li>Compare the values with the PLC programming software.</li>
+<li>Check <strong>Diagnostics → Runtime</strong> for the driver: connections, tags, scan times, overruns, failures and the last
+   error. Overruns mean the device cannot keep up with the requested rates: raise the poll rate, or reduce the number of
+   fast tags.</li>
+<li>Only then add write controls, and test each write with the process in a safe state.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not sure where to start</td>
+<td>Ask the <strong>Diagnostic Assistant</strong> <em>why is <driver> not connecting?</em> It checks the driver and tests its port from the server.</td>
+</tr>
+<tr>
+<td><strong>Test Connection</strong> fails</td>
+<td>IP address, port, slot / rack, firewall, that the PLC allows the protocol (for example PUT/GET for S7, or the ADS route for TwinCAT)</td>
+</tr>
+<tr>
+<td>Connects, but a tag has no value</td>
+<td>The address syntax and the data type; the tag exists in the PLC; for S7, optimized block access is off for absolute addresses</td>
+</tr>
+<tr>
+<td>Values freeze</td>
+<td><strong>Diagnostics → Runtime</strong>: connection errors, overruns. <strong>Diagnostics → Service Logs</strong> for the HubService.</td>
+</tr>
+<tr>
+<td>Writes do nothing</td>
+<td>The PLC overwrites the value every scan; the tag is read-only in the PLC; the operator lacks the access level</td>
+</tr>
+<tr>
+<td>Many tags are slow</td>
+<td>Fewer fast tags, a higher poll rate, addresses grouped close together</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="troubleshooting.html">Troubleshooting</a>.</p></article>
+<nav class="pager"><a class="prev" href="git.html"><span>Previous</span>Git and GitHub</a><a class="next" href="tags.html"><span>Next</span>Data tags</a></nav>
+<footer><span>MachineView Help</span><a href="drivers.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#supported-protocols">Supported protocols</a><a href="#adding-a-driver">Adding a driver</a><a href="#browsing-plc-tags">Browsing PLC tags</a><a href="#how-tags-are-read">How tags are read</a><a href="#writing">Writing</a><a href="#commissioning-a-driver">Commissioning a driver</a><a href="#troubleshooting">Troubleshooting</a></nav>
+</div></body></html>

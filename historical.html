@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical data and trends | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html" aria-current="page">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
+<article><h1 id="historical-data-and-trends">Historical data and trends</h1>
+<p>The historian records tag values over time. You choose which tags to log and how. The HistoricalService writes the
+values to monthly databases in the project folder. Trends, reports and the Data view read them back.</p>
+<h2 id="logging-a-tag">Logging a tag</h2>
+<ol>
+<li>Right-click <strong>Historical</strong> → <strong>Add New Logged Tag...</strong>, or open <strong>Historical → Logged tags</strong> and select <strong>Log Tag</strong>.</li>
+<li>
+<p>Fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tag</strong></td>
+<td>The tag to log. Each tag can be logged once.</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td><strong>Periodic</strong> or <strong>On change</strong> (see below)</td>
+</tr>
+<tr>
+<td><strong>Interval (ms)</strong> / <strong>Check every (ms)</strong></td>
+<td>Periodic: how often a value is stored. On change: how often the value is checked. Minimum 100 ms.</td>
+</tr>
+<tr>
+<td><strong>Deadband</strong></td>
+<td>On change: a new value is stored only when it has moved more than this since the last stored value. 0 stores every change.</td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Stops and starts logging without losing the settings</td>
+</tr>
+<tr>
+<td><strong>Keep data for</strong></td>
+<td>Retention: <em>N</em> days, weeks or months, or 0 to keep the data for ever</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Save</strong>. Logging starts within a moment.</p>
+</li>
+</ol>
+<p>The Logged tags list shows each tag with its mode, interval, deadband, enabled state and the <strong>Keep</strong> column. Use
+<strong>Edit</strong> and <strong>Stop Logging</strong>. Stopping logging keeps the data already logged.</p>
+<h3 id="periodic-or-on-change">Periodic or On change?</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Stores</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Periodic</strong></td>
+<td>The latest value every interval, changed or not</td>
+<td>Values you want at regular times, for example for reports and averages</td>
+</tr>
+<tr>
+<td><strong>On change</strong></td>
+<td>A value when it has changed by more than the deadband (checked every interval)</td>
+<td>Most analog values, states and counters; this saves a lot of space when values are steady</td>
+</tr>
+</tbody>
+</table>
+<p>Example: a tank level logged <em>On change</em> every 1000 ms with deadband 0.2 stores a value only when the level moves by
+more than 0.2 %, and at most once a second.</p>
+<h2 id="viewing-logged-data">Viewing logged data</h2>
+<p>Open <strong>Historical → Data</strong> (or select <strong>View data</strong>). Pick a <strong>tag</strong> and a <strong>time range</strong>, then <strong>Load</strong>. A chart and
+a grid of samples (Time, Value, Text, Quality) are shown.</p>
+<h2 id="deleting-data">Deleting data</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Deletes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delete range</strong></td>
+<td>The selected tag's samples in the chosen time range</td>
+</tr>
+<tr>
+<td><strong>Delete older months</strong></td>
+<td>Whole month files older than the number of months you enter, for every tag</td>
+</tr>
+</tbody>
+</table>
+<p>You are asked to confirm. Deleted data cannot be restored, except from a <a href="projects.html#backup-and-restore">backup</a>.</p>
+<h2 id="retention-and-compression">Retention and compression</h2>
+<p>MachineView keeps the historian small without any maintenance:</p>
+<ul>
+<li><strong>Compression.</strong> Samples older than 2 hours are packed into compressed hourly blocks per tag. Each block also stores
+  the count, minimum, maximum and average for the hour. A slowly changing value typically takes about a tenth of the
+  space after compression. Reading is the same before and after compression.</li>
+<li><strong>Retention.</strong> Once an hour, each tag's data older than its <strong>Keep data for</strong> limit is deleted, and month files that
+  are left empty are removed.</li>
+<li><strong>Files.</strong> Each month is a separate file, <code>Historical\History_yyyy-MM.db</code>, in the project folder. A finished month's
+  file shrinks when it is fully compressed.</li>
+</ul>
+<p>The compression age can be changed with <code>Historical:KeepUncompressedHours</code> in the HistoricalService's settings (see
+<a href="architecture.html#settings-appsettingsjson">System architecture</a>).</p>
+<h3 id="estimating-storage">Estimating storage</h3>
+<p>A rough guide to the amount of data: 100 tags logged periodically every second store about 8.6 million samples a
+day, while the same tags logged <em>On change</em> store only their real changes. Use <em>On change</em> with a
+sensible deadband, and the longest interval that still shows what you need.</p>
+<h2 id="trends-on-screens">Trends on screens</h2>
+<h3 id="live-trend">Live Trend</h3>
+<p><strong>Toolbox → Trends → Live Trend</strong> draws one or more tags as moving lines.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tag</strong></td>
+<td>The tag to draw</td>
+</tr>
+<tr>
+<td><strong>Series name</strong></td>
+<td>The name shown for the line</td>
+</tr>
+<tr>
+<td><strong>Value axis minimum</strong> / <strong>maximum</strong></td>
+<td>Fixed axis range (empty = automatic)</td>
+</tr>
+<tr>
+<td><strong>Time span</strong>, <strong>Time span unit</strong></td>
+<td>How much time is shown, for example 10 minutes</td>
+</tr>
+<tr>
+<td><strong>Line thickness (px)</strong></td>
+<td>Default 2</td>
+</tr>
+<tr>
+<td><strong>Show top bar (pause, time span)</strong></td>
+<td>Pause / Resume and <em>Show last [n] [Seconds / Minutes / Hours / Days / Weeks]</em> for the operator</td>
+</tr>
+</tbody>
+</table>
+<p>Up to 15 minutes, the trend plots values as they arrive, every second. A longer span reads the tag's logged history
+plus the newest values, so log the tags you want to show over longer spans. A trend that opens shows its full span at
+once.</p>
+<h3 id="historical-spline-column-and-stock-trends">Historical, Spline, Column and Stock trends</h3>
+<p><strong>Toolbox → Reporting</strong> has trends over logged history: <strong>Historical Trend</strong> (lines), <strong>Spline Trend</strong> (smooth lines),
+<strong>Column Trend</strong> (average per interval) and <strong>Stock Trend</strong> (open / high / low / close per interval). Set <strong>Hours
+back</strong> for the time range and <strong>Refresh every (seconds)</strong>; Column and Stock trends also have <strong>Interval per bar /
+candle (minutes)</strong>. These trends also print in <a href="reports.html">reports</a>.</p>
+<h3 id="operating-trends">Operating trends</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+drag across the trend</td>
+<td>Zoom into that time range</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+click</td>
+<td>Zoom in 2× around that point</td>
+</tr>
+<tr>
+<td><strong>Trend Up / Down</strong> buttons</td>
+<td>Move the value axis by a quarter of its range</td>
+</tr>
+<tr>
+<td><strong>Trend Left / Right</strong> buttons</td>
+<td>Move the time axis by a quarter of the window (Right stops at now)</td>
+</tr>
+<tr>
+<td><strong>Trend Pause</strong> / the top bar's Pause</td>
+<td>Stop and resume updating; a <em>Paused</em> badge is shown</td>
+</tr>
+<tr>
+<td><strong>Reset</strong></td>
+<td>Back to the normal moving view after a zoom or move</td>
+</tr>
+</tbody>
+</table>
+<p>A tag that rarely changes still draws across a zoomed or moved range, because its last value is held.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No data in the Data view</td>
+<td>The logged tag is <strong>Enabled</strong>; the tag has values (driver connected); the HistoricalService is running (Diagnostics → Service Logs)</td>
+</tr>
+<tr>
+<td>Gaps in a trend</td>
+<td>The driver was disconnected, or <em>On change</em> with a large deadband on a steady value (this is normal)</td>
+</tr>
+<tr>
+<td>A long-span Live Trend is flat or empty</td>
+<td>The tag is not logged. Log it in Historical.</td>
+</tr>
+<tr>
+<td>The disk is filling</td>
+<td>Shorter <strong>Keep data for</strong>, longer intervals, <em>On change</em> with deadband</td>
+</tr>
+</tbody>
+</table></article>
+<nav class="pager"><a class="prev" href="alarms.html"><span>Previous</span>Alarms</a><a class="next" href="reports.html"><span>Next</span>Reports</a></nav>
+<footer><span>MachineView Help</span><a href="historical.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#logging-a-tag">Logging a tag</a><a href="#viewing-logged-data">Viewing logged data</a><a href="#deleting-data">Deleting data</a><a href="#retention-and-compression">Retention and compression</a><a href="#trends-on-screens">Trends on screens</a><a href="#troubleshooting">Troubleshooting</a></nav>
+</div></body></html>

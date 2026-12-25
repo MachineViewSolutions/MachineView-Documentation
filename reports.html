@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html" aria-current="page">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
+<article><h1 id="reports">Reports</h1>
+<p>A <em>report</em> is a printable page: a shift summary, a batch record, a daily production sheet. You design it like a
+diagram, on a Letter page. MachineView makes it into a PDF with the latest values and history on request, on a
+schedule, or when a tag event happens. The PDF can then be saved, e-mailed and printed.</p>
+<h2 id="creating-a-report">Creating a report</h2>
+<ol>
+<li>Right-click <strong>Reports</strong> → <strong>Add New Report...</strong>, or open <strong>Reports</strong> and select <strong>New Report</strong>.</li>
+<li>Enter a <strong>Name</strong> and <strong>Description</strong>, and choose the <strong>Page</strong>: <em>Letter, portrait</em> (816 × 1056) or
+   <em>Letter, landscape</em>.</li>
+<li>Select <strong>Save</strong>. The page opens in the designer. It is always white, also in the Dark theme, because it shows the
+   colors it prints with.</li>
+<li>Design the page with the <strong>Reporting</strong> objects and the other Toolbox objects, then save.</li>
+</ol>
+<h2 id="what-prints">What prints</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Printed as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text</strong></td>
+<td>The text. It can use placeholders: <code>{Report}</code>, <code>{Project}</code>, <code>{Date}</code>, <code>{Time}</code>, <code>{DateTime}</code>, <code>{Trigger}</code>, as well as tag values <code>{Tag&#124;0.0}</code></td>
+</tr>
+<tr>
+<td><strong>Numeric Display</strong>, <strong>Numeric Input</strong>, <strong>Value</strong></td>
+<td>The current value</td>
+</tr>
+<tr>
+<td>Shapes, lines, <strong>Image</strong> (JPEG, PNG)</td>
+<td>As drawn</td>
+</tr>
+<tr>
+<td><strong>Historical</strong>, <strong>Spline</strong>, <strong>Live Trend</strong></td>
+<td>A line chart of the logged history over the trend's <em>Hours back</em></td>
+</tr>
+<tr>
+<td><strong>Column Trend</strong></td>
+<td>Averages per interval</td>
+</tr>
+<tr>
+<td><strong>Stock Trend</strong></td>
+<td>Open / high / low / close per interval</td>
+</tr>
+<tr>
+<td><strong>Alarm Banner</strong></td>
+<td>A table: current alarms, or the history of its hours, with its filters</td>
+</tr>
+<tr>
+<td>Other objects (symbols, buttons, gauges)</td>
+<td>Labelled outlines</td>
+</tr>
+</tbody>
+</table>
+<p>Trends and history in reports need the tags to be <a href="historical.html">logged</a>.</p>
+<h2 id="the-reports-list">The Reports list</h2>
+<p>Click <strong>Reports</strong> for the list: <strong>New Report</strong>, <strong>New Folder</strong>, <strong>Open</strong>, <strong>Preview PDF</strong>, <strong>Schedule</strong>, <strong>Run Now</strong>,
+<strong>Properties</strong>, <strong>Duplicate</strong> and <strong>Delete</strong>. Below the list are the PDFs saved for the selected report (name, made,
+size). Click one to open it.</p>
+<ul>
+<li><strong>Preview PDF</strong> opens the PDF with the latest values in a new tab. Nothing is saved or sent.</li>
+<li><strong>Run Now</strong> runs the report with its schedule's actions (save, e-mail, print) straight away.</li>
+</ul>
+<h2 id="scheduling">Scheduling</h2>
+<p><strong>Schedule</strong> (in the list, the right-click menu, or right-click on the report page) sets <strong>When</strong> the report is made
+and <strong>Then</strong> what happens to it.</p>
+<h3 id="when">When</h3>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On request only</strong></td>
+<td>Made only with Run Now / Preview PDF</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>At a date and time: once, at the start or end of every day / week / month / year, monthly or yearly on a date</td>
+</tr>
+<tr>
+<td><strong>Time of day</strong></td>
+<td>At HH:mm on the chosen weekdays</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>When a tag condition becomes true, for example <code>BatchDone = 1</code>. The rising edge counts, and the report is not made again within the set number of minutes.</td>
+</tr>
+</tbody>
+</table>
+<p>Date and time-of-day triggers use the clock of the MachineView server. The hub checks them every 15 seconds. A time
+that passes while the hub is not running is not caught up later.</p>
+<h3 id="then">Then</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save</strong></td>
+<td>Saves <code>Reports\Output\{Name}_{date_time}.pdf</code> in the project folder, and deletes saved copies older than <em>N</em> days</td>
+</tr>
+<tr>
+<td><strong>E-mail</strong></td>
+<td>Sends the PDF as an attachment through the project's <a href="email-alerts.html#smtp-settings">SMTP settings</a>. Subject and body can use the placeholders.</td>
+</tr>
+<tr>
+<td><strong>Print</strong></td>
+<td>To a network printer that prints PDF directly (<code>host</code> or <code>host:port</code>, default port 9100). Or through Windows, using the program registered to print PDFs, on a named printer or the default printer.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Printing through Windows needs a PDF program that can print (for example Adobe Reader or SumatraPDF), installed on
+the MachineView server, where the hub runs.</p>
+</div>
+<p>Every report run is written to the event log.</p>
+<h2 id="reports-in-the-runtime">Reports in the runtime</h2>
+<p>In Run mode, <strong>Reports</strong> in the menu bar (shown when the project has reports) lists the project's reports. For each
+one, operators can select <strong>View now</strong>, or open the PDFs it has saved. Signed-in users only.</p>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Put the report title, <code>{Project}</code> and <code>{DateTime}</code> in a header text, and <code>{Trigger}</code> to show why it was made.</li>
+<li>Use Column trends with a 60-minute interval for hourly production figures, and Stock trends for min / max per
+  shift.</li>
+<li>For a batch report, trigger on a <em>batch complete</em> tag and show the batch's tags with Numeric Displays.</li>
+<li>Keep <strong>Save</strong> on with a retention period, so that there is always a copy even if an e-mail fails.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="historical.html"><span>Previous</span>Historical data and trends</a><a class="next" href="recipes.html"><span>Next</span>Recipes</a></nav>
+<footer><span>MachineView Help</span><a href="reports.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-a-report">Creating a report</a><a href="#what-prints">What prints</a><a href="#the-reports-list">The Reports list</a><a href="#scheduling">Scheduling</a><a href="#reports-in-the-runtime">Reports in the runtime</a><a href="#tips">Tips</a></nav>
+</div></body></html>

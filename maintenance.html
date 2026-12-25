@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostics and maintenance | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html" aria-current="page">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
+<article><h1 id="diagnostics-and-maintenance">Diagnostics and maintenance</h1>
+<p>This topic covers the tools for checking a running system, finding things in a project, and getting support.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<p>Open <strong>System → Diagnostics</strong> in the Solution Explorer. It has three tabs.</p>
+<h3 id="service-logs">Service Logs</h3>
+<p>The daily text logs of every MachineView program: Server, HubService, AlarmService and HistoricalService.</p>
+<ul>
+<li>Filter by <strong>time range</strong> (quick choices: 1 h, Today, 7 days), <strong>service</strong>, minimum <strong>level</strong>, <strong>category</strong> and
+  <strong>text</strong>. The text search also covers error details.</li>
+<li>The newest lines are listed first, with counts of errors and warnings. Expand a line that has an exception to see
+  the details.</li>
+<li><strong>Live</strong> follows the logs every 3 seconds.</li>
+<li><strong>Export</strong> downloads the lines shown as a .txt file.</li>
+</ul>
+<p>The log files are in <code>C:\MachineView\Logs</code> (<code>MachineView-yyyyMMdd.log</code>, <code>HubService-yyyyMMdd.log</code> ...) and are kept
+for 30 days.</p>
+<p>Driver connections in the HubService log: the start of an outage is logged at once with the reason
+(<em>PLC1 (Plant1): the device did not accept the connection: Socket Exception -&gt; Connection refused (connection 1
+down)</em>), repeats once a minute, and the end with its length (<em>PLC1 (Plant1) connection 1 connected again after 42 s
+(down since 09:33:00)</em>). Ask the <a href="ai-assistant.html#timelines">Diagnostic Assistant</a> <em>when did PLC1 drop out today?</em> for a
+summary.</p>
+<h3 id="event-log">Event Log</h3>
+<p>The audit trail (<code>Events.db</code>): sign-ins, failed sign-ins, user changes, configuration changes, tag writes, alarm
+acknowledgements, recipe downloads, imports, backups, reports, e-mails and redundancy changes. Each event has its
+time, level, category, project, user and message. Filter by time, level, category, project, and text or user.</p>
+<h3 id="runtime">Runtime</h3>
+<p>The hub connection, and each running driver with its protocol, connections, tags, scan times, overruns, failures and
+last error. It refreshes every 5 seconds. Use it first when values are missing or slow.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connections</td>
+<td>Open connections to the device</td>
+</tr>
+<tr>
+<td>Tags</td>
+<td>Tags currently read</td>
+</tr>
+<tr>
+<td>Scan time</td>
+<td>How long a read cycle takes</td>
+</tr>
+<tr>
+<td>Overruns</td>
+<td>Cycles that could not keep up with the requested rate</td>
+</tr>
+<tr>
+<td>Failures, Last error</td>
+<td>Read or connection errors, and the most recent message</td>
+</tr>
+</tbody>
+</table>
+<h2 id="find-and-replace">Find and Replace</h2>
+<p><strong>Tools → Find...</strong> or <strong>Replace...</strong> opens <strong>Find and Replace</strong> at the bottom.</p>
+<ul>
+<li><strong>Find</strong> searches the project's tags (name, description, address), alarms (name, description, tag, class, group,
+  messages), diagrams (names, node names and every node property, with tag properties matched by tag name), recipes,
+  expressions and e-mail alerts. Options: match case, whole word, and which areas to search. Click a result to open
+  it. A diagram result opens the diagram with the node selected and centred.</li>
+<li><strong>Replace text</strong> changes text in node names and texts, descriptions, alarm messages and e-mail subjects and bodies.
+  Names of tags, alarms and other items are not renamed.</li>
+<li><strong>Replace tag</strong> switches every use of one tag to another: diagram nodes (trend pens and lists included), alarms,
+  recipe ingredients, expression result tags and formulas, and e-mail alerts. Historical logging is left alone.
+  Select <strong>Show uses</strong> first to see what will change.</li>
+</ul>
+<p>Replacing asks first, needs an administrator and is written to the event log. Diagrams that are open in the designer
+are changed on screen, so save them to keep the change. Closed diagrams are changed in their files.</p>
+<h2 id="cross-reference">Cross Reference</h2>
+<p><strong>Tools → Cross Reference...</strong> lists every tag with the number of places that use it. Tick <strong>Unused tags only</strong> to
+find tags nothing uses. Choose a tag to see where it is used (diagram nodes and which property, alarms, historical
+logging, recipes, expressions, e-mail alerts). Click a row to open it. Check here before deleting or renaming tags.</p>
+<h2 id="output-and-error-list">Output and Error List</h2>
+<ul>
+<li><strong>Output</strong> shows what the designer did in this session: saves, imports, report runs, replications.</li>
+<li><strong>Error List</strong> is reserved for project validation results (severity, code, description, project) and is empty in
+  this version.</li>
+</ul>
+<h2 id="email-support">Email Support</h2>
+<p><strong>Help → Email Support...</strong> opens a support e-mail:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>To</strong></td>
+<td>support@machineviewsolutions.com (fixed)</td>
+</tr>
+<tr>
+<td><strong>From</strong></td>
+<td>Your e-mail address, so support can reply</td>
+</tr>
+<tr>
+<td><strong>Subject</strong></td>
+<td><em>Support Request</em> (you may change it)</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Describe the problem: what you were doing, what happened, and what you expected</td>
+</tr>
+<tr>
+<td><strong>Attachments</strong></td>
+<td>The current log file of each MachineView program, ticked. They are sent together as <code>MachineView-Logs.zip</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Send</strong> sends the e-mail through a project's <a href="email-alerts.html#smtp-settings">SMTP settings</a> (choose the project
+under <strong>Send with</strong>). Replies go to your From address. When no project has SMTP settings, use <strong>Download logs</strong> to
+save the logs zip, and <strong>Open in mail app</strong> to start an e-mail in your own mail program with To, Subject and the
+message filled in. Then attach the zip yourself.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Include the MachineView version (<strong>Help → About MachineView</strong>), the project name, and the time the problem
+happened. Support can then find it in the logs quickly.</p>
+</div>
+<h2 id="about-machineview">About MachineView</h2>
+<p><strong>Help → About MachineView</strong> shows the version, the .NET version and the data folder.</p>
+<h2 id="routine-maintenance">Routine maintenance</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>How often</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check backups are made</td>
+<td>Weekly</td>
+<td>Project page → latest backups; <code>C:\MachineView\Backups</code></td>
+</tr>
+<tr>
+<td>Copy backups off the server</td>
+<td>Weekly</td>
+<td>Copy the zips to other storage</td>
+</tr>
+<tr>
+<td>Review warnings and errors</td>
+<td>Weekly</td>
+<td>Diagnostics → Service Logs, level <em>Warning</em></td>
+</tr>
+<tr>
+<td>Review driver health</td>
+<td>Weekly</td>
+<td>Diagnostics → Runtime: failures and overruns</td>
+</tr>
+<tr>
+<td>Review alarm load</td>
+<td>Monthly</td>
+<td>Alarm history: alarms that are often active</td>
+</tr>
+<tr>
+<td>Check disk space</td>
+<td>Monthly</td>
+<td>Historical retention; old backups</td>
+</tr>
+<tr>
+<td>Remove unused tags</td>
+<td>When needed</td>
+<td>Cross Reference → Unused tags only</td>
+</tr>
+<tr>
+<td>Record changes</td>
+<td>Every change</td>
+<td>Changelog</td>
+</tr>
+<tr>
+<td>Test redundancy failover</td>
+<td>Twice a year</td>
+<td>Planned switch-over (see <a href="redundancy.html">Redundancy</a>)</td>
+</tr>
+</tbody>
+</table></article>
+<nav class="pager"><a class="prev" href="import-export.html"><span>Previous</span>Import and export</a><a class="next" href="files.html"><span>Next</span>Files and folders reference</a></nav>
+<footer><span>MachineView Help</span><a href="maintenance.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#diagnostics">Diagnostics</a><a href="#find-and-replace">Find and Replace</a><a href="#cross-reference">Cross Reference</a><a href="#output-and-error-list">Output and Error List</a><a href="#email-support">Email Support</a><a href="#about-machineview">About MachineView</a><a href="#routine-maintenance">Routine maintenance</a></nav>
+</div></body></html>

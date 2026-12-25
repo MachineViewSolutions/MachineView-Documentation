@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designer workspace | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html" aria-current="page">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
+<article><h1 id="designer-workspace">Designer workspace</h1>
+<p>The designer is where you set up projects. Open it with <strong>Design</strong> at the top right, or go to <code>/design</code>. You need to
+be signed in. Only administrators (access level 10) can change anything; other signed-in users see the designer
+read-only.</p>
+<h2 id="layout">Layout</h2>
+<p>The default layout is:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left</td>
+<td><strong>Solution Explorer</strong>: projects and everything in them</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td><strong>Documents</strong>: diagrams, reports, section lists (Tags, Alarms ...), project pages, Users, Diagnostics</td>
+</tr>
+<tr>
+<td>Right</td>
+<td><strong>Toolbox</strong> and <strong>Properties</strong> as two tabs of one panel</td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td><strong>Output</strong>, <strong>Error List</strong>, <strong>Find and Replace</strong> and <strong>Cross Reference</strong> as tabs of one strip</td>
+</tr>
+<tr>
+<td>Top</td>
+<td>Menu bar, then the diagram toolbar</td>
+</tr>
+<tr>
+<td>Bottom edge</td>
+<td>Status bar: mouse position, the selected node, the hub connection, the startup project, the data folder</td>
+</tr>
+</tbody>
+</table>
+<p>When no document is open, the middle area shows the MachineView welcome window.</p>
+<h3 id="docking-panels">Docking panels</h3>
+<p>Every panel can be moved, docked, made a tab or floated, as in Visual Studio:</p>
+<ul>
+<li><strong>Drag a panel's tab</strong> to move it. While you drag, drop targets appear. Drop on the middle target to make it a tab
+  of that panel, or on an edge to dock it beside the panel.</li>
+<li><strong>Pin</strong> (the pin icon) a panel to keep it open, or unpin it so that it hides at the edge and slides out when you
+  point at its tab.</li>
+<li><strong>Close</strong> a panel with its ×. Reopen it from the <strong>View</strong> menu.</li>
+<li>Drag the splitters between panels to resize them.</li>
+</ul>
+<p>The layout is kept in the browser, so each computer and browser can have its own layout. Use the <strong>Window</strong> menu to
+save named layouts (see below).</p>
+<h2 id="menu-bar">Menu bar</h2>
+<h3 id="file">File</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New Project...</strong></td>
+<td>Creates a project. See <a href="projects.html#creating-a-project">Projects</a>.</td>
+</tr>
+<tr>
+<td><strong>Project Backup...</strong></td>
+<td>Saves a project as a .zip backup. See <a href="projects.html#backup-and-restore">Backup and restore</a>.</td>
+</tr>
+<tr>
+<td><strong>Project Restore...</strong></td>
+<td>Restores a project from a backup.</td>
+</tr>
+<tr>
+<td><strong>Users</strong></td>
+<td>Opens the Users page: users and access level names (administrators).</td>
+</tr>
+<tr>
+<td><strong>Start Page</strong></td>
+<td>Opens the start page.</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Leaves the designer for the startup project's runtime. When there is no startup project, it signs you out.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="view">View</h3>
+<p>Lists every panel (Toolbox, Solution Explorer, Properties, Output, Error List, Find and Replace, Cross Reference,
+Diagnostic Assistant).
+A check mark shows the panels that are open. Choose one to open it or bring it to the front.</p>
+<h3 id="tools">Tools</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tag / Alarm / Diagram / Image / Historical / Recipe / Expression / Email Alert Import / Export...</strong></td>
+<td>Exports or imports items of the section, with check boxes to pick them. See <a href="import-export.html">Import and export</a>.</td>
+</tr>
+<tr>
+<td><strong>Find...</strong> / <strong>Replace...</strong></td>
+<td>Opens <strong>Find and Replace</strong>: search the project's tags, alarms, diagrams, recipes, expressions and e-mail alerts, replace text, or switch every use of one tag to another. See <a href="maintenance.html#find-and-replace">Diagnostics and maintenance</a>.</td>
+</tr>
+<tr>
+<td><strong>Cross Reference...</strong></td>
+<td>Shows where each tag is used and finds unused tags. See <a href="maintenance.html#cross-reference">Cross Reference</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="window">Window</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save Layout</strong></td>
+<td>Saves the current panel layout as this browser's layout.</td>
+</tr>
+<tr>
+<td><strong>Restore Layout</strong></td>
+<td>Goes back to the saved layout.</td>
+</tr>
+<tr>
+<td><strong>Save Layout As...</strong></td>
+<td>Saves the layout under a name.</td>
+</tr>
+<tr>
+<td><strong>Manage Layouts...</strong></td>
+<td>Lists the named layouts: load, rename or delete them.</td>
+</tr>
+<tr>
+<td><strong>Reset Window Layout</strong></td>
+<td>Returns to the default layout.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="theme">Theme</h3>
+<p><strong>Light</strong> or <strong>Dark</strong>. The choice is kept in the browser and applies to the designer, the runtime and the sign-in
+pages. Diagrams keep their own colors. Texts with no color of their own follow the theme (black in Light, white in
+Dark), and ISA symbols are drawn white in Dark.</p>
+<h3 id="help">Help</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Documentation</strong></td>
+<td>Opens this help in a new browser tab.</td>
+</tr>
+<tr>
+<td><strong>Diagnostic Assistant</strong></td>
+<td>Opens the <a href="ai-assistant.html">Diagnostic Assistant</a> panel.</td>
+</tr>
+<tr>
+<td><strong>Email Support...</strong></td>
+<td>Opens a support e-mail with the current log files attached. See <a href="maintenance.html#email-support">Email Support</a>.</td>
+</tr>
+<tr>
+<td><strong>About MachineView</strong></td>
+<td>Shows the version, the .NET version and the data folder.</td>
+</tr>
+<tr>
+<td><strong>License Agreement</strong></td>
+<td>Opens the MachineView license agreement (<code>C:\MachineView\Licensing\MachineView_EULA.html</code>) in a new browser tab.</td>
+</tr>
+<tr>
+<td><strong>Release Notes</strong></td>
+<td>Opens the release notes from <code>C:\MachineView\Readme</code> (<code>ReleaseNotes.html</code>, or the HTML file there) in a new browser tab.</td>
+</tr>
+<tr>
+<td><strong>Licensing...</strong></td>
+<td>Reserved for a later version.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="right-side-of-the-menu-bar">Right side of the menu bar</h3>
+<p><strong>Diagnostic Assistant</strong> opens the <a href="ai-assistant.html">Diagnostic Assistant</a>. <strong>Design</strong> and <strong>Run</strong> switch between the designer and the runtime
+(administrators). Then come the signed-in user,
+<strong>Login</strong> / <strong>Logout</strong>, and <strong>Full screen</strong>, which hides the browser's own bars. Press <kbd>Esc</kbd> or the button again to
+leave full screen.</p>
+<h2 id="diagram-toolbar">Diagram toolbar</h2>
+<p>The toolbar under the menu bar works on the active diagram or report. Its buttons are disabled until a diagram is
+open.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save</strong> / <strong>Save All</strong></td>
+<td>Saves the active diagram / every open diagram.</td>
+</tr>
+<tr>
+<td><strong>Undo</strong> / <strong>Redo</strong></td>
+<td>Steps back and forward through the changes since the last save (up to 100 steps).</td>
+</tr>
+<tr>
+<td><strong>Pan Mode</strong></td>
+<td>On: dragging empty diagram space moves the view. Off: dragging draws a selection box. <kbd>Shift</kbd>+drag always draws a selection box.</td>
+</tr>
+<tr>
+<td><strong>Zoom In</strong> / <strong>Zoom Out</strong> / <strong>Fit Page</strong></td>
+<td>Zoom the view. The mouse wheel also zooms, at the pointer. Fit Page shows the whole screen area. The zoom is shown as a percentage.</td>
+</tr>
+<tr>
+<td><strong>Flip Horizontal</strong> / <strong>Flip Vertical</strong></td>
+<td>Mirror the selected nodes.</td>
+</tr>
+<tr>
+<td><strong>Group</strong> / <strong>Ungroup</strong></td>
+<td>Group two or more nodes so they move as one, or split a group.</td>
+</tr>
+<tr>
+<td><strong>Bring To Front</strong> / <strong>Send To Back</strong></td>
+<td>Change the drawing order.</td>
+</tr>
+<tr>
+<td><strong>Space Horizontal</strong> / <strong>Space Vertical</strong></td>
+<td>Spread three or more nodes evenly.</td>
+</tr>
+<tr>
+<td><strong>Align Left / Right / Top / Bottom / Center / Middle / Center Point</strong></td>
+<td>Line up two or more nodes. <em>Center</em> lines the centers up on one vertical line, <em>Middle</em> on one horizontal line, and <em>Center Point</em> on one point.</td>
+</tr>
+<tr>
+<td><strong>Show Grid</strong></td>
+<td>Shows a 20 px grid with a stronger line every 100 px.</td>
+</tr>
+<tr>
+<td><strong>Snap to Grid</strong></td>
+<td>Dropped nodes land on the grid.</td>
+</tr>
+<tr>
+<td><strong>Lock</strong> / <strong>Unlock</strong></td>
+<td>Locks the selected nodes so they cannot be moved, resized, rotated or deleted.</td>
+</tr>
+</tbody>
+</table>
+<p>Show Grid and Snap to Grid apply to every open diagram and last until the browser tab is closed. They are not saved
+with the diagram. Lock is saved with the node.</p>
+<h2 id="properties-window">Properties window</h2>
+<p>The Properties window shows the settings of whatever is selected:</p>
+<ul>
+<li><strong>A node on a diagram.</strong> Its own properties (for example Tag, Text, Colors), then the <strong>Tags</strong> section with tag
+  bindings, animations and security, then <strong>X</strong>, <strong>Y</strong>, <strong>Width</strong>, <strong>Height</strong> and <strong>Rotation</strong>. See
+  <a href="animation.html">Tag bindings and animation</a>.</li>
+<li><strong>A project</strong>: name, description and startup project.</li>
+<li><strong>A section or item</strong> in the Solution Explorer: a summary, such as where its file is and how many items it has.</li>
+</ul>
+<p>Hover the (i) icon next to a property's name for a short description. Changes to a node mark the diagram as unsaved.
+Double-click a node to open the same properties in a dialog.</p>
+<h2 id="status-bar">Status bar</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse X, Y</td>
+<td>The pointer position in diagram coordinates</td>
+</tr>
+<tr>
+<td>Selected node</td>
+<td>Name, X, Y, width, height and rotation; these follow the node while you move or resize it</td>
+</tr>
+<tr>
+<td>Hub connected (n)</td>
+<td>The hub connection and the number of connected MachineView programs</td>
+</tr>
+<tr>
+<td>Startup project</td>
+<td>The project that Run opens, with its redundancy state, for example <em>Primary · Active</em></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>The data folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<h3 id="diagrams">Diagrams</h3>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>S</kbd></td>
+<td>Save the active diagram</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td>Save all open diagrams</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td>
+<td>Copy / paste the selected nodes. Each paste lands 20 px further down and right; you can paste into another open diagram.</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Delete the selected nodes</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>Move the selected nodes 1 px (with <kbd>Shift</kbd>: 10 px)</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+drag on empty space</td>
+<td>Selection box, also in Pan Mode</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+drag a corner handle</td>
+<td>Resize and keep the proportions</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd> while dropping a pipe</td>
+<td>Place it without snapping to other pipes</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Cancel a Toolbox item picked for drawing</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Zoom at the pointer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solution-explorer">Solution Explorer</h3>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+click</td>
+<td>Add or remove an item or folder from the selection</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+click</td>
+<td>Select a range</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+<td>Select everything in the highlighted folder</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Delete the selection</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td>
+<td>Copy / paste items</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unsaved-changes">Unsaved changes</h2>
+<ul>
+<li>A diagram tab with unsaved changes shows <strong>*</strong> after its name, and the toolbar says <em>unsaved changes</em>. Moving or
+  zooming the view is not a change.</li>
+<li>Closing a tab with unsaved changes asks <strong>Save</strong>, <strong>Don't Save</strong> or <strong>Cancel</strong>. Switching to Run asks the same for
+  every open diagram.</li>
+<li>The browser warns you when you close or reload the tab while something is unsaved.</li>
+<li>Section lists (Tags, Alarms, ...) and dialogs save as soon as you select <strong>Save</strong> in them.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="architecture.html"><span>Previous</span>System architecture and installation</a><a class="next" href="solution-explorer.html"><span>Next</span>Solution Explorer</a></nav>
+<footer><span>MachineView Help</span><a href="workspace.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#layout">Layout</a><a href="#menu-bar">Menu bar</a><a href="#diagram-toolbar">Diagram toolbar</a><a href="#properties-window">Properties window</a><a href="#status-bar">Status bar</a><a href="#keyboard-shortcuts">Keyboard shortcuts</a><a href="#unsaved-changes">Unsaved changes</a></nav>
+</div></body></html>

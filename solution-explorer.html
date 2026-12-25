@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solution Explorer | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html" aria-current="page">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
+<article><h1 id="solution-explorer">Solution Explorer</h1>
+<p>The Solution Explorer is the tree on the left of the designer. It shows every project and everything in it. Most
+work starts here: click to open or select, and right-click for commands.</p>
+<h2 id="the-tree">The tree</h2>
+<pre><code>MachineView Explorer
+├─ Projects
+│  ├─ Line1                (startup project in bold)
+│  │  ├─ Diagrams          screens and popups (★ = Main)
+│  │  ├─ Reports           report pages
+│  │  ├─ Images            the project's image files
+│  │  ├─ Drivers           PLC and device connections
+│  │  ├─ MQTT Broker       live topic tree (or &quot;off&quot;)
+│  │  ├─ OPC UA Server     the address space (or &quot;off&quot;)
+│  │  ├─ Tags
+│  │  ├─ Alarms
+│  │  ├─ Historical        logged tags
+│  │  ├─ Recipes
+│  │  ├─ Expressions
+│  │  ├─ Email Alerts
+│  │  ├─ Changelog         numbered change entries
+│  │  └─ Git               the project's Git repository (badge: branch or &quot;off&quot;)
+│  └─ Line2
+└─ System
+   ├─ Diagnostics
+   ├─ Diagnostic Assistant
+   └─ Users
+</code></pre>
+<p>Each section shows how many items it holds. Main diagrams, popup diagrams and disabled e-mail alerts carry a small
+badge after their name. The icons follow the Light or Dark theme.</p>
+<h2 id="clicking-and-opening">Clicking and opening</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click a project</td>
+<td>Opens the project page and shows the project in Properties</td>
+</tr>
+<tr>
+<td>Click a section</td>
+<td>Opens the section's list in the middle (for example the Tags grid)</td>
+</tr>
+<tr>
+<td>Click a diagram or report</td>
+<td>Opens it in the designer</td>
+</tr>
+<tr>
+<td>Click any other item</td>
+<td>Selects it in its section's list</td>
+</tr>
+<tr>
+<td>Double-click an item, or <strong>Open</strong></td>
+<td>Opens the item's editor</td>
+</tr>
+<tr>
+<td>Click an MQTT topic or OPC UA node</td>
+<td>Opens the broker or server panel on that topic or node</td>
+</tr>
+</tbody>
+</table>
+<h2 id="right-click-menus">Right-click menus</h2>
+<p>The editing commands are shown to administrators only.</p>
+<h3 id="projects-and-the-solution">Projects and the solution</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MachineView Explorer</strong>, <strong>Projects</strong></td>
+<td>New Project..., Refresh</td>
+</tr>
+<tr>
+<td>A <strong>project</strong></td>
+<td>Open, Run, <strong>Properties</strong>, Open Diagrams, Open Tags, Open Alarms, Export..., Import..., Set as Startup Project, Backup..., Restore..., Copy Name, Delete Project...</td>
+</tr>
+<tr>
+<td><strong>Users</strong>, <strong>Diagnostics</strong></td>
+<td>Open Users, Open Diagnostics</td>
+</tr>
+<tr>
+<td><strong>Diagnostic Assistant</strong></td>
+<td>Open Diagnostic Assistant (see <a href="ai-assistant.html">Diagnostic Assistant</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Properties</strong> selects the project and brings the Properties window to the front. <strong>Export...</strong> and <strong>Import...</strong>
+open the <a href="import-export.html">Import / Export</a> dialog for the project.</p>
+<h3 id="sections-and-folders">Sections and folders</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <strong>section</strong> (Tags, Alarms ...)</td>
+<td>Add New ..., New Folder..., Open (Open Diagram List / Open Report List), Paste, Export..., Import...</td>
+</tr>
+<tr>
+<td>A <strong>folder</strong></td>
+<td>Add New ..., New Folder..., Rename..., Delete Folder, Paste, Export Selected (n)..., Import...</td>
+</tr>
+<tr>
+<td>An <strong>item</strong></td>
+<td>Open, Delete... (plus the item's own commands), Copy, Paste, Export Selected (1)..., Import..., Move to {Section} (top level)</td>
+</tr>
+<tr>
+<td>A <strong>diagram</strong></td>
+<td>Open, Show Popup (popups), Properties..., Duplicate..., Set as Main, Delete</td>
+</tr>
+<tr>
+<td>A <strong>report</strong></td>
+<td>Open, Preview PDF, Schedule..., Run Now, Properties..., Duplicate..., Delete</td>
+</tr>
+<tr>
+<td>An <strong>MQTT topic</strong></td>
+<td>Open in MQTT Broker, Create Tag...</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Open, Create Repository (no repository yet), Commit..., Fetch, Pull, Push. See <a href="git.html">Git and GitHub</a>.</td>
+</tr>
+<tr>
+<td>An <strong>OPC UA node</strong></td>
+<td>Open in OPC UA Server, Copy Node Id; the server: Open, Copy Endpoint URL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Export</strong> and <strong>Import</strong> are offered for Tags, Alarms, Diagrams, Images, Historical, Recipes, Expressions and Email
+Alerts.</p>
+<h2 id="folders">Folders</h2>
+<p>Every section can have folders, nested as deep as you like. Folders only organise the Solution Explorer. They do not
+change how items work, and tag names stay unique across the whole project.</p>
+<ul>
+<li><strong>New Folder...</strong> on a section or folder creates a folder inside it.</li>
+<li><strong>Drag and drop</strong> items and folders onto a folder to move them, or onto the section to move them to the top level.</li>
+<li><strong>Rename...</strong> a folder from its right-click menu.</li>
+<li><strong>Delete Folder</strong> deletes the folder <strong>and everything in it</strong>: its items and sub folders at any depth. MachineView
+  asks first, for example <em>"Delete folder Pumps and everything in it: 2 sub folders and 8 tags?"</em> Items that may not
+  be deleted are kept together with the folders that hold them, and the reasons are listed (a tag used by an alarm,
+  a driver used by tags, the Main diagram).</li>
+</ul>
+<h3 id="where-new-items-go">Where new items go</h3>
+<p>Highlight a folder (click or right-click it) to make it the target for new items in that section. Every item you then
+create in that section goes into the folder: from the panel's <strong>Add</strong> button, the tag dialog, an import, <strong>Create
+Tag</strong> on an MQTT topic or a structure browse. A highlighted item counts as its folder. With the section itself
+highlighted, new items go to the top level. Other users' new items are not affected.</p>
+<p>The OPC UA server uses the Tags folders as its browse tree, so a tidy folder structure also gives OPC UA clients a
+tidy address space.</p>
+<h2 id="selecting-several-items">Selecting several items</h2>
+<p>You can select several items and folders of <strong>one section of one project</strong> at a time (tags with tags, diagrams with
+diagrams, and so on):</p>
+<ul>
+<li><kbd>Ctrl</kbd>+click adds or removes an item or folder.</li>
+<li><kbd>Shift</kbd>+click selects a range in the order the tree shows it, including what is inside open folders.</li>
+<li><kbd>Ctrl</kbd>+<kbd>A</kbd> selects the items and folders directly in the highlighted folder.</li>
+<li>A plain click goes back to one item. Clicking an item of another section starts a new selection.</li>
+</ul>
+<p>Selected items are highlighted. Right-click the selection, or use the keys:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Keys</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delete N Folders and M Items...</strong></td>
+<td><kbd>Delete</kbd></td>
+<td>Asks once, then deletes the selected folders with everything in them, and the selected items. Items that may not be deleted are skipped and listed with the reason.</td>
+</tr>
+<tr>
+<td><strong>Copy</strong></td>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+<td>Copies the selected items (not folders). This works for tags, alarms, drivers, diagrams, reports, expressions, recipes, e-mail alerts and images.</td>
+</tr>
+<tr>
+<td><strong>Paste</strong></td>
+<td><kbd>Ctrl</kbd>+<kbd>V</kbd></td>
+<td>Pastes copies into the right-clicked folder or section, named <em>{Name}_Copy</em>, <em>_Copy2</em> ... Images get <em>" (2)"</em>.</td>
+</tr>
+<tr>
+<td><strong>Move to {Section} (top level)</strong></td>
+<td></td>
+<td>Moves the selection out of its folders</td>
+</tr>
+<tr>
+<td><strong>Export Selected (n)...</strong></td>
+<td></td>
+<td>Opens the export with these items ticked</td>
+</tr>
+</tbody>
+</table>
+<h2 id="redundancy">Redundancy</h2>
+<p>On a project's <a href="redundancy.html">secondary server</a>, configuration is edited on the primary and replicated, so the
+section editors open read-only there.</p></article>
+<nav class="pager"><a class="prev" href="workspace.html"><span>Previous</span>Designer workspace</a><a class="next" href="projects.html"><span>Next</span>Projects, backups and restore</a></nav>
+<footer><span>MachineView Help</span><a href="solution-explorer.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-tree">The tree</a><a href="#clicking-and-opening">Clicking and opening</a><a href="#right-click-menus">Right-click menus</a><a href="#folders">Folders</a><a href="#selecting-several-items">Selecting several items</a><a href="#redundancy">Redundancy</a></nav>
+</div></body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import and export | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html" aria-current="page">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
+<article><h1 id="import-and-export">Import and export</h1>
+<p>With import and export you can move items between projects or servers. You can also keep a copy of selected items,
+or edit tags and alarms in bulk in Excel. One dialog does it for every section. The items are listed with check boxes,
+so you pick exactly what to export or import.</p>
+<h2 id="opening-the-dialog">Opening the dialog</h2>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>Opens with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools → {Section} Import / Export...</strong></td>
+<td>The section, and the project selected in the Solution Explorer</td>
+</tr>
+<tr>
+<td>Right-click a <strong>section</strong> → <strong>Export...</strong> / <strong>Import...</strong></td>
+<td>That section, every item ticked</td>
+</tr>
+<tr>
+<td>Right-click a <strong>folder</strong> or a <strong>selection</strong> → <strong>Export Selected (n)...</strong></td>
+<td>The folder's items (sub folders included), or the selected items ticked</td>
+</tr>
+<tr>
+<td>Right-click an <strong>item</strong> → <strong>Export Selected (1)...</strong></td>
+<td>That item ticked</td>
+</tr>
+<tr>
+<td>Right-click a <strong>project</strong> → <strong>Export...</strong> / <strong>Import...</strong></td>
+<td>Diagrams of that project; choose another section in the dialog</td>
+</tr>
+</tbody>
+</table>
+<p>At the top of the dialog, choose the <strong>Project</strong> and the <strong>Section</strong>, and switch between <strong>Export</strong> and <strong>Import</strong>.</p>
+<h2 id="formats">Formats</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tags</strong></td>
+<td>Excel <code>.xlsx</code></td>
+<td>One row per tag; the driver is given by name</td>
+</tr>
+<tr>
+<td><strong>Alarms</strong></td>
+<td>Excel <code>.xlsx</code></td>
+<td>One row per condition; rows with the same Name are one alarm; the tag is given by name</td>
+</tr>
+<tr>
+<td><strong>Diagrams</strong></td>
+<td><code>.zip</code></td>
+<td><code>Diagrams\{Name}.json</code> for each diagram, <code>Images\</code> with the images they use, and <code>References.json</code> with the names of the tags and alarms they use</td>
+</tr>
+<tr>
+<td><strong>Images</strong></td>
+<td><code>.zip</code></td>
+<td><code>Images\{file}</code></td>
+</tr>
+<tr>
+<td><strong>Historical</strong></td>
+<td><code>.json</code></td>
+<td>Logged-tag settings, by tag name</td>
+</tr>
+<tr>
+<td><strong>Recipes</strong></td>
+<td><code>.json</code></td>
+<td>Recipes with their ingredients, by tag name</td>
+</tr>
+<tr>
+<td><strong>Expressions</strong></td>
+<td><code>.json</code></td>
+<td>Expressions with their result tag name</td>
+</tr>
+<tr>
+<td><strong>Email Alerts</strong></td>
+<td><code>.json</code></td>
+<td>Alerts with their tag and alarm names</td>
+</tr>
+</tbody>
+</table>
+<p>The export file is named <code>{Project}-{Section}</code>, for example <code>Line1-Tags.xlsx</code>. It downloads in your browser.</p>
+<h2 id="exporting">Exporting</h2>
+<ol>
+<li>Choose <strong>Export</strong>.</li>
+<li>Tick the items to export. Use <strong>Select all</strong>, <strong>Deselect all</strong>, and the <strong>Filter</strong> box for long lists. The header
+   shows how many items are selected, for example <em>12 of 59 selected</em>.</li>
+<li>Select <strong>Export</strong>. The file downloads.</li>
+</ol>
+<h2 id="importing">Importing</h2>
+<ol>
+<li>Choose <strong>Import</strong>, and the target <strong>Project</strong>.</li>
+<li>Select <strong>Choose file...</strong> and pick the file. The dialog lists what the file holds. Each item is marked <strong>new</strong> or
+   <strong>replaces</strong> (an item of that name already exists).</li>
+<li>Tick the items to import (<strong>Select all</strong> / <strong>Deselect all</strong>).</li>
+<li>Select <strong>Import</strong>. The result shows how many items were added and updated, and lists any problems.</li>
+</ol>
+<p>Imports need an administrator and are written to the event log.</p>
+<h3 id="how-imported-items-are-matched">How imported items are matched</h3>
+<ul>
+<li>Items are matched <strong>by name</strong>. An existing item of the same name is <strong>replaced</strong>, keeping its identity, so screens,
+  navigation and other references to it keep working. Other items are added.</li>
+<li><strong>Tags and alarms</strong> are checked like the editors check them. Rows with problems are skipped and listed with their
+  row number.</li>
+<li><strong>Diagrams</strong>: every tag and alarm binding is pointed to the tag or alarm <strong>of the same name</strong> in the target
+  project. Names that do not exist there are listed, and those bindings are left as they were. Import the tags first
+  when you move screens to a new project. Images that the diagrams use are added, unless the project already has an
+  image of that name.</li>
+<li><strong>Historical, recipes, expressions, e-mail alerts</strong>: tag and alarm references are found by name. An item whose tag
+  or alarm does not exist in the target project is not imported, and the reason is listed.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To copy a complete area to another project: export its <strong>Tags</strong> first and import them, then do the same for
+<strong>Alarms</strong>, <strong>Diagrams</strong>, <strong>Historical</strong>, <strong>Recipes</strong>, <strong>Expressions</strong> and <strong>Email Alerts</strong>. To copy a whole
+project, use <a href="projects.html#backup-and-restore">backup and restore</a> instead.</p>
+</div>
+<h2 id="editing-tags-in-excel">Editing tags in Excel</h2>
+<ol>
+<li>Export the tags.</li>
+<li>Edit the workbook: change addresses, descriptions or scaling, or add rows for new tags. Keep the first row (the
+   column names) as it is.</li>
+<li>Import the workbook. Changed tags are updated, and new rows are added.</li>
+</ol>
+<p>Useful for:</p>
+<ul>
+<li>creating hundreds of similar tags (copy a row, change the name and address),</li>
+<li>moving tags to another driver (change the Driver column),</li>
+<li>reviewing the whole tag list.</li>
+</ul>
+<p>The tag sheet has columns for the name, description, tag type, data type, driver, address and scaling. The alarm
+sheet has columns for the alarm, its tag, class, group, deadband, enabled and one condition per row (condition,
+setpoint, priority, message, and Reference, ReferenceTag and RatePeriodSeconds for deviation and rate-of-change
+conditions). Export a file first to see the exact columns.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Export a copy before you import a large change, so that you can import the copy again if something goes wrong.</p>
+</div></article>
+<nav class="pager"><a class="prev" href="ai-assistant.html"><span>Previous</span>AI Assistant</a><a class="next" href="maintenance.html"><span>Next</span>Diagnostics and maintenance</a></nav>
+<footer><span>MachineView Help</span><a href="import-export.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#opening-the-dialog">Opening the dialog</a><a href="#formats">Formats</a><a href="#exporting">Exporting</a><a href="#importing">Importing</a><a href="#editing-tags-in-excel">Editing tags in Excel</a></nav>
+</div></body></html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System architecture and installation | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html" aria-current="page">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Introduction</div>
+<article><h1 id="system-architecture-and-installation">System architecture and installation</h1>
+<p>This topic explains how MachineView is built and where it keeps its files. It also covers the settings an
+administrator or system integrator may need to change.</p>
+<h2 id="the-programs">The programs</h2>
+<p>MachineView runs as five programs on the server computer. They start together and find each other by themselves.</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MachineView.Server</strong></td>
+<td>The web server. It serves the designer (<code>/design</code>), the browser runtime (<code>/run</code>), sign-in, the help (<code>/help</code>) and the runtime API.</td>
+</tr>
+<tr>
+<td><strong>MachineView.HubService</strong></td>
+<td>The data hub. It runs every driver and reads each device tag once for everybody. It also evaluates expressions, checks e-mail alerts, runs scheduled reports, and hosts the per-project MQTT brokers and OPC UA servers.</td>
+</tr>
+<tr>
+<td><strong>MachineView.AlarmService</strong></td>
+<td>Evaluates every alarm on each new value and records alarm events and acknowledgements in the project's alarm database.</td>
+</tr>
+<tr>
+<td><strong>MachineView.HistoricalService</strong></td>
+<td>Logs the tags set up in Historical into monthly databases, compresses older data and deletes data past its retention.</td>
+</tr>
+</tbody>
+</table>
+<pre><code> Browsers (designer, operator screens)
+            │  HTTPS
+            ▼
+ ┌──────────────────────┐   SignalR (localhost:5100, access key)   ┌────────────────────────┐
+ │  MachineView.Server  │◄────────────────────────────────────────►│ MachineView.HubService │──► PLCs / devices
+ └──────────────────────┘                     ▲      ▲             │  drivers, MQTT broker, │◄── MQTT devices
+                                              │      │             │  OPC UA server         │◄── OPC UA clients
+                        MachineView.AlarmService  MachineView.HistoricalService
+</code></pre>
+<h3 id="how-the-hub-works">How the hub works</h3>
+<ul>
+<li><strong>One read for everybody.</strong> Each program tells the hub which tags it needs: the Server needs the tags of the
+  screens that are open, the AlarmService the tags of every alarm, and the HistoricalService every logged tag. The
+  hub reads each tag once, at the fastest rate anyone asked for, and sends each program only the values it asked for,
+  when they change.</li>
+<li><strong>Scan classes.</strong> The rates are rounded down to fixed scan classes (100, 250, 500, 1000, 2000, 5000 ms ...). A tag
+  is never read faster than its driver's <strong>Poll rate</strong>.</li>
+<li><strong>Batch reads.</strong> Tags of one driver are read together with as few requests as the protocol allows. Some protocols
+  read many tags in one request: Logix and Omron CIP multi-service packets, TwinCAT sum reads, OPC UA multi-node
+  reads, S7 Plus multi-variable reads. Others read neighbouring addresses as blocks: Modbus, Melsec, Keyence, FINS,
+  GE SRTP, LS XGT, Toyopuc, PCCC and S7.</li>
+<li><strong>Connections.</strong> By default a driver uses one connection for up to 1000 tags. When a connection cannot keep up,
+  it opens a second one (most PLCs accept only a few connections). A lost connection is reopened with a growing
+  delay of 1 to 30 seconds. Meanwhile its tags show bad quality.</li>
+<li><strong>Writes</strong> from screens, recipes and expressions go to the connection that reads the tag. They are done between
+  reads, and the tag is read back at once.</li>
+<li><strong>Reload.</strong> When you save drivers, tags, alarms, expressions or e-mail alerts in the designer, the hub and the
+  services reload them within a moment. Only the drivers that changed restart. As a safety net they also reload
+  every 30 seconds.</li>
+</ul>
+<h3 id="startup-order-and-reconnects">Startup order and reconnects</h3>
+<p>The programs can start in any order. Each one keeps trying to reach the hub every 1–10 seconds until it is there. It
+reconnects by itself whenever the connection drops and sends its subscriptions again. The status bar of the designer
+shows <strong>Hub connected (n)</strong>, where <em>n</em> is the number of connected programs.</p>
+<p>The hub accepts connections from the local computer only (<code>http://localhost:5100</code>). On its first start it creates an
+access key, <code>Hub.key</code>, in the data folder, and the other programs send this key when they connect. To issue a new key,
+delete <code>Hub.key</code> and restart all MachineView programs.</p>
+<h2 id="the-data-folder">The data folder</h2>
+<p>All configuration and data live in one folder, by default <strong><code>C:\MachineView</code></strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Users.json</code></td>
+<td>Users (password and PIN hashes), access levels and their descriptions</td>
+</tr>
+<tr>
+<td><code>Startup.json</code></td>
+<td>The startup project</td>
+</tr>
+<tr>
+<td><code>Events.db</code></td>
+<td>The event (audit) log: sign-ins, changes, writes, acknowledgements</td>
+</tr>
+<tr>
+<td><code>Hub.key</code></td>
+<td>The hub access key</td>
+</tr>
+<tr>
+<td><code>Keys\</code></td>
+<td>Encryption keys used for stored passwords (SMTP), protected for this computer</td>
+</tr>
+<tr>
+<td><code>Logs\</code></td>
+<td>Daily diagnostic logs of each program, kept 30 days</td>
+</tr>
+<tr>
+<td><code>Backups\</code></td>
+<td>Project backups (.zip)</td>
+</tr>
+<tr>
+<td><code>Documentation\</code></td>
+<td>This help</td>
+</tr>
+<tr>
+<td><code>Git.json</code>, <code>Git\</code></td>
+<td>The GitHub account, and each project's Git working copy (see <a href="git.html">Git and GitHub</a>)</td>
+</tr>
+<tr>
+<td><code>Licensing\</code></td>
+<td>The license agreement, <code>MachineView_EULA.html</code> (Help → License Agreement, at <code>/licensing</code>)</td>
+</tr>
+<tr>
+<td><code>Projects\{Project}\</code></td>
+<td>One folder per project (see <a href="files.html">Files and folders reference</a>)</td>
+</tr>
+<tr>
+<td><code>Redundancy.json</code>, <code>RedundancyState.json</code></td>
+<td>Redundancy pairing and the active / standby state of this computer</td>
+</tr>
+</tbody>
+</table>
+<p>To use another folder, set <code>MachineView:RootPath</code> in the <code>appsettings.json</code> file of <strong>every MachineView program</strong>, or set the
+environment variable <code>MachineView__RootPath</code>. They must all use the same folder.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Run only one set of MachineView programs per data folder. Two servers that share one folder would overwrite
+each other's users and settings. For two servers, use <a href="redundancy.html">Redundancy</a>.</p>
+</div>
+<h2 id="the-documentation-folder">The documentation folder</h2>
+<p>Help → <strong>Documentation</strong> opens this help from <code>C:\MachineView\Documentation</code> at the address <code>/help</code>. The installer
+copies the help files there. To update the help by hand, copy the new files (<code>index.html</code>, <code>help.css</code>, <code>help.js</code>,
+<code>search-index.js</code>, the topic <code>.html</code> and <code>.md</code> files and the <code>images</code> folder) into that folder, and then reload the
+page. A <code>help</code> sub folder that holds <code>index.html</code> also works. If the folder is empty, <code>/help</code> shows a page that says
+the documentation is not installed.</p>
+<h2 id="settings-appsettingsjson">Settings (appsettings.json)</h2>
+<p>Each program has an <code>appsettings.json</code> next to its program file. The MachineView settings are in the <code>MachineView</code>
+section.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Program</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RootPath</code></td>
+<td>all</td>
+<td><code>C:\MachineView</code></td>
+<td>The data folder</td>
+</tr>
+<tr>
+<td><code>Hub:Url</code></td>
+<td>all</td>
+<td><code>http://localhost:5100</code></td>
+<td>The hub address; use the same value in every program</td>
+</tr>
+<tr>
+<td><code>RunClient</code></td>
+<td>Server</td>
+<td><code>WebAssembly</code></td>
+<td>Which runtime <strong>Run</strong> opens: <code>WebAssembly</code> (<code>/run</code>, runs in the browser) or <code>Server</code> (<code>/run-server</code>, runs on the server)</td>
+</tr>
+<tr>
+<td><code>RunViewWithoutSignIn</code></td>
+<td>Server</td>
+<td><code>true</code></td>
+<td>Operators may <em>view</em> screens without signing in. With <code>false</code>, the runtime needs a sign-in for everything.</td>
+</tr>
+<tr>
+<td><code>Runtime:BackgroundRateMs</code></td>
+<td>HubService</td>
+<td>1000</td>
+<td>Read rate of tags the hub itself needs (expression inputs, e-mail alert tags)</td>
+</tr>
+<tr>
+<td><code>Runtime:MaxTagsPerConnection</code></td>
+<td>HubService</td>
+<td>1000</td>
+<td>Tags per driver connection</td>
+</tr>
+<tr>
+<td><code>Runtime:MaxConnectionsPerDriver</code></td>
+<td>HubService</td>
+<td>2</td>
+<td>Most connections opened to one device</td>
+</tr>
+<tr>
+<td><code>Runtime:ConnectTimeoutSeconds</code></td>
+<td>HubService</td>
+<td>10</td>
+<td>Time allowed to connect to a device</td>
+</tr>
+<tr>
+<td><code>Runtime:ReloadSeconds</code></td>
+<td>HubService</td>
+<td>30</td>
+<td>Safety-net reload of the configuration</td>
+</tr>
+<tr>
+<td><code>Runtime:KeepPollingSeconds</code></td>
+<td>HubService</td>
+<td>10</td>
+<td>How long a tag nobody needs is still read (so going back to a screen is instant)</td>
+</tr>
+<tr>
+<td><code>Hub:AlarmRateMs</code></td>
+<td>AlarmService</td>
+<td>1000</td>
+<td>Read rate of alarm tags</td>
+</tr>
+<tr>
+<td><code>Alarms:KeepUncompressedDays</code></td>
+<td>AlarmService</td>
+<td>30</td>
+<td>Alarm events older than this are compressed</td>
+</tr>
+<tr>
+<td><code>Historical:KeepUncompressedHours</code></td>
+<td>HistoricalService</td>
+<td>2</td>
+<td>Logged samples older than this are compressed</td>
+</tr>
+</tbody>
+</table>
+<p>Restart the program after changing its <code>appsettings.json</code>.</p>
+<h2 id="addresses-urls">Addresses (URLs)</h2>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>The startup project's runtime. When there is no startup project, the designer opens.</td>
+</tr>
+<tr>
+<td><code>/design</code></td>
+<td>The designer (sign-in required)</td>
+</tr>
+<tr>
+<td><code>/run</code>, <code>/run/{project}</code>, <code>/run/{project}/{diagram}</code></td>
+<td>The browser runtime: the startup project, a project's Main diagram, or a given diagram</td>
+</tr>
+<tr>
+<td><code>/run-server/{project}[/{diagram}]</code></td>
+<td>The server runtime (fallback)</td>
+</tr>
+<tr>
+<td><code>/login</code>, <code>/reset</code>, <code>/setup</code></td>
+<td>Sign in; reset a password with the recovery PIN; create the first administrator</td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>This documentation</td>
+</tr>
+<tr>
+<td><code>/licensing</code></td>
+<td>The license agreement</td>
+</tr>
+<tr>
+<td><code>http://localhost:5100/</code></td>
+<td>Hub status (connected programs), on the server computer only</td>
+</tr>
+<tr>
+<td><code>http://localhost:5100/runtime</code></td>
+<td>Driver and scan status, on the server computer only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-browser-runtime-and-the-server-runtime">The browser runtime and the server runtime</h2>
+<p>MachineView has two ways to show operator screens. Both show the same screens.</p>
+<ul>
+<li><strong>Browser runtime</strong> (<code>/run</code>, the default) runs in the operator's browser (WebAssembly). The server only sends data,
+  so this way scales to many operator stations. During a redundancy failover, the screen moves to the other server
+  by itself.</li>
+<li><strong>Server runtime</strong> (<code>/run-server</code>) runs on the server and draws the screens there. It is the fallback when
+  WebAssembly cannot be used.</li>
+</ul>
+<h2 id="network-and-firewall">Network and firewall</h2>
+<ul>
+<li>Operator and engineering stations need to reach the <strong>web server's HTTPS port</strong>.</li>
+<li>The server needs to reach your <strong>PLCs and devices</strong> on their protocol ports (for example 44818 EtherNet/IP,
+  502 Modbus TCP, 102 S7, 48898 ADS, 9600 FINS, 4840 OPC UA).</li>
+<li>Open the <strong>MQTT broker</strong> port (default 1883) and the <strong>OPC UA server</strong> port (default 4840) only when devices or
+  clients on the network need them, and turn on <strong>Accept devices from the network</strong> (MQTT) or <strong>Accept clients from
+  the network</strong> (OPC UA) in their settings.</li>
+<li>For <a href="redundancy.html">redundancy</a>, the two servers must reach each other's HTTPS port.</li>
+<li>The hub port 5100 is local to the server and does not need to be opened.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="getting-started.html"><span>Previous</span>Getting started</a><a class="next" href="workspace.html"><span>Next</span>Designer workspace</a></nav>
+<footer><span>MachineView Help</span><a href="architecture.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-programs">The programs</a><a href="#the-data-folder">The data folder</a><a href="#the-documentation-folder">The documentation folder</a><a href="#settings-appsettingsjson">Settings (appsettings.json)</a><a href="#addresses-urls">Addresses (URLs)</a><a href="#the-browser-runtime-and-the-server-runtime">The browser runtime and the server runtime</a><a href="#network-and-firewall">Network and firewall</a></nav>
+</div></body></html>

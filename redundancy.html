@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redundancy | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html" aria-current="page">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
+<article><h1 id="redundancy">Redundancy</h1>
+<p>With redundancy, two MachineView servers run the same project: a <strong>primary</strong> and a <strong>secondary</strong>. Normally the
+primary is <em>active</em>: it polls the PLCs, evaluates alarms, logs history and serves the operator screens. The
+secondary is in <em>standby</em>: its copy of the project is kept up to date, and its drivers, alarms, historian, e-mail
+alerts, report triggers, MQTT broker and OPC UA server are stopped. When the secondary stops hearing the primary, it
+takes over. Operator screens move to the active server by themselves.</p>
+<p>Redundancy is set per project, so one server can be primary for one project and secondary for another.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Two computers, each with a full MachineView installation (all its programs).</li>
+<li>Each server can reach the other's HTTPS port.</li>
+<li>An administrator account (level 10) on each server. A secondary that is a new installation with no users needs no
+  sign-in for the first pairing.</li>
+</ul>
+<h2 id="setting-it-up">Setting it up</h2>
+<p>On the <strong>primary</strong>, open the project page (or New Project) and go to <strong>Redundancy</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redundancy (a primary and a secondary server)</strong></td>
+<td>Turns redundancy on for this project. A random key is created, which the two servers use to authenticate each other.</td>
+</tr>
+<tr>
+<td><strong>Primary server</strong></td>
+<td>IP address or computer name of the primary. Add <code>:port</code> when it does not use this server's HTTPS port. <em>this server</em> is shown next to the address of this computer.</td>
+</tr>
+<tr>
+<td><strong>Secondary server</strong></td>
+<td>IP address or computer name of the secondary, with <code>:port</code> if needed.</td>
+</tr>
+<tr>
+<td><strong>Take over after</strong></td>
+<td>Seconds without an answer from the primary before the secondary takes over. Default 5.</td>
+</tr>
+<tr>
+<td><strong>Switch back to the primary automatically after</strong></td>
+<td>Off (default): switching back to the primary is done by hand. On: the primary takes back over once the secondary has answered for this many seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Save</strong>, then <strong>Replicate to Secondary</strong>. The first time, the secondary is not paired yet. MachineView asks
+for the user name and password of an administrator <strong>on the secondary</strong> to confirm the pairing. The secondary's HTTPS
+certificate is remembered at pairing. Later, a certificate that Windows does not trust is accepted only if it is that
+same certificate.</p>
+<h2 id="replicate-to-secondary">Replicate to Secondary</h2>
+<p><strong>Replicate to Secondary</strong> (on the primary, administrators only) copies the project's configuration to the secondary:</p>
+<table>
+<thead>
+<tr>
+<th>Copied</th>
+<th>Kept on the secondary (never overwritten)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project.json, diagrams, reports, images, drivers, tags, alarm definitions and conditions, logged-tag settings, recipes, expressions, e-mail alerts, MQTT broker and OPC UA settings, <strong>all users and access levels</strong></td>
+<td>Logged values (<code>Historical\History_*.db</code>), alarm history (alarm events), generated report PDFs (<code>Reports\Output</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Changed files are replaced one by one, and database tables are replaced inside a transaction, so the secondary's
+services keep running and just reload. Files deleted on the primary are deleted on the secondary.</p>
+<p>The project page of both servers shows the <strong>last replication</strong>: when, who, OK or failed, and what changed. It is
+also written to the event log.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Make every configuration change on the <strong>primary</strong>, then replicate. The secondary's editors are read-only while
+it is secondary, and the next replication overwrites any change made there.</p>
+</div>
+<h2 id="compare-with-secondary">Compare with Secondary</h2>
+<p><strong>Compare with Secondary</strong> lists every file, every database table (compared row by row) and the users and access
+levels, each as <strong>Same</strong>, <strong>Different</strong>, <strong>Missing (only on this server)</strong> or <strong>Only on the secondary</strong>. Use it before a
+planned switch-over to make sure the secondary is current. <strong>Replicate to Secondary</strong> is available right in the
+comparison.</p>
+<h2 id="how-failover-works">How failover works</h2>
+<p>The two servers exchange a heartbeat every second for each redundant project.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both servers running</td>
+<td>The primary is active and the secondary is in standby.</td>
+</tr>
+<tr>
+<td>The primary stops answering</td>
+<td>After <strong>Take over after</strong> seconds, the secondary becomes active.</td>
+</tr>
+<tr>
+<td>The secondary stops answering</td>
+<td>The primary stays (or becomes) active.</td>
+</tr>
+<tr>
+<td>The primary comes back while the secondary is active</td>
+<td>The primary stays in standby until it is switched back: by hand with <strong>Make Primary Active</strong> on the primary's project page, or automatically after <strong>Switch back ... after</strong> seconds. The secondary is asked to step down first.</td>
+</tr>
+<tr>
+<td>Both became active (the link between them was down)</td>
+<td>With automatic switch-back, the secondary steps down. Otherwise the server that became active last steps down. A warning is written to the event log.</td>
+</tr>
+<tr>
+<td>A web server restarts</td>
+<td>It gives way to a partner that is already active. It keeps its previous state until it hears the partner or the takeover time passes, so a restart does not stop and start the drivers.</td>
+</tr>
+</tbody>
+</table>
+<p>Every change of state is written to the log and the event log (category <em>System</em>) with its reason.</p>
+<h3 id="state-on-the-project-page">State on the project page</h3>
+<ul>
+<li><strong>This server</strong>: Primary or Secondary, Active or Standby, since when, and why.</li>
+<li><strong>The partner</strong>: reachable or not; if reachable, active or standby; if not, why and when it last answered.</li>
+</ul>
+<p>The status bar shows the startup project's state, for example <strong>Primary · Active</strong> or <strong>Secondary · Standby</strong>.</p>
+<h2 id="operator-screens-during-a-failover">Operator screens during a failover</h2>
+<ul>
+<li><strong>Browser runtime</strong> (<code>/run/...</code>): every 3 seconds, and as soon as the connection drops, the screen asks both
+  servers which one is active. If the other server is active, a <em>Switching to the active server</em> notice appears, and
+  the same diagram opens from that server. If neither server answers, the notice says <em>Connection to the server
+  lost</em> (or <em>This server is in standby</em>) and the screen keeps trying.</li>
+<li><strong>Server runtime</strong> (<code>/run-server/...</code>): when the project goes to standby on that server, the page moves to the other
+  server. If the server it runs on stops completely, the page cannot move. Use the browser runtime for operator
+  stations.</li>
+<li>A signed-in operator signs in again on the other server, because sign-ins belong to one server address. Screens
+  viewed without a sign-in carry on without one.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The heartbeat is answered by the web server (MachineView.Server). If only the web server stops on the primary while
+  its hub keeps running, the secondary takes over and both computers poll the PLCs until the primary's web server is
+  back. A whole-computer or network failure behaves correctly.</li>
+<li>Logged history and alarm history are not copied, so each server has the history of the time it was active.</li>
+<li>Rename, delete and add in the Solution Explorer are not locked on the secondary yet. Make those changes on the
+  primary.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="projects.html"><span>Previous</span>Projects, backups and restore</a><a class="next" href="git.html"><span>Next</span>Git and GitHub</a></nav>
+<footer><span>MachineView Help</span><a href="redundancy.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#requirements">Requirements</a><a href="#setting-it-up">Setting it up</a><a href="#replicate-to-secondary">Replicate to Secondary</a><a href="#compare-with-secondary">Compare with Secondary</a><a href="#how-failover-works">How failover works</a><a href="#operator-screens-during-a-failover">Operator screens during a failover</a><a href="#limits">Limits</a></nav>
+</div></body></html>

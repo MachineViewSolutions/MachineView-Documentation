@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Display objects reference | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html" aria-current="page">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Screens</div>
+<article><h1 id="display-objects-reference">Display objects reference</h1>
+<p>This is the reference for every group in the Toolbox. The groups are listed in alphabetical order, as in the
+Toolbox. Every object also has <strong>Name</strong>, <strong>X</strong>, <strong>Y</strong>, <strong>Width</strong>, <strong>Height</strong> and <strong>Rotation</strong>. Most objects have the
+<strong>Tags</strong> section for <a href="animation.html">bindings, visibility, touch actions and security</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Hover the (i) icon next to a property name in the Properties window for a short description of that property.</p>
+</div>
+<h2 id="air-compressors-blowers-boilers-fans-hoppers-motors-pumps-reactors-valves">Air Compressors, Blowers, Boilers, Fans, Hoppers, Motors, Pumps, Reactors, Valves</h2>
+<p>Process equipment symbols drawn as detailed SVG artwork. They have no value display of their own; they show the
+state of the equipment.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run Animation</strong></td>
+<td>Fans, impellers, blowers and agitators move while the bound tag is not 0</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Animation speed</td>
+</tr>
+<tr>
+<td><strong>Color</strong>, <strong>States</strong></td>
+<td>State colors with blink (blowers, boilers, fans, motors, pumps, valves)</td>
+</tr>
+<tr>
+<td><strong>Fill</strong>, <strong>Liquid color</strong></td>
+<td>Reactors: contents level and color</td>
+</tr>
+</tbody>
+</table>
+<p>Fans 1–7 are grey by default and take the state color on their blades. Valves include ball, butterfly and control
+valves, pneumatic and motorised.</p>
+<h2 id="buttons">Buttons</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Round, Guarded, Square, Ribbed, Wide, Oblong pushbuttons</strong></td>
+<td>Industrial pushbuttons with pressed and released artwork</td>
+</tr>
+<tr>
+<td><strong>Round / Octagonal / Station pushbutton</strong> families</td>
+<td>Choose the <strong>Style</strong> (plain, ribbed, symbol, or Start / Stop / Reset for Station) and <strong>Cap color</strong></td>
+</tr>
+<tr>
+<td><strong>Button</strong></td>
+<td>A plain button with <strong>Text</strong>, <strong>Font size</strong> (8–72 pt), <strong>Color</strong> / <strong>States</strong> and <strong>Text color</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Every button has a <strong>Mode</strong>:</p>
+<ul>
+<li><strong>Momentary</strong> writes <strong>Value when pressed</strong> while it is held, and 0 when released.</li>
+<li><strong>Maintained</strong> switches the tag between <strong>Value when pressed</strong> and 0 on each click.</li>
+</ul>
+<p>A button looks pressed only while it is held down. The tag's value picks its color (Color / States). <strong>Pressed
+(designer preview)</strong> shows the pressed look in the designer.</p>
+<h2 id="controllers">Controllers</h2>
+<p>Thirteen PLC symbols for system overview screens: Beckhoff CX, CompactLogix, ControlLogix, GE 9030, Keyence KV8000,
+LSIS XBC, MELSEC FX5U, MicroLogix 1400, Omron CJ2M, S7-1200, S7-1500, SLC 500 and Toyopuc PC10G. Use <strong>Color</strong> /
+<strong>States</strong> or <strong>Visibility</strong> to show a controller's communication state.</p>
+<h2 id="conveyors">Conveyors</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Belt Conveyor</strong></td>
+<td>Drawn at the node's size. Choose <strong>Finish</strong> (Silver, Graphite) and <strong>Slope</strong> (horizontal, rise / fall 15°, 30°, 45°, vertical). <strong>Color</strong>, <strong>Speed</strong>, <strong>Direction</strong> and <strong>Run Animation</strong> (moving belt). Longer conveyors get more belt dashes, and the rollers stay round. Changing the slope keeps the belt's length and thickness.</td>
+</tr>
+<tr>
+<td><strong>Overhead Conveyor</strong></td>
+<td>A line (drag from its start to its end; 10 wide). Drawn as a rail with carriers that travel along it like the flow in a Straight Pipe. <strong>Line width</strong>, <strong>Line color</strong> (the rail), <strong>Run Animation</strong>, <strong>Tag</strong> (Run mode: the carriers move while it is not 0; no tag = always), <strong>Carrier color</strong>, <strong>Speed</strong> and <strong>Direction</strong> (Forward = from the line's start to its end).</td>
+</tr>
+<tr>
+<td>Cleated belt, flat belt, roller, screw, steel slat, twin strand chain</td>
+<td>Side and overhead views, with state colors and run animation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="drawing">Drawing</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line</strong></td>
+<td>Drawn from start to end; <strong>Line color</strong>, <strong>width</strong>. Lines have the same right-click menu as other objects, and can be aligned, spaced, rotated, flipped, grouped and moved in front of or behind other objects.</td>
+</tr>
+<tr>
+<td><strong>Circle</strong>, <strong>Square</strong>, <strong>Triangle</strong>, <strong>Oval</strong></td>
+<td><strong>Fill</strong>, <strong>Stroke</strong> (outline) color, <strong>Stroke width</strong>, <strong>Keep proportions</strong></td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td><strong>Image</strong> (pick from the project's <a href="images.html">images</a>, with a preview), <strong>Fit</strong> (Contain, Cover, Stretch, Original), <strong>Opacity</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Shapes accept tag bindings, so a square can serve as a colored status field or a click area.</p>
+<h2 id="gauges">Gauges</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arc Gauge</strong></td>
+<td>Arc with needle</td>
+</tr>
+<tr>
+<td><strong>Linear Gauge</strong></td>
+<td>Horizontal or vertical bar (<strong>Orientation</strong>), <strong>Show value</strong>, <strong>Bar style</strong></td>
+</tr>
+<tr>
+<td><strong>Radial Gauge</strong></td>
+<td>Round dial with green / orange / red bands (<strong>Show ranges</strong>)</td>
+</tr>
+<tr>
+<td><strong>Progress Gauge</strong></td>
+<td>Progress bar</td>
+</tr>
+<tr>
+<td><strong>Industrial Gauge</strong></td>
+<td><strong>Style</strong>: Radial dial, Arc, Semicircle, Segmented or Progress ring</td>
+</tr>
+<tr>
+<td><strong>Instrument Gauge</strong></td>
+<td>Instrument-style dial</td>
+</tr>
+<tr>
+<td><strong>Horseshoe Gauge</strong></td>
+<td>Horseshoe dial</td>
+</tr>
+</tbody>
+</table>
+<p>Common properties: <strong>Tag</strong>, <strong>Value</strong> (shown in the designer and until the tag has a value), <strong>Title</strong>, <strong>Units</strong>,
+<strong>Minimum</strong> / <strong>Maximum</strong>, <strong>Decimal places</strong>, and <strong>Accent</strong>, <strong>Background</strong>, <strong>Text</strong>, <strong>Track</strong> and <strong>Border</strong>
+colors. The value is shown as it is; the needle or bar stops at the ends of the range.</p>
+<h2 id="indicators">Indicators</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multistate Indicator</strong></td>
+<td>A rectangle that shows one of several states. Each state has a <strong>value</strong>, a <strong>color</strong>, an optional <strong>blink</strong> with a second color, and either <strong>text</strong> (with color and size: Default, Auto or pt) or an <strong>image</strong> from the project's Images. <strong>Value</strong> previews a state in the designer.</td>
+</tr>
+<tr>
+<td>Indicators 1–6</td>
+<td>Pilot lights. The lens takes the state color; the bezel stays.</td>
+</tr>
+</tbody>
+</table>
+<p>Multistate Indicator texts can show tag values, for example <code>Speed {Pump1_Speed|0} rpm</code>.</p>
+<h2 id="industrial-and-mining">Industrial and Mining</h2>
+<p><strong>Industrial</strong> (45 symbols): bottling, canning, packaging, palletizing, brewing, paper, plastics, water treatment and
+more. <strong>Mining</strong> (36 symbols): continuous miners, shearers, crushers, cyclones, stackers, piles and other coal mining
+and preparation equipment. All of them have state colors (<strong>Color</strong>, <strong>States</strong> with blink), Visibility and touch
+actions. They start at 180 px.</p>
+<h2 id="isa">ISA</h2>
+<p>96 ISA-5.1 / P&amp;ID symbols: valves, pumps, motors, vessels, heat exchangers, instruments and signal lines. Each has
+<strong>Line color</strong>, <strong>Fill color</strong> and <strong>Line color when the tag is not 0</strong>. With a tag bound, Run mode draws the lines in
+the active color while the tag is not 0 (valve open, motor running). In the Dark theme, ISA lines are drawn white
+unless you set a color.</p>
+<h2 id="mixers">Mixers</h2>
+<p>Mixers 1–6, with <strong>Run Animation</strong> for the agitator, <strong>Fill</strong> for the level and state colors on the drive motor.</p>
+<h2 id="navigation">Navigation</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navigation Button</strong></td>
+<td><strong>Text</strong> and the target <strong>Diagram</strong>. A full diagram replaces the screen; a popup opens on top. <strong>Parameters</strong> <code>#1</code>–<code>#5</code> are passed to the target.</td>
+</tr>
+<tr>
+<td><strong>Previous Button</strong></td>
+<td>Back to the screen shown before, with its parameters. In a popup, it closes the popup.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="numeric">Numeric</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LED Numeric Display</strong></td>
+<td>Seven-segment digits. <strong>Digits</strong>, <strong>Decimals</strong>, <strong>On color</strong> / <strong>Off color</strong></td>
+</tr>
+<tr>
+<td><strong>Numeric Display</strong></td>
+<td>Value with <strong>Format</strong> and <strong>Units</strong>. <strong>Font size</strong> Auto (fits the node) or 8–72 pt, <strong>Bold</strong></td>
+</tr>
+<tr>
+<td><strong>Numeric Input</strong></td>
+<td>The operator types a value (or uses the up / down arrows) and it is written to the tag. <strong>Min</strong>, <strong>Max</strong> and <strong>Step</strong> limit the entry; Font size, Bold.</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>A label over a large value with units on a dark panel. <strong>Label</strong>, <strong>Units</strong>, <strong>Decimal places</strong>, <strong>Font size (pt)</strong> Auto or 8–72, and value / label / units / background / border colors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pid">PID</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PID Faceplate</strong></td>
+<td>PV, SP and CV bars and readouts, each with its own <strong>tag</strong>, design value, min / max, units and color; <strong>Title</strong>, <strong>Decimals</strong>, panel colors</td>
+</tr>
+<tr>
+<td><strong>Compact PID Faceplate</strong></td>
+<td>The same in a smaller layout</td>
+</tr>
+</tbody>
+</table>
+<p>Faceplates display values. For operator setpoint entry, add a Numeric Input or Slider on the SP tag.</p>
+<h2 id="pipes">Pipes</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Straight Pipe</strong></td>
+<td>Drawn at the node's size: the long side is the length, the short side the thickness (new pipes: 128 × 33). <strong>Flow direction</strong> (Right, Left, Down, Up; changing across ↔ up/down swaps width and height)</td>
+</tr>
+<tr>
+<td><strong>Elbow</strong></td>
+<td><strong>Turn</strong> (for example <em>Right to Down</em>) and <strong>Radius</strong></td>
+</tr>
+<tr>
+<td><strong>45° Bend</strong>, <strong>Offset</strong></td>
+<td>Direction changes</td>
+</tr>
+<tr>
+<td><strong>Tee</strong>, <strong>Branch</strong></td>
+<td>Tee (branch and inlet), cross, lateral, wye</td>
+</tr>
+<tr>
+<td><strong>Pipe End</strong>, <strong>Reducer</strong>, <strong>Return</strong></td>
+<td>Flange, blind flange, cap; concentric, eccentric; U and bridge returns</td>
+</tr>
+<tr>
+<td><strong>Check Valve / Y Strainer</strong>, <strong>Inline Fitting</strong></td>
+<td>Coupling, expansion joint, flange pair, sight glass, union</td>
+</tr>
+<tr>
+<td><strong>Pipe 1</strong> - <strong>Pipe 7</strong></td>
+<td>The older pipe drawings (straight, tee, cross, curve, elbow, 30° bends), also stretchable. Pipe 1 is added 28 high; the others with the same pipe thickness as Pipe 1, so they join up. Pipe fittings (elbows, tees, crosses, reducers) always fill their node, so they stay joined to straight pipes when Run mode spreads the screen to the window.</td>
+</tr>
+</tbody>
+</table>
+<p>Animated pipes have <strong>Flow color</strong>, <strong>Direction</strong>, <strong>Speed</strong>, <strong>Show flow</strong> and <strong>Run Animation</strong>: moving dashes show
+flow while the tag is not 0. Pipes snap together on drop (hold <kbd>Alt</kbd> to place freely), and <strong>Standard pipe size</strong>
+resets a pipe to the standard 32 px (small bore 16 px) thickness. In Run mode, pipes are placed on whole screen pixels,
+so pipe runs stay joined at every resolution.</p>
+<h2 id="recipe">Recipe</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recipe Selection</strong></td>
+<td>A list of the project's recipes; clicking one selects it and loads it into the Recipe Table</td>
+</tr>
+<tr>
+<td><strong>Recipe Table</strong></td>
+<td>The selected recipe's ingredients: name, tag, value, min, max, the controller's live value and description. Values can be edited in Run mode; an out-of-range value turns red.</td>
+</tr>
+<tr>
+<td><strong>Read Recipe Button</strong></td>
+<td>Reads the recipe again (drops edits)</td>
+</tr>
+<tr>
+<td><strong>Save Edits Button</strong></td>
+<td>Saves the table's values into the recipe (sign-in required)</td>
+</tr>
+<tr>
+<td><strong>Upload Button</strong></td>
+<td>Copies the controller's current values into the table</td>
+</tr>
+<tr>
+<td><strong>Download Button</strong></td>
+<td>Writes the table's values to the controller after a confirmation (sign-in required; every value must be within min / max)</td>
+</tr>
+</tbody>
+</table>
+<p>The table and buttons follow a Recipe Selection named in their <strong>Recipe selection</strong> property (empty = the first one
+on the diagram), so one diagram can have several recipe areas. See <a href="recipes.html">Recipes</a>.</p>
+<h2 id="reporting">Reporting</h2>
+<p>Trends over logged history, for screens and for <a href="reports.html">reports</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Historical Trend</strong></td>
+<td>Lines of logged values over the last <strong>Hours back</strong></td>
+</tr>
+<tr>
+<td><strong>Spline Trend</strong></td>
+<td>The same with smoothed lines</td>
+</tr>
+<tr>
+<td><strong>Column Trend</strong></td>
+<td>Average per interval, as columns</td>
+</tr>
+<tr>
+<td><strong>Stock Trend</strong></td>
+<td>Open / high / low / close per interval (candlesticks)</td>
+</tr>
+</tbody>
+</table>
+<p>Without data, a sample curve marked <em>sample</em> is shown in the designer. See <a href="historical.html">Historical data and trends</a>.</p>
+<h2 id="sliders">Sliders</h2>
+<p><strong>Vertical Slider</strong> and <strong>Horizontal Slider</strong>: the tag is written when the thumb is released, and the readout follows
+while dragging. <strong>Min</strong>, <strong>Max</strong>, <strong>Step</strong>, <strong>Decimals</strong>, <strong>Title</strong>, <strong>Units</strong> and colors.</p>
+<h2 id="switches">Switches</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Selector switches 1–5</strong></td>
+<td><strong>Positions</strong>: 2 (left, right) or 3 (left, center, right), with a value per position (left 0, center 1, right 1 or 2). The handle turns to the position whose value equals the tag. In Run mode, click the left / center / right part to turn it there and write that value.</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>An on / off switch that writes 1 / 0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tanks">Tanks</h2>
+<p>Tanks 1–31 with <strong>Fill</strong> (0–100 %), <strong>Liquid color</strong>, <strong>Fill change time</strong> (how fast the level moves to a new value)
+and, on agitated tanks, <strong>Run Animation</strong>.</p>
+<h2 id="text">Text</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text</strong></td>
+<td><strong>Text</strong> (may embed tag values: <code>Level {Tank1_Level&#124;0.0} %</code>), <strong>Font size</strong> Auto or 8–72 pt, <strong>Bold</strong>, <strong>Align</strong>, <strong>Text color</strong> (empty follows the theme)</td>
+</tr>
+<tr>
+<td><strong>Text Input</strong></td>
+<td>Shows a String tag's text; the operator types and presses <kbd>Enter</kbd> (or leaves the box) to write it, and <kbd>Esc</kbd> cancels. <strong>Placeholder</strong>, <strong>Maximum length</strong> (1–4000, default 82, the size of a Logix STRING), Font size, Bold, Align, colors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trends">Trends</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live Trend</strong></td>
+<td>A moving chart of one or more tags (pens). <strong>Time span</strong> and <strong>Time span unit</strong>; <strong>Line thickness</strong>. Up to 15 minutes it plots values as they arrive; longer spans read logged history plus the newest values. A top bar (<strong>Show top bar</strong>) has Pause / Resume and <em>Show last [n] [unit]</em>.</td>
+</tr>
+<tr>
+<td><strong>Trend Up / Down / Left / Right</strong></td>
+<td>Move a trend's value axis (a quarter of its range) or time axis (a quarter of the window). Right stops at now.</td>
+</tr>
+<tr>
+<td><strong>Trend Pause</strong></td>
+<td>Pauses and resumes a trend</td>
+</tr>
+</tbody>
+</table>
+<p>Trend buttons are bound to a trend by its <strong>Trend</strong> property (empty = the first trend on the diagram). In Run mode,
+hold <kbd>Ctrl</kbd> and drag across any trend to zoom into that time range, or <kbd>Ctrl</kbd>+click to zoom in 2×. After a
+zoom or move, the trend stops following and shows <strong>Reset</strong>.</p>
+<h2 id="alarms">Alarms</h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alarm Banner</strong></td>
+<td>A list of current alarms or alarm history (see <a href="alarms.html#alarm-banner">Alarms</a>)</td>
+</tr>
+<tr>
+<td><strong>Acknowledge Button</strong></td>
+<td>Acknowledges the alarm selected in the banner</td>
+</tr>
+<tr>
+<td><strong>Acknowledge All Button</strong></td>
+<td>Acknowledges every unacknowledged alarm the banner shows</td>
+</tr>
+<tr>
+<td><strong>Alarm Up</strong> / <strong>Alarm Down</strong></td>
+<td>Select the row above / below in the banner (for touch screens)</td>
+</tr>
+</tbody>
+</table>
+<p>The buttons follow the banner named in their <strong>Alarm banner</strong> property (empty = the first banner on the diagram), and
+have <strong>Text</strong>, <strong>Font size</strong>, <strong>Color</strong> and <strong>Text color</strong>.</p>
+<h2 id="adding-your-own-symbols">Adding your own symbols</h2>
+<p>Put SVG files in the server's <code>wwwroot\symbols\{Group}</code> folder (for example <code>symbols\Pumps</code>). They appear in the
+Toolbox after MachineView.Server is restarted. ISA symbols use the same structure as the supplied files (PascalCase
+names, CSS classes). Scripts in SVG files are removed for safety.</p></article>
+<nav class="pager"><a class="prev" href="animation.html"><span>Previous</span>Tag bindings and animation</a><a class="next" href="images.html"><span>Next</span>Images</a></nav>
+<footer><span>MachineView Help</span><a href="objects.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#air-compressors-blowers-boilers-fans-hoppers-motors-pumps-reactors-valves">Air Compressors, Blowers, Boilers, Fans, Hoppers, Motors, Pumps, Reactors, Valves</a><a href="#buttons">Buttons</a><a href="#controllers">Controllers</a><a href="#conveyors">Conveyors</a><a href="#drawing">Drawing</a><a href="#gauges">Gauges</a><a href="#indicators">Indicators</a><a href="#industrial-and-mining">Industrial and Mining</a><a href="#isa">ISA</a><a href="#mixers">Mixers</a><a href="#navigation">Navigation</a><a href="#numeric">Numeric</a><a href="#pid">PID</a><a href="#pipes">Pipes</a><a href="#recipe">Recipe</a><a href="#reporting">Reporting</a><a href="#sliders">Sliders</a><a href="#switches">Switches</a><a href="#tanks">Tanks</a><a href="#text">Text</a><a href="#trends">Trends</a><a href="#alarms">Alarms</a><a href="#adding-your-own-symbols">Adding your own symbols</a></nav>
+</div></body></html>

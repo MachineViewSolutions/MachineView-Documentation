@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to MachineView | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html" aria-current="page">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Introduction</div>
+<article><h1 id="welcome-to-machineview">Welcome to MachineView</h1>
+<div class="hero"><img src="images/machineview-logo.svg" alt="MachineView logo"><div>
+<p><strong>MachineView</strong> is an HMI / SCADA system for industrial automation. You design operator screens,
+connect to PLCs and smart devices, raise and record alarms, log process history, run recipes and reports, and serve
+the data to other systems over MQTT and OPC UA. Everything runs in a web browser.</p></div></div>
+
+<p>MachineView has two modes:</p>
+<ul>
+<li><strong>Design mode</strong> (the <em>designer</em>, at <code>/design</code>). Engineers set up projects, drivers, tags, screens, alarms and every
+  other function here. The workspace is laid out like Visual Studio: a Solution Explorer, a Toolbox, a Properties
+  window and documents that you can dock anywhere.</li>
+<li><strong>Run mode</strong> (the <em>runtime</em>, at <code>/run</code>). Operators use the finished screens here. The runtime runs in any modern
+  browser, on a PC, a panel PC or a tablet. Screens scale to fit the display, from a small touch panel to a 4K or
+  ultrawide monitor.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<div class="cards">
+<a href="getting-started.html"><strong>Getting started</strong><span>First sign-in, your first project, your first screen.</span></a>
+<a href="architecture.html"><strong>System architecture</strong><span>The programs, folders, settings and ports.</span></a>
+<a href="workspace.html"><strong>Designer workspace</strong><span>Menus, panels, toolbar, layouts and keyboard shortcuts.</span></a>
+<a href="drivers.html"><strong>Communication drivers</strong><span>Allen-Bradley, Siemens, Modbus, Omron, Mitsubishi, OPC UA, MQTT and more.</span></a>
+<a href="tags.html"><strong>Data tags</strong><span>Memory, device and MQTT tags, data types, scaling and browsing.</span></a>
+<a href="diagrams.html"><strong>Diagram design</strong><span>Build operator screens with the Toolbox and Properties.</span></a>
+<a href="objects.html"><strong>Display objects</strong><span>Reference for every object in the Toolbox.</span></a>
+<a href="alarms.html"><strong>Alarms</strong><span>Conditions, priorities, acknowledgement, banners and sounds.</span></a>
+<a href="historical.html"><strong>Historical data</strong><span>Logging, retention, compression and trends.</span></a>
+<a href="runtime.html"><strong>Runtime operation</strong><span>What operators see and how they use it.</span></a>
+<a href="security.html"><strong>Users and security</strong><span>Access levels 0–10, screen and control security.</span></a>
+<a href="troubleshooting.html"><strong>Troubleshooting</strong><span>Common problems and how to fix them.</span></a>
+</div>
+
+<h2 id="what-machineview-does">What MachineView does</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Summary</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projects</td>
+<td>Any number of projects on one server. Each has its own screens, tags, drivers and settings. One is the <em>startup project</em> that Run opens.</td>
+<td><a href="projects.html">Projects</a></td>
+</tr>
+<tr>
+<td>Drivers</td>
+<td>Native drivers for 21 protocols. No OPC server or gateway is needed in between.</td>
+<td><a href="drivers.html">Drivers</a></td>
+</tr>
+<tr>
+<td>Tags</td>
+<td>Memory, device and MQTT tags with 11 data types, linear scaling, folders, browse and structure (UDT) import.</td>
+<td><a href="tags.html">Tags</a></td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>Full screens and popups built from more than 500 symbols and components. They have animation, navigation, parameters and security.</td>
+<td><a href="diagrams.html">Diagrams</a></td>
+</tr>
+<tr>
+<td>Alarms</td>
+<td>Several conditions per alarm (limits, deviation, rate of change) with priorities, deadband, classes, groups, four-state acknowledgement and spoken or WAV sounds.</td>
+<td><a href="alarms.html">Alarms</a></td>
+</tr>
+<tr>
+<td>Historian</td>
+<td>Periodic or on-change logging with per-tag retention and automatic compression, shown in trends.</td>
+<td><a href="historical.html">Historical</a></td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Letter-page reports designed like screens. They are produced as PDF on request, on a schedule or on a tag event, then saved, e-mailed or printed.</td>
+<td><a href="reports.html">Reports</a></td>
+</tr>
+<tr>
+<td>Recipes</td>
+<td>Named sets of setpoints. Operators select, edit, upload and download them on the screens.</td>
+<td><a href="recipes.html">Recipes</a></td>
+</tr>
+<tr>
+<td>Expressions</td>
+<td>Formulas over tags that write their result to a tag. They have 60+ functions, IF and CASE.</td>
+<td><a href="expressions.html">Expressions</a></td>
+</tr>
+<tr>
+<td>E-mail alerts</td>
+<td>Messages on tag conditions, alarms, dates or times of day, sent through your SMTP server.</td>
+<td><a href="email-alerts.html">Email alerts</a></td>
+</tr>
+<tr>
+<td>MQTT broker</td>
+<td>A built-in MQTT 3.1.1 / 5.0 broker per project. Devices publish straight to MachineView.</td>
+<td><a href="mqtt.html">MQTT broker</a></td>
+</tr>
+<tr>
+<td>OPC UA server</td>
+<td>A built-in OPC UA server per project. It exposes the project's tags to other systems.</td>
+<td><a href="opcua.html">OPC UA server</a></td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>A primary and a secondary server with automatic failover and replication.</td>
+<td><a href="redundancy.html">Redundancy</a></td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Daily automatic and manual project backups, and restore.</td>
+<td><a href="projects.html#backup-and-restore">Projects</a></td>
+</tr>
+<tr>
+<td>Diagnostic Assistant</td>
+<td>An offline assistant that answers from the help, the project, live status and the logs.</td>
+<td><a href="ai-assistant.html">Diagnostic Assistant</a></td>
+</tr>
+<tr>
+<td>Git / GitHub</td>
+<td>Each project in its own Git repository: commit, history, restore, branches, push and pull to GitHub.</td>
+<td><a href="git.html">Git and GitHub</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="conventions-in-this-documentation">Conventions in this documentation</h2>
+<ul>
+<li><strong>Bold</strong> text names something you click or type: a menu, button, field or option.</li>
+<li><strong>File → Project Backup...</strong> means: open the <strong>File</strong> menu and choose <strong>Project Backup...</strong>.</li>
+<li><code>C:\MachineView</code> is the default <em>data folder</em>. Your system may use another folder (see
+  <a href="architecture.html#the-data-folder">System architecture</a>).</li>
+<li>Keys are shown like <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Safety</p>
+<p>MachineView is a supervisory system. It is <strong>not</strong> a safety system. Emergency stops, guards, interlocks and other
+safety functions must be done in the PLC and in hard-wired safety circuits, never only on an HMI screen. Test every
+write, recipe download and command on a test system before you use it on production equipment.</p>
+</div>
+<h2 id="searching-this-help">Searching this help</h2>
+<p>Type in <strong>Search the documentation</strong> at the top left. Search finds every section that contains all the words you
+type. Press <kbd>Enter</kbd> to open the first result, or <kbd>Esc</kbd> to clear the search. Press <kbd>/</kbd> on any page to
+jump to the search box.</p></article>
+<nav class="pager"><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
+<footer><span>MachineView Help</span><a href="index.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#where-to-start">Where to start</a><a href="#what-machineview-does">What MachineView does</a><a href="#conventions-in-this-documentation">Conventions in this documentation</a><a href="#searching-this-help">Searching this help</a></nav>
+</div></body></html>

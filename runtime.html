@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runtime operation | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html" aria-current="page">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Operation</div>
+<article><h1 id="runtime-operation">Runtime operation</h1>
+<p>This topic is for operators and for those who set up operator stations. It describes what you see and do in Run mode.</p>
+<h2 id="opening-the-runtime">Opening the runtime</h2>
+<ul>
+<li>Open the server address in a browser, for example <code>https://mv-server:5001</code>. The startup project's Main screen
+  opens.</li>
+<li>Or open a project or screen directly: <code>/run/Line1</code>, or <code>/run/Line1/Boiler</code>.</li>
+<li>From the designer, select <strong>Run</strong> (administrators).</li>
+</ul>
+<p>Bookmark the address you need, or set the browser to open it at startup (see <a href="#operator-stations">Operator stations</a>).</p>
+<h2 id="the-screen">The screen</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu bar</td>
+<td><strong>MachineView</strong>, <strong>Navigation</strong>, <strong>Reports</strong> (when the project has reports), <strong>Theme</strong>, <strong>Pan</strong>, the project name, <strong>Design</strong> (administrators), the user, <strong>Login</strong> / <strong>Logout</strong>, <strong>Full screen</strong></td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>The diagram, scaled to fill the window</td>
+</tr>
+<tr>
+<td>Overlay (top right)</td>
+<td><strong>Home</strong> (back to the Main screen), on screens other than the Main one</td>
+</tr>
+<tr>
+<td>Status bar</td>
+<td>The server connection</td>
+</tr>
+</tbody>
+</table>
+<p>The screen scales to any window size and keeps its proportions. The layout spreads across wider screens. Resizing
+the window, or going full screen, re-fits the screen.</p>
+<h2 id="viewing-and-operating">Viewing and operating</h2>
+<p>By default, anyone can <strong>view</strong> screens without signing in: values, alarms, trends and navigation work, and the menu
+bar shows <strong>View only</strong>. To <strong>operate</strong>, you must sign in with <strong>Login</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Needs a sign-in</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing values</td>
+<td>Buttons, switches, sliders, numeric and text inputs, touch actions</td>
+</tr>
+<tr>
+<td>Acknowledging alarms</td>
+<td>Acknowledge buttons and the banner's acknowledge icons</td>
+</tr>
+<tr>
+<td>Recipes</td>
+<td>Save Edits and Download</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>The Reports menu</td>
+</tr>
+</tbody>
+</table>
+<p>When you are not signed in, a write shows <em>Sign in to operate</em>, and the control returns to the tag's value. Your
+access level then decides which screens and controls you may use (see <a href="security.html">Users and security</a>). An
+administrator can switch view-only access off, so that the runtime needs a sign-in for everything.</p>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li><strong>Navigation</strong> menu: every screen marked as a navigation diagram, in folders. The current screen is checked.
+  Screens above your access level are greyed out with a lock.</li>
+<li><strong>Navigation buttons</strong> on the screens open other screens or popups.</li>
+<li><strong>Previous</strong> buttons go back to the screen shown before.</li>
+<li><strong>Home</strong> (top right) returns to the Main screen.</li>
+<li>Clicking equipment may open a faceplate popup, if the project is set up that way.</li>
+</ul>
+<p><strong>Popups</strong> open on top of the screen. Close a popup with the <strong>×</strong> at its top right.
+Several popups can be open at once.</p>
+<h2 id="using-controls">Using controls</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pushbutton / Button</strong></td>
+<td><em>Momentary</em>: active while you hold it. <em>Maintained</em>: each click switches it on or off.</td>
+</tr>
+<tr>
+<td><strong>Selector switch</strong></td>
+<td>Click the left, center or right part to turn it to that position</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>Click to switch on or off</td>
+</tr>
+<tr>
+<td><strong>Slider</strong></td>
+<td>Drag the thumb; the value is written when you release it</td>
+</tr>
+<tr>
+<td><strong>Numeric Input</strong></td>
+<td>Type a value, or use the arrows. The value is limited to the control's range.</td>
+</tr>
+<tr>
+<td><strong>Text Input</strong></td>
+<td>Type, then press <kbd>Enter</kbd> or leave the box to write; <kbd>Esc</kbd> cancels</td>
+</tr>
+<tr>
+<td><strong>Touch areas</strong></td>
+<td>Some objects act as buttons or open popups when clicked</td>
+</tr>
+</tbody>
+</table>
+<p>If a control needs a higher access level than yours, you see <em>Access denied - Changing this needs access level N or
+higher</em>, and nothing is written.</p>
+<h3 id="virtual-keyboard">Virtual keyboard</h3>
+<p>On screens set up for touch panels, an on-screen keyboard opens when you tap a text or number box.</p>
+<h2 id="alarms">Alarms</h2>
+<p>The <strong>Alarm Banner</strong> lists the alarms:</p>
+<ul>
+<li><strong>Red, blinking</strong>: active and not acknowledged. <strong>Red</strong>: active and acknowledged. <strong>Amber</strong>: back to normal, but not
+  acknowledged.</li>
+<li>Click a row to select it. Then select <strong>Acknowledge</strong> (in the banner's top bar, or an Acknowledge button) to
+  acknowledge it, or <strong>Acknowledge All</strong> to acknowledge every alarm the banner shows.</li>
+<li><strong>Filter</strong> narrows the list, for example to one class or to high priorities. <strong>Reset Filter</strong> goes back to the
+  default.</li>
+<li><strong>Alarm Up</strong> / <strong>Alarm Down</strong> buttons move the selection on touch screens.</li>
+<li>New alarms may be announced by speech or a sound. Click the page once after it opens, so the browser allows sound.</li>
+</ul>
+<h2 id="trends">Trends</h2>
+<ul>
+<li><kbd>Ctrl</kbd>+drag across a trend to zoom into that time range; <kbd>Ctrl</kbd>+click to zoom in 2×.</li>
+<li>Trend buttons move the view up, down, left and right; <strong>Pause</strong> freezes the trend.</li>
+<li><strong>Reset</strong> returns to the normal moving view.</li>
+<li>In the trend's top bar, <em>Show last [n] [unit]</em> changes the time span for this screen.</li>
+</ul>
+<h2 id="recipes">Recipes</h2>
+<ol>
+<li>Select the recipe in the <strong>Recipe Selection</strong>.</li>
+<li>Check the values in the <strong>Recipe Table</strong>. The <em>live</em> column shows the controller's current values.</li>
+<li>Change values if needed (values outside their range turn red).</li>
+<li>Select <strong>Download</strong> and confirm, to write the values to the controller.</li>
+<li><strong>Save Edits</strong> keeps your changes in the recipe. <strong>Upload</strong> copies the controller's current values into the table.</li>
+</ol>
+<h2 id="reports">Reports</h2>
+<p><strong>Reports</strong> in the menu bar lists the project's reports. <strong>View now</strong> makes a PDF with the latest values. The saved
+PDFs of each report are listed below it. PDFs open in a new browser tab.</p>
+<h2 id="pan-zoom-and-full-screen">Pan, zoom and full screen</h2>
+<ul>
+<li><strong>Pan</strong>: when on, drag the screen to move it and use the mouse wheel to zoom. Turn it off to fit the screen to the
+  window again.</li>
+<li><strong>Full screen</strong> (top right) hides the browser bars, for a cleaner operator display. Press <kbd>Esc</kbd> or <kbd>F11</kbd> to leave.</li>
+<li><strong>Theme</strong>: Light or Dark.</li>
+</ul>
+<h2 id="connection">Connection</h2>
+<p>The status bar shows the connection to the server. If the connection drops, the screen reconnects by itself, and
+values flow again. With <a href="redundancy.html">redundancy</a>, the screen moves to the active server by itself, after a
+<em>Switching to the active server</em> notice.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When values stop updating or the connection is lost, the last values on the screen may be out of date. Follow
+your site's procedures; do not operate equipment on stale values.</p>
+</div>
+<h2 id="operator-stations">Operator stations</h2>
+<p>For a dedicated operator PC or panel:</p>
+<ul>
+<li>Start the browser in <strong>kiosk / app mode</strong> on the runtime address, for example
+  <code>chrome --kiosk --autoplay-policy=no-user-gesture-required https://mv-server:5001/run/Line1</code>.</li>
+<li>Set the screen resolution to the one the screens were designed for, if possible.</li>
+<li>Turn on the diagrams' <strong>Virtual keyboard</strong> for touch panels without a keyboard.</li>
+<li>Give each operator their own user account, so that the event log shows who did what.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="opcua.html"><span>Previous</span>OPC UA server</a><a class="next" href="security.html"><span>Next</span>Users and security</a></nav>
+<footer><span>MachineView Help</span><a href="runtime.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#opening-the-runtime">Opening the runtime</a><a href="#the-screen">The screen</a><a href="#viewing-and-operating">Viewing and operating</a><a href="#navigation">Navigation</a><a href="#using-controls">Using controls</a><a href="#alarms">Alarms</a><a href="#trends">Trends</a><a href="#recipes">Recipes</a><a href="#reports">Reports</a><a href="#pan-zoom-and-full-screen">Pan, zoom and full screen</a><a href="#connection">Connection</a><a href="#operator-stations">Operator stations</a></nav>
+</div></body></html>

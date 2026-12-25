@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag bindings and animation | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html" aria-current="page">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Screens</div>
+<article><h1 id="tag-bindings-and-animation">Tag bindings and animation</h1>
+<p>Objects on a diagram come alive through <em>tag bindings</em>. A pump turns while its run tag is 1, a tank fills with its
+level, a lamp changes color with a state, a button writes a command, and a faceplate opens when an object is clicked.
+This topic explains how bindings work. The <a href="objects.html">Display objects reference</a> lists what each object offers.</p>
+<h2 id="two-kinds-of-tag-properties">Two kinds of tag properties</h2>
+<ul>
+<li><strong>Value objects</strong> have their own <strong>Tag</strong> property among their properties: displays, inputs, gauges, sliders,
+  trends, PID faceplates, Text Input and the Value object. Set the Tag and the object shows (and, for inputs, writes)
+  that tag.</li>
+<li><strong>Animations</strong> are set in the <strong>Tags</strong> section of the Properties window, under the object's own properties. Here
+  one object can be driven by several tags, one tag per animation.</li>
+</ul>
+<h2 id="the-tags-section">The Tags section</h2>
+<ol>
+<li>Select the object on the diagram.</li>
+<li>In <strong>Properties</strong>, under <strong>Tags</strong>, select <strong>Add Tag</strong> and pick a tag. Use the tag picker's folder tree and search
+   box, or select <strong>#</strong> to type a <a href="#parameters">parameter</a> pattern instead.</li>
+<li>Tick what the tag drives. The options of each animation appear under it once it is ticked.</li>
+<li>Select <strong>Add Tag</strong> again to bind another tag to other animations.</li>
+</ol>
+<p>Each animation can be driven by one tag only. An animation already bound to another tag is greyed out and shows that
+tag's name. Remove a tag with its delete button; its animations go with it.</p>
+<h3 id="animations">Animations</h3>
+<table>
+<thead>
+<tr>
+<th>Animation</th>
+<th>Objects</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run Animation</strong></td>
+<td>Symbols with moving parts: fans, pumps, blowers, motors, agitators, mixers, conveyors, animated pipes</td>
+<td>Runs while the tag is not 0.</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td>Symbols with state colors: blowers, boilers, conveyors, fans, indicators, motors, pumps, valves, mixers, mining and industrial symbols; ISA symbols; pushbuttons; the Button</td>
+<td>Recolors the object by the tag's value (see <a href="#color-and-states">Color and states</a>). ISA symbols use an active line color while the tag is not 0.</td>
+</tr>
+<tr>
+<td><strong>Fill</strong></td>
+<td>Tanks, mixers, reactors</td>
+<td>Fill level from 0 to 100 %</td>
+</tr>
+<tr>
+<td><strong>Visibility</strong></td>
+<td>Almost every object</td>
+<td>Shows the object only while the tag equals <strong>Visible value</strong></td>
+</tr>
+<tr>
+<td><strong>On Press</strong> / <strong>On Release</strong></td>
+<td>Every object except Navigation Buttons</td>
+<td>Writes to the tag when the object is pressed / released (see <a href="#touch-actions">Touch actions</a>)</td>
+</tr>
+<tr>
+<td><strong>Mode</strong></td>
+<td>Buttons and pushbuttons</td>
+<td>Momentary or Maintained write (see <a href="objects.html#buttons">Buttons</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>In the designer, animations do not run, so the screen stays still while you work. They run only in Run mode.</p>
+<h2 id="color-and-states">Color and states</h2>
+<p>Recolorable symbols have <strong>Color</strong> and <strong>States</strong>:</p>
+<ul>
+<li><strong>Color</strong> recolors the whole symbol, or its main part (for example a fan's blades or an indicator's lens). Empty
+  means the symbol's own colors. Recoloring keeps the drawing's shading and highlights.</li>
+<li><strong>States</strong> is a list of <em>tag value → color</em>, by default <code>0</code> and <code>1</code>. Select <strong>Add state</strong> for more states. In Run
+  mode, the state whose value equals the tag gives the color. A state without a color uses <strong>Color</strong>.</li>
+<li>Each state can <strong>Blink</strong> between its color and a second color, about once a second. An empty second color uses the
+  object's default color.</li>
+</ul>
+<p>Typical states for a motor:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Color</th>
+<th>Blink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Grey (stopped)</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Green (running)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Red (fault)</td>
+<td>Blink with dark red</td>
+</tr>
+</tbody>
+</table>
+<p>Every color box has a color picker with a standard palette and <strong>Saved colors</strong>: up to 48 colors kept per project.
+Select <strong>Save</strong> to add the color you are picking, click a saved color to reuse it exactly, or hover a saved color and
+click its <strong>×</strong> to remove it. Every color box of the project shows the same saved list.</p>
+<h2 id="visibility">Visibility</h2>
+<p>Tick <strong>Visibility</strong> for a tag, then set <strong>Visible value</strong>. In Run mode, the object is shown only while the tag equals
+that value (1 / 0 for on / off tags). Otherwise it is hidden: nothing is drawn and clicks pass through it. A tag that
+has no value yet also hides the object. The designer always shows the object.</p>
+<p>Use visibility for fault messages, mode-dependent controls, or <em>Local / Remote</em> overlays. Trends, report objects,
+alarm objects and recipe objects do not have Visibility.</p>
+<h2 id="touch-actions">Touch actions</h2>
+<p><strong>On Press</strong> and <strong>On Release</strong> make any object act as a button:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Needs</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Toggle tag</strong></td>
+<td>A tag</td>
+<td>1 when the tag is 0, otherwise 0</td>
+</tr>
+<tr>
+<td><strong>Set tag value</strong></td>
+<td>A tag and a value</td>
+<td>The value</td>
+</tr>
+<tr>
+<td><strong>Navigation</strong></td>
+<td>A diagram, optional parameters</td>
+<td>Opens the diagram, or the popup on top (no tag needed)</td>
+</tr>
+</tbody>
+</table>
+<p>For navigation, tick <em>On Press go to diagram</em> (or on release) under the tags and pick the diagram. Releasing the
+pointer outside the object also counts as On Release. Touch actions work in Run mode only, and they respect the
+object's <a href="#security">Security</a>.</p>
+<p>Example: a pump symbol with <strong>On Press → Navigation</strong> to the popup <em>PumpFaceplate</em>, with parameter <code>#1 = Pump1</code>.</p>
+<h2 id="security">Security</h2>
+<p>Objects that change values have a <strong>Security</strong> setting at the bottom of the Tags section. These are buttons,
+pushbuttons, switches, selector switches, sliders, Numeric Input, Text Input, the recipe Download button, and any
+object with On Press / On Release set to Toggle or Set. The choices are:</p>
+<ul>
+<li><code>* - No security (everyone)</code> (the default), or</li>
+<li><strong>Level 1</strong> to <strong>Level 10</strong>, shown with the level names from Users.</li>
+</ul>
+<p>A user below that level gets <em>Access denied - Changing this needs access level N or higher</em>, and nothing is written.
+The server checks every write as well. See <a href="security.html#control-security">Users and security</a>.</p>
+<h2 id="parameters">Parameters</h2>
+<p>Parameters let one diagram serve many pieces of equipment. Instead of a fixed tag, a tag field holds a <strong>pattern</strong>
+with <code>#1</code> to <code>#5</code> in it:</p>
+<ol>
+<li>On a tag field, select <strong>#</strong> to switch it to a text pattern, for example <code>#1_Speed</code>, <code>#1_Run</code> or
+   <code>Line#2.Motor#1</code>.</li>
+<li>On the Navigation Button or touch action that opens the diagram, set the <strong>Parameters</strong>: <code>#1 = Pump1</code>, <code>#2 = 3</code>.
+   Select <strong>Add #n</strong> for more.</li>
+<li>When the diagram opens, each <code>#n</code> is replaced by its value, and the resulting tag name is looked up (not
+   case-sensitive). <code>#1_Speed</code> with <code>#1 = Pump1</code> becomes the tag <code>Pump1_Speed</code>.</li>
+</ol>
+<p>Name tags in a regular way to get the most from this: <code>Pump1_Run</code>, <code>Pump1_Speed</code>, <code>Pump1_Fault</code>, <code>Pump2_Run</code> and so
+on.</p>
+<ul>
+<li>Texts can use parameters too: <code>{#1_Speed|0.0}</code> shows the live value of <code>Pump1_Speed</code>.</li>
+<li>A parameter value can itself be <code>#1</code>, which passes on the current diagram's own <code>#1</code> to the next diagram.</li>
+<li>In the browser, the parameters show in the address as <code>?p1=Pump1&amp;p2=3</code>, so a parameterised screen can be
+  bookmarked.</li>
+<li>Diagrams opened from the Navigation menu get no parameters. Use Navigation Buttons for parameterised diagrams.</li>
+<li>For tags given by a parameter, write security is checked in the screen. Give such controls a Security level.</li>
+</ul>
+<h2 id="run-animation-and-the-tag">Run Animation and the Tag</h2>
+<p>On symbols whose single <strong>Tag</strong> drives everything (older diagrams), the Tag drives the run animation and the state
+colors. With no tag set, a ticked Run Animation runs all the time in Run mode. On tanks and mixers, the <strong>Fill tag</strong>
+drives the level, so the agitator can follow a separate run tag. The first edit in the Tags section converts an older
+node to the bindings described here. It keeps working unchanged until then.</p></article>
+<nav class="pager"><a class="prev" href="diagrams.html"><span>Previous</span>Diagram design</a><a class="next" href="objects.html"><span>Next</span>Display objects reference</a></nav>
+<footer><span>MachineView Help</span><a href="animation.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#two-kinds-of-tag-properties">Two kinds of tag properties</a><a href="#the-tags-section">The Tags section</a><a href="#color-and-states">Color and states</a><a href="#visibility">Visibility</a><a href="#touch-actions">Touch actions</a><a href="#security">Security</a><a href="#parameters">Parameters</a><a href="#run-animation-and-the-tag">Run Animation and the Tag</a></nav>
+</div></body></html>

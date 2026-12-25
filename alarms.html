@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alarms | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html" aria-current="page">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
+<article><h1 id="alarms">Alarms</h1>
+<p>An <em>alarm</em> watches one tag and becomes active when one of its conditions is met, for example <em>Level &gt; 90</em>. Active
+alarms show in alarm banners, can be announced with speech or a sound, can send e-mails, and are recorded in the
+alarm history with every acknowledgement. The AlarmService evaluates alarms on every new value of their tags.</p>
+<h2 id="creating-an-alarm">Creating an alarm</h2>
+<ol>
+<li>Right-click <strong>Alarms</strong> → <strong>Add New Alarm...</strong>, or open <strong>Alarms → Alarm definitions</strong> and select <strong>Add Alarm</strong>.</li>
+<li>
+<p>Fill in the alarm:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Unique in the project, for example <code>Tank1_Level</code></td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text, for example <em>Tank 1 level</em></td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>A disabled alarm is never active</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>The tag to watch: a numeric or Bool tag</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>Optional, for example <em>Process</em>, <em>Safety</em>, <em>Maintenance</em>. Suggestions come from the classes already used.</td>
+</tr>
+<tr>
+<td><strong>Group</strong></td>
+<td>Optional, for example <em>Line 1</em>, <em>Utilities</em>. Used for filters and e-mail alerts.</td>
+</tr>
+<tr>
+<td><strong>Deadband</strong></td>
+<td>The value must come back past the limit by this much before the condition clears (see <a href="#deadband">Deadband</a>)</td>
+</tr>
+<tr>
+<td><strong>Conditions</strong></td>
+<td>One or more conditions (see below)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Add Condition</strong> for each condition, then <strong>Save</strong>.</p>
+</li>
+</ol>
+<h2 id="conditions">Conditions</h2>
+<p>One alarm can have several conditions on its tag, each with its own message and priority:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Condition</strong></td>
+<td><code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code> <code>=</code> <code>&lt;&gt;</code>, <strong>± deviation</strong> or <strong>Δ rate of change</strong></td>
+</tr>
+<tr>
+<td><strong>Setpoint</strong> / limit</td>
+<td>The value to compare with</td>
+</tr>
+<tr>
+<td><strong>Priority</strong></td>
+<td>1 to 1000; higher is more important</td>
+</tr>
+<tr>
+<td><strong>Message</strong></td>
+<td>The text operators see. It can show tag values: <code>High level: {Tank1_Level&#124;0.0} %</code></td>
+</tr>
+</tbody>
+</table>
+<p>When several conditions are met at the same time, the one with the <strong>highest priority</strong> is the alarm's active
+condition. A typical level alarm:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Setpoint</th>
+<th>Priority</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>80</td>
+<td>500</td>
+<td>High level</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>95</td>
+<td>800</td>
+<td>High high level</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>10</td>
+<td>500</td>
+<td>Low level</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>5</td>
+<td>800</td>
+<td>Low low level</td>
+</tr>
+</tbody>
+</table>
+<p>For a Bool tag, use <code>= 1</code> (or <code>= 0</code> for a <em>not running</em> alarm).</p>
+<h3 id="deviation">Deviation</h3>
+<p><strong>± deviation</strong> is active while the tag is more than the limit away from a <strong>reference</strong>, up or down. The reference
+is a fixed value or another tag, for example a controller's setpoint. A change of the reference tag re-evaluates the
+alarm. Example: <em>Temperature deviates more than 5 °C from its setpoint.</em></p>
+<h3 id="rate-of-change">Rate of change</h3>
+<p><strong>Δ rate of change</strong> is active while the tag changes faster than the limit per <strong>second</strong>, <strong>minute</strong> or <strong>hour</strong>,
+up or down. MachineView measures the change over the last period. Until it has a full period of values, it scales
+the change so far (it needs at least 5 seconds, or the period if that is shorter). It checks every second, so the
+alarm clears when the value stops changing. Example: <em>Pressure rises or falls more than 2 bar per minute.</em></p>
+<h3 id="deadband">Deadband</h3>
+<p>Deadband stops an alarm from chattering when the value hovers around the limit. With limit <code>&gt; 80</code> and deadband 2,
+the alarm becomes active above 80 but clears only below 78. Deadband applies to every condition of the alarm.</p>
+<h2 id="alarm-states-and-acknowledgement">Alarm states and acknowledgement</h2>
+<p>Every alarm is in one of four states:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+<th>Banner color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Active and Unacknowledged</strong></td>
+<td>The condition is met and nobody has acknowledged it</td>
+<td>Red, blinking</td>
+</tr>
+<tr>
+<td><strong>Active and Acknowledged</strong></td>
+<td>The condition is still met; an operator has acknowledged it</td>
+<td>Red</td>
+</tr>
+<tr>
+<td><strong>Inactive and Unacknowledged</strong></td>
+<td>The value is back to normal, but nobody acknowledged the alarm</td>
+<td>Amber</td>
+</tr>
+<tr>
+<td><strong>Inactive and Acknowledged</strong></td>
+<td>Finished; no longer listed as a current alarm</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A condition becoming met, or a higher-priority condition taking over, makes the alarm <strong>Active and
+  Unacknowledged</strong> again.</li>
+<li>Acknowledging records the user's name and the time.</li>
+<li>Operators must be signed in to acknowledge.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Acknowledging an alarm only confirms that the operator has seen it. It does not reset equipment or make anything
+safe.</p>
+</div>
+<h2 id="alarm-banner">Alarm banner</h2>
+<p><strong>Toolbox → Alarms → Alarm Banner</strong> shows alarms on a screen.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Current alarms only</strong></td>
+<td>On: current alarms (all but <em>Inactive and Acknowledged</em>). Off: alarm history over the last <strong>Hours back</strong> (default 24).</td>
+</tr>
+<tr>
+<td><strong>Rows shown</strong></td>
+<td>Most rows shown (default 50)</td>
+</tr>
+<tr>
+<td><strong>Class filter</strong>, <strong>Group filter</strong></td>
+<td>Empty = all, or a comma-separated list</td>
+</tr>
+<tr>
+<td><strong>Filter</strong></td>
+<td>The banner's default filter (see below)</td>
+</tr>
+<tr>
+<td><strong>Columns</strong></td>
+<td>Each column with <strong>Show</strong> and a <strong>width</strong> in pixels: Time, State, Alarm, Class, Group, Value, Message and User (User appears in the history). Message takes the remaining width unless it has a width.</td>
+</tr>
+<tr>
+<td><strong>Show top bar (acknowledge, filter)</strong></td>
+<td>Shows or hides the top bar</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>top bar</strong> has, from left to right: <strong>Acknowledge</strong> (the selected alarm), <strong>Acknowledge All</strong>, <strong>Reset Filter</strong>,
+<strong>Filter</strong>, the filter text and the number of unacknowledged alarms. In Run mode, click a row to select it.</p>
+<p>In the designer the banner is empty (<em>Alarms are shown in Run mode</em>).</p>
+<h3 id="filters">Filters</h3>
+<p>A filter is a list of conditions, each made of a <strong>field</strong>, an <strong>operator</strong> and a <strong>value</strong>, optionally with <strong>NOT</strong>.
+The conditions are joined with <strong>AND</strong> / <strong>OR</strong>; AND binds before OR.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>State</strong></td>
+<td>The four states, plus <em>Active</em>, <em>Inactive</em>, <em>Acknowledged</em>, <em>Unacknowledged</em></td>
+</tr>
+<tr>
+<td><strong>Class</strong>, <strong>Group</strong>, <strong>Message</strong>, <strong>Alarm</strong></td>
+<td>Text</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>The condition's priority</td>
+</tr>
+</tbody>
+</table>
+<p>Operators: <em>is</em>, <em>contains</em>, <em>starts with</em>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&lt;</code>. Example: <em>Severity &gt;= 700 AND State is
+Unacknowledged</em>.</p>
+<p>In Run mode, <strong>Filter</strong> opens the filter editor. A change applies to that screen only; <strong>Reset Filter</strong> returns to the
+banner's default. Opening the screen again also starts from the default.</p>
+<h3 id="alarm-buttons">Alarm buttons</h3>
+<p>For touch screens, add <strong>Acknowledge Button</strong>, <strong>Acknowledge All Button</strong>, <strong>Alarm Up</strong> and <strong>Alarm Down</strong>. Alarm Up
+and Alarm Down select the row above or below and scroll it into view. Acknowledge All acknowledges every
+unacknowledged alarm the banner covers, with its filters.</p>
+<h2 id="alarm-sounds">Alarm sounds</h2>
+<p><strong>Alarms → Alarm Sounds</strong> sets how Run screens announce a new active alarm:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text to speech</strong></td>
+<td><strong>Voice</strong> (the browser's voices, or <em>Browser default</em>), <strong>Message</strong> (default <code>Alarm. {Name}. {Message}</code>; also <code>{Priority}</code>, <code>{Value}</code>, <code>{Class}</code>, <code>{Group}</code>), <strong>Speed</strong>, <strong>Preview</strong></td>
+</tr>
+<tr>
+<td><strong>Sound</strong></td>
+<td>Choose the <strong>Sound</strong> from the list: six built-in sounds (<em>Alarm 1</em> to <em>Alarm 6 (built-in)</em>) and the project's own WAV files. <strong>Upload</strong> adds a WAV file (at most 10 MB); delete removes an uploaded file (built-in sounds cannot be deleted). <strong>Preview</strong> plays the selection.</td>
+</tr>
+</tbody>
+</table>
+<p>Both are off by default, and only one can be on at a time. <strong>Volume</strong> applies to both. Select <strong>Save</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Browsers start sound only after the page has been clicked once. On a dedicated operator station, start the
+browser in kiosk mode with autoplay allowed, for example Chrome with
+<code>--autoplay-policy=no-user-gesture-required</code>.</p>
+</div>
+<h2 id="alarm-history">Alarm history</h2>
+<p><strong>Alarms → Alarm history</strong> lists recorded events. Pick the period and select <strong>Load</strong>. Each event shows Time, Alarm,
+State, Message, Value, and the User for acknowledgements. <strong>Filter</strong> opens the same filter as the alarm banner (state,
+class, group, severity, message, alarm name); <strong>Reset Filter</strong> shows all events again. Messages keep the tag values from the moment the event was
+recorded.</p>
+<p>Events older than 30 days are compressed automatically to save space. This is invisible when you read the history.</p>
+<h2 id="import-and-export">Import and export</h2>
+<p><strong>Tools → Alarm Import / Export...</strong> exchanges alarms with Excel: one row per condition, rows with the same Name form
+one alarm, and tags are given by name. Deviation and rate-of-change conditions use the columns Reference,
+ReferenceTag and RatePeriodSeconds. Imported conditions replace the alarm's existing conditions. See
+<a href="import-export.html">Import and export</a>.</p>
+<h2 id="good-practice">Good practice</h2>
+<ul>
+<li>Give every alarm a clear message that says <strong>what</strong> is wrong, for example <em>Tank 1 level high high</em> rather than
+  <em>Alarm 17</em>.</li>
+<li>Use priorities consistently, for example 100–399 low, 400–699 medium, 700–1000 high.</li>
+<li>Use deadband on analog alarms, and a delay in the PLC for very noisy signals.</li>
+<li>Use classes and groups so that each area's banner and e-mail alerts show only their own alarms.</li>
+<li>Review alarms that are often active and unacknowledged. An alarm that operators ignore is not doing its job.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="images.html"><span>Previous</span>Images</a><a class="next" href="historical.html"><span>Next</span>Historical data and trends</a></nav>
+<footer><span>MachineView Help</span><a href="alarms.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-an-alarm">Creating an alarm</a><a href="#conditions">Conditions</a><a href="#alarm-states-and-acknowledgement">Alarm states and acknowledgement</a><a href="#alarm-banner">Alarm banner</a><a href="#alarm-sounds">Alarm sounds</a><a href="#alarm-history">Alarm history</a><a href="#import-and-export">Import and export</a><a href="#good-practice">Good practice</a></nav>
+</div></body></html>

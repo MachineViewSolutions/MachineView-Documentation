@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email alerts | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html" aria-current="page">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
+<article><h1 id="email-alerts">Email alerts</h1>
+<p>Email alerts send e-mail messages when something happens: a tag condition, an alarm, a date, or a time of day. They
+are sent through your own mail server (SMTP). The hub checks them, so they work without any screen being open.</p>
+<h2 id="smtp-settings">SMTP settings</h2>
+<p>Set up the mail server once per project: <strong>Email Alerts → SMTP Settings</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SMTP server</strong></td>
+<td>Your mail server, for example <code>smtp.office365.com</code> or <code>mail.plant.local</code></td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Usually 587 (STARTTLS), 465 (SSL/TLS) or 25 (none)</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td><strong>STARTTLS</strong>, <strong>SSL/TLS</strong>, <strong>None</strong> or <strong>Automatic</strong></td>
+</tr>
+<tr>
+<td><strong>Sign in</strong>, <strong>User name</strong>, <strong>Password</strong></td>
+<td>The mail account, if the server requires a sign-in. The password is stored encrypted.</td>
+</tr>
+<tr>
+<td><strong>From address</strong>, <strong>From name</strong></td>
+<td>The sender. The name defaults to <em>MachineView Automated Alerts</em>.</td>
+</tr>
+<tr>
+<td><strong>Reply-To</strong></td>
+<td>Optional reply address</td>
+</tr>
+<tr>
+<td><strong>Timeout</strong></td>
+<td>How long to wait for the server</td>
+</tr>
+<tr>
+<td><strong>HTML body</strong></td>
+<td>Send bodies as HTML instead of plain text</td>
+</tr>
+<tr>
+<td><strong>Accept any certificate</strong></td>
+<td>For internal servers with self-signed certificates only</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Save</strong>, then <strong>Test...</strong>: enter an address, and MachineView sends the test message <em>SMTP Test Message</em> with
+the settings on screen, saved or not.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The SMTP password is encrypted with keys that belong to this computer (<code>C:\MachineView\Keys</code>). After you restore
+or copy the project to another computer, enter the password again.</p>
+</div>
+<p>Many mail services need an app password or a connector for devices that send mail. Ask your IT department for an SMTP
+relay that accepts mail from the MachineView server.</p>
+<h2 id="creating-an-alert">Creating an alert</h2>
+<ol>
+<li>Right-click <strong>Email Alerts</strong> → <strong>Add New Email Alert...</strong>, or select <strong>Add Email Alert</strong> in the panel.</li>
+<li>
+<p>Fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong>, <strong>Description</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Disabled alerts are never sent (they carry a badge in the Solution Explorer)</td>
+</tr>
+<tr>
+<td><strong>When</strong></td>
+<td>The trigger (see below)</td>
+</tr>
+<tr>
+<td><strong>Time limit</strong></td>
+<td>Minutes before the alert may be sent again; 0 = no limit</td>
+</tr>
+<tr>
+<td><strong>To</strong>, <strong>CC</strong>, <strong>BCC</strong></td>
+<td>Addresses, separated by commas</td>
+</tr>
+<tr>
+<td><strong>Subject</strong>, <strong>Body</strong></td>
+<td>The message; both can use <a href="#placeholders">placeholders</a></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Save</strong>. Use <strong>Send Test</strong> to send the message now with sample values.</p>
+</li>
+</ol>
+<p>The list shows when each alert was <strong>last sent</strong>.</p>
+<h2 id="triggers">Triggers</h2>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Sent when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tag / condition</strong></td>
+<td>The tag's condition (<code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code> <code>=</code> <code>&lt;&gt;</code> a setpoint) <strong>becomes</strong> true. It is not sent again within the time limit.</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>At a date and time: <strong>once</strong>, <strong>monthly</strong> on that day (the last day in shorter months), <strong>yearly</strong>, or at the start / end of every day, week, month or year</td>
+</tr>
+<tr>
+<td><strong>Time of day</strong></td>
+<td>At HH:mm on the ticked days of the week (none ticked = every day)</td>
+</tr>
+<tr>
+<td><strong>Alarm</strong></td>
+<td>An alarm event: one alarm or any alarm, with optional <strong>class</strong> / <strong>group</strong> filters (comma lists), a <strong>minimum priority</strong>, and the <strong>alarm states</strong> that send it (default: <em>Active and Unacknowledged</em>). The time limit applies per alarm.</td>
+</tr>
+</tbody>
+</table>
+<p>Date and time-of-day alerts use the server's clock. They are checked every 15 seconds. A time that passes while the
+hub is stopped is not sent later.</p>
+<h2 id="placeholders">Placeholders</h2>
+<p>Subject and body can contain:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Replaced with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Alert}</code></td>
+<td>The alert's name</td>
+</tr>
+<tr>
+<td><code>{Description}</code></td>
+<td>The alert's description</td>
+</tr>
+<tr>
+<td><code>{Trigger}</code></td>
+<td>What triggered it</td>
+</tr>
+<tr>
+<td><code>{Tag}</code>, <code>{Value}</code>, <code>{Condition}</code></td>
+<td>The tag, its value and the condition (tag alerts)</td>
+</tr>
+<tr>
+<td><code>{Alarm}</code>, <code>{State}</code>, <code>{Message}</code>, <code>{Class}</code>, <code>{Group}</code></td>
+<td>The alarm and its event (alarm alerts)</td>
+</tr>
+<tr>
+<td><code>{Time}</code></td>
+<td>The time of the event</td>
+</tr>
+<tr>
+<td><code>{Project}</code></td>
+<td>The project</td>
+</tr>
+</tbody>
+</table>
+<p>Example subject: <code>{Project}: {Alarm} {State}</code>. Example body:</p>
+<pre><code>{Time}
+Alarm: {Alarm} ({Class} / {Group})
+{Message}
+Value: {Value}
+</code></pre>
+<h2 id="delivery-and-logging">Delivery and logging</h2>
+<p>Every send and every failure is written to the event log (<strong>Diagnostics → Event Log</strong>). When delivery fails, check
+the SMTP settings with <strong>Test...</strong>, the account and password, whether the server allows relaying from the MachineView
+server, firewalls, and the recipients' junk folders.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>E-mail can be delayed or lost. Do not use e-mail as the only way to alert people to a safety-critical event.</p>
+</div></article>
+<nav class="pager"><a class="prev" href="recipes.html"><span>Previous</span>Recipes</a><a class="next" href="mqtt.html"><span>Next</span>MQTT broker</a></nav>
+<footer><span>MachineView Help</span><a href="email-alerts.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#smtp-settings">SMTP settings</a><a href="#creating-an-alert">Creating an alert</a><a href="#triggers">Triggers</a><a href="#placeholders">Placeholders</a><a href="#delivery-and-logging">Delivery and logging</a></nav>
+</div></body></html>

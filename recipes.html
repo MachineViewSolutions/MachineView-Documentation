@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html" aria-current="page">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
+<article><h1 id="recipes">Recipes</h1>
+<p>A <em>recipe</em> is a named set of values for a group of tags, for example the setpoints of one product. Operators pick a
+recipe on a screen, check or edit its values, and download it to the controller in one step.</p>
+<h2 id="creating-a-recipe">Creating a recipe</h2>
+<ol>
+<li>Right-click <strong>Recipes</strong> → <strong>Add New Recipe...</strong>, or open <strong>Recipes</strong> and select <strong>Add Recipe</strong>.</li>
+<li>Enter the recipe's <strong>Name</strong> and <strong>Description</strong>.</li>
+<li>
+<p>Select <strong>Add Ingredient</strong> for each value:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>The ingredient's name, for example <em>Mix time</em></td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text, for example the unit</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>The tag the value is written to (numeric or Bool)</td>
+</tr>
+<tr>
+<td><strong>Min</strong> / <strong>Max</strong></td>
+<td>The allowed range</td>
+</tr>
+<tr>
+<td><strong>Value</strong></td>
+<td>The recipe's value; it must be within Min..Max</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Use the arrows to put the ingredients in order, and the delete button to remove one.</p>
+</li>
+<li>Select <strong>Save</strong>. Every value is checked against its range.</li>
+</ol>
+<p>The Recipes list shows the recipes, with the selected recipe's ingredients below. Use <strong>Edit</strong>, <strong>Duplicate</strong> (a
+quick way to make a new product from an existing one) and <strong>Delete</strong>.</p>
+<h2 id="recipes-on-a-screen">Recipes on a screen</h2>
+<p>A typical recipe screen has a <strong>Recipe Selection</strong>, a <strong>Recipe Table</strong> and the four recipe buttons (Toolbox →
+Recipe):</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What the operator does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recipe Selection</strong></td>
+<td>Clicks a recipe to select it. Its values are loaded into the table.</td>
+</tr>
+<tr>
+<td><strong>Recipe Table</strong></td>
+<td>Sees each ingredient's tag, recipe value, min, max, the controller's live value and description. Edits values; an out-of-range value turns red, and <em>edited</em> shows in the header.</td>
+</tr>
+<tr>
+<td><strong>Read Recipe Button</strong></td>
+<td>Reads the recipe again and drops the edits</td>
+</tr>
+<tr>
+<td><strong>Save Edits Button</strong></td>
+<td>Saves the table's values into the recipe</td>
+</tr>
+<tr>
+<td><strong>Upload Button</strong></td>
+<td>Copies the controller's current values into the table. Use <strong>Save Edits</strong> to keep them in the recipe.</td>
+</tr>
+<tr>
+<td><strong>Download Button</strong></td>
+<td>Writes the table's values to the controller's tags, after a confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>The table and buttons belong to the Recipe Selection named in their <strong>Recipe selection</strong> property. Empty means the
+first one on the diagram. A diagram can have several independent recipe areas.</p>
+<h3 id="rules-in-run-mode">Rules in Run mode</h3>
+<ul>
+<li><strong>Save Edits</strong> and <strong>Download</strong> need a signed-in user.</li>
+<li><strong>Download</strong> refuses if any value is outside its Min..Max.</li>
+<li>Every download is written to the event log, with the user and the recipe.</li>
+<li>Give the Download button a <strong>Security</strong> level so that only qualified operators can change setpoints (see
+  <a href="security.html#control-security">Control security</a>).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A download can change many process settings at once. Make sure the machine is in a state where the new values are
+safe, and let the PLC check and accept the values (for example with a <em>recipe loaded</em> handshake).</p>
+</div>
+<h2 id="typical-workflow">Typical workflow</h2>
+<ol>
+<li>Engineering creates one recipe per product with its setpoints and ranges.</li>
+<li>The operator selects the product's recipe and checks the values against the live values in the table.</li>
+<li>The operator selects <strong>Download</strong> and confirms.</li>
+<li>To keep a fine-tuned setting, the operator selects <strong>Upload</strong>, then <strong>Save Edits</strong>.</li>
+</ol>
+<h2 id="import-and-export">Import and export</h2>
+<p><strong>Tools → Recipe Import / Export...</strong> saves selected recipes to a .json file and reads them back. Tags are written by
+name, so recipes can move to another project that has tags of the same names. See
+<a href="import-export.html">Import and export</a>.</p></article>
+<nav class="pager"><a class="prev" href="reports.html"><span>Previous</span>Reports</a><a class="next" href="email-alerts.html"><span>Next</span>Email alerts</a></nav>
+<footer><span>MachineView Help</span><a href="recipes.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-a-recipe">Creating a recipe</a><a href="#recipes-on-a-screen">Recipes on a screen</a><a href="#typical-workflow">Typical workflow</a><a href="#import-and-export">Import and export</a></nav>
+</div></body></html>

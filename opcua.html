@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPC UA server | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html" aria-current="page">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
+<article><h1 id="opc-ua-server">OPC UA server</h1>
+<p>Each project can run an <strong>OPC UA server</strong> inside the hub. It makes the project's tags available to other systems:
+MES, ERP connectors, historians, analytics tools, another SCADA. Like the MQTT broker, it runs per project. Clients
+read and subscribe to tags, and can write tags if you allow it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This topic is about MachineView <strong>serving</strong> data over OPC UA. To read data <strong>from</strong> an OPC UA server, create a
+driver with the <strong>OPC UA Client</strong> protocol. See <a href="drivers.html">Communication drivers</a>.</p>
+</div>
+<h2 id="turning-the-server-on">Turning the server on</h2>
+<p>Open <strong>OPC UA Server</strong> in the Solution Explorer and go to <strong>Settings</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run the OPC UA server (in the hub service)</strong></td>
+<td>Starts the server</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Default 4840. Each project's server needs its own port.</td>
+</tr>
+<tr>
+<td><strong>Accept clients from the network (off = this PC only)</strong></td>
+<td>Off: only programs on the MachineView server can connect</td>
+</tr>
+<tr>
+<td><strong>Allow anonymous clients</strong></td>
+<td>Clients may connect without a user name</td>
+</tr>
+<tr>
+<td><strong>Allow clients to write tags (numeric and Boolean tags; writes go to the devices)</strong></td>
+<td>Off by default</td>
+</tr>
+<tr>
+<td><strong>Sample rate (ms)</strong></td>
+<td>How often the tags are read while a client is connected</td>
+</tr>
+<tr>
+<td><strong>Users</strong></td>
+<td><strong>Add User</strong>: user names and passwords for clients (salted hashes are stored)</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Save</strong>. The status at the top of the panel shows the <strong>endpoint URL</strong>, for example
+<code>opc.tcp://mv-server:4840</code>, with a copy button.</p>
+<h2 id="security">Security</h2>
+<ul>
+<li><strong>Endpoints</strong>: <em>None</em>, and <em>Basic256Sha256</em> with <em>Sign</em> or <em>Sign &amp; Encrypt</em>. Prefer Sign &amp; Encrypt.</li>
+<li><strong>Certificate</strong>: the server creates a self-signed certificate on its first start
+  (<code>OpcUaServer\Certificate.pfx</code> in the project folder). Client certificates are accepted.</li>
+<li><strong>Users</strong>: turn <strong>Allow anonymous clients</strong> off and give each client system its own user.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Allow clients to write tags</strong> lets any connected client write numeric and Boolean tags, and the writes go to the
+PLCs. Leave it off unless a client must write. If you turn it on, make sure that only trusted clients can connect,
+and that the PLC checks the values it receives.</p>
+</div>
+<h2 id="address-space">Address space</h2>
+<p>The address space is built from the project's tags:</p>
+<pre><code>Objects
+└─ {Project}
+   └─ the Tags folders of the Solution Explorer
+      └─ one variable per tag
+</code></pre>
+<ul>
+<li>Node ids are <code>ns=2;s={Project}.{Folder}.{Tag}</code>, for example <code>ns=2;s=Line1.Pumps.Pump1_Speed</code>. The namespace is
+  <code>urn:MachineView:Tags</code>.</li>
+<li>OPC UA data types follow the tags' data types. Descriptions come from the tag descriptions.</li>
+<li>The address space is rebuilt by itself when tags or folders change.</li>
+</ul>
+<p>The <strong>Address Space</strong> tab lists every variable with its browse path, node id, data type, live value and access.
+<strong>Sessions</strong> lists the connected clients with their address, user and connection time. In the Solution Explorer,
+<strong>OPC UA Server</strong> shows the tag count (or <em>off</em>). Expand it to browse the address space. Right-click for <strong>Copy Node
+Id</strong>, or <strong>Copy Endpoint URL</strong> on the server.</p>
+<h2 id="services">Services</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browse</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Subscribe</td>
+<td>Yes: the current value at once, then changes</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>Numeric and Boolean tags, when allowed</td>
+</tr>
+</tbody>
+</table>
+<p>While a client is connected, every tag is kept up to date at the <strong>Sample rate</strong>. Choose a rate that your PLCs can
+handle together with the screens and the rest of the system.</p>
+<h2 id="connecting-a-client">Connecting a client</h2>
+<ol>
+<li>Copy the endpoint URL from the panel.</li>
+<li>In the client (for example UaExpert), add the server with that URL.</li>
+<li>Choose the security mode, and accept MachineView's certificate in the client.</li>
+<li>Sign in with a user from the <strong>Users</strong> list (or anonymously, if allowed).</li>
+<li>Browse to <strong>Objects → {Project}</strong> and subscribe to the tags you need.</li>
+</ol>
+<p>The hub also has a status page on the server computer: <code>http://localhost:5100/opcua/{project}</code>.</p></article>
+<nav class="pager"><a class="prev" href="mqtt.html"><span>Previous</span>MQTT broker</a><a class="next" href="runtime.html"><span>Next</span>Runtime operation</a></nav>
+<footer><span>MachineView Help</span><a href="opcua.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#turning-the-server-on">Turning the server on</a><a href="#security">Security</a><a href="#address-space">Address space</a><a href="#services">Services</a><a href="#connecting-a-client">Connecting a client</a></nav>
+</div></body></html>

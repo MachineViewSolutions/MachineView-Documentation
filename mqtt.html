@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MQTT broker | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html" aria-current="page">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
+<article><h1 id="mqtt-broker">MQTT broker</h1>
+<p>Each project can run its own <strong>MQTT broker</strong> inside the hub. Smart sensors, IoT gateways, edge devices and other
+software then publish straight to MachineView, with no separate broker and no MQTT client driver. The broker supports
+MQTT 3.1.1 and 5.0, retained messages and wildcard subscriptions. It also forwards messages between clients like any
+other broker.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This topic is about MachineView's <strong>own broker</strong>. To read from an <strong>external</strong> broker (for example Mosquitto,
+HiveMQ or AWS IoT), create a driver with the <strong>MQTT Client</strong> or <strong>Sparkplug B</strong> protocol instead. See
+<a href="drivers.html">Communication drivers</a>.</p>
+</div>
+<h2 id="turning-the-broker-on">Turning the broker on</h2>
+<p>Open <strong>MQTT Broker</strong> in the Solution Explorer and go to <strong>Settings</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run the MQTT broker (in the hub service)</strong></td>
+<td>Starts the broker</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Default 1883. Each project's broker needs its own port.</td>
+</tr>
+<tr>
+<td><strong>Accept devices from the network (off = this PC only)</strong></td>
+<td>Off: only programs on the MachineView server can connect</td>
+</tr>
+<tr>
+<td><strong>Allow clients without a user name</strong></td>
+<td>Anonymous access</td>
+</tr>
+<tr>
+<td><strong>Users</strong></td>
+<td><strong>Add User</strong>: user names and passwords for clients. Only a salted hash of each password is stored.</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Save</strong>. The broker starts or restarts within a moment. User changes apply to the next connection.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>On a production network, turn <strong>Allow clients without a user name</strong> off, and give each device its own user.
+Allow network access only where it is needed, and open the port only in the firewall of the networks that need it.</p>
+</div>
+<h2 id="the-mqtt-broker-panel">The MQTT Broker panel</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Running or not, the port, and the number of clients, topics, messages and MQTT tags</td>
+</tr>
+<tr>
+<td><strong>Topics</strong></td>
+<td>Every topic with its last payload, the time it was updated, the message count and whether it is retained. A JSON payload shows its fields, each with <strong>Create Tag</strong>. Filter the grid to find topics.</td>
+</tr>
+<tr>
+<td><strong>Clients</strong></td>
+<td>Connected clients: client id, address, protocol version and user</td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>See above</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Clear Topics</strong> forgets every topic and every retained message of this broker. Devices that publish again will
+re-create their topics.</p>
+<p>In the Solution Explorer, <strong>MQTT Broker</strong> shows the topic count (or <em>off</em>). Expand it for the live topic tree, split
+at <code>/</code>, refreshed every few seconds. Click a topic to open it in the panel, or right-click it → <strong>Create Tag...</strong>.</p>
+<h2 id="mqtt-tags">MQTT tags</h2>
+<p>To use a topic's value on screens, alarms and logging, create an <strong>MQTT tag</strong>:</p>
+<ol>
+<li>Right-click the topic → <strong>Create Tag...</strong>, select <strong>Create Tag</strong> in the Topics tab, or create a tag with <strong>Tag
+   type</strong> <em>MQTT</em> and select <strong>Browse</strong>.</li>
+<li>
+<p>The address is the topic, or <code>topic#field</code> for a field of a JSON payload:</p>
+<table>
+<thead>
+<tr>
+<th>Payload on <code>plant/line1/motor</code></th>
+<th>Address</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>42.5</code></td>
+<td><code>plant/line1/motor</code></td>
+<td>42.5</td>
+</tr>
+<tr>
+<td><code>{"value": 42.5}</code></td>
+<td><code>plant/line1/motor</code></td>
+<td>42.5</td>
+</tr>
+<tr>
+<td><code>{"speed": 1450, "status": {"code": 3}}</code></td>
+<td><code>plant/line1/motor#status.code</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>{"temps": [20.1, 21.4]}</code></td>
+<td><code>plant/line1/motor#temps[1]</code></td>
+<td>21.4</td>
+</tr>
+<tr>
+<td><code>true</code> / <code>on</code></td>
+<td><code>plant/line1/motor</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Numbers, <code>true</code> / <code>false</code> / <code>on</code> / <code>off</code>, numbers in quotes, and text are understood. Scaling works as for device
+   tags.</p>
+</li>
+</ol>
+<p>Writing an MQTT tag (from a screen, a recipe or an expression) publishes the value to its topic, not retained: the
+plain value, or <code>{"field": value}</code> for a field address.</p>
+<h2 id="persistence">Persistence</h2>
+<p>The broker remembers every topic with its last payload, time, retained flag, client and count. This survives
+restarts: it is saved every 10 seconds when something changed, and when the hub stops. After a restart, retained
+messages are served to new subscribers again, and MQTT tags get their last values at once. The broker also remembers
+the MQTT 5 topic aliases each client used, so clients that reuse aliases after reconnecting keep working.</p>
+<h2 id="connecting-a-device">Connecting a device</h2>
+<p>Configure the device's MQTT client with:</p>
+<table>
+<thead>
+<tr>
+<th>Device setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker / host</td>
+<td>The MachineView server's name or IP address</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>The broker's port (default 1883)</td>
+</tr>
+<tr>
+<td>User name / password</td>
+<td>A user from the broker's <strong>Users</strong> list</td>
+</tr>
+<tr>
+<td>Client id</td>
+<td>Unique per device</td>
+</tr>
+<tr>
+<td>Topic</td>
+<td>Your choice, for example <code>plant/line1/tank1/level</code>. Use a clear hierarchy.</td>
+</tr>
+</tbody>
+</table>
+<p>Then watch the <strong>Topics</strong> tab: the device's topics appear as soon as it publishes.</p>
+<h2 id="diagnostics">Diagnostics</h2>
+<p>On the server computer, <code>http://localhost:5100/mqtt/{project}</code> shows the broker's status. Problems are logged in the
+HubService log (<strong>Diagnostics → Service Logs</strong>).</p></article>
+<nav class="pager"><a class="prev" href="email-alerts.html"><span>Previous</span>Email alerts</a><a class="next" href="opcua.html"><span>Next</span>OPC UA server</a></nav>
+<footer><span>MachineView Help</span><a href="mqtt.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#turning-the-broker-on">Turning the broker on</a><a href="#the-mqtt-broker-panel">The MQTT Broker panel</a><a href="#mqtt-tags">MQTT tags</a><a href="#persistence">Persistence</a><a href="#connecting-a-device">Connecting a device</a><a href="#diagnostics">Diagnostics</a></nav>
+</div></body></html>

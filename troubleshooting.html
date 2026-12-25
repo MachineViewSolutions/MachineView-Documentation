@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
+<article><h1 id="troubleshooting">Troubleshooting</h1>
+<p>Start with <strong>System → Diagnostics</strong>. <strong>Runtime</strong> shows driver health, <strong>Service Logs</strong> shows errors from every
+program, and <strong>Event Log</strong> shows who changed what. The status bar shows whether the hub is connected.</p>
+<h2 id="the-browser">The browser</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The page shows only a spinner</td>
+<td>The page is starting or reconnecting. Wait a moment. If it stays, reload with <kbd>Ctrl</kbd>+<kbd>F5</kbd>.</td>
+</tr>
+<tr>
+<td><em>The server cannot be reached</em> with a Reload link</td>
+<td>MachineView.Server is not running, or the network is down. Check the server, then select Reload.</td>
+</tr>
+<tr>
+<td>Every page goes to <strong>setup</strong></td>
+<td><code>Users.json</code> is missing, so MachineView thinks it is a new installation. Restore the file from a backup, or create a new administrator.</td>
+</tr>
+<tr>
+<td><em>The sign-in page had expired</em></td>
+<td>The sign-in page was open too long, or you signed in or out in another tab. Sign in again.</td>
+</tr>
+<tr>
+<td>The runtime shows <em>run/index.html is missing</em></td>
+<td>The browser runtime was not built or installed. Reinstall, or set <code>"RunClient": "Server"</code> to use the server runtime.</td>
+</tr>
+<tr>
+<td>Sound does not play</td>
+<td>Click the page once after it opens (browser rule), or start the browser with autoplay allowed.</td>
+</tr>
+<tr>
+<td>Help → Documentation shows <em>not installed</em></td>
+<td>Copy the help files into <code>C:\MachineView\Documentation</code>.</td>
+</tr>
+<tr>
+<td>Help → License Agreement shows <em>not installed</em></td>
+<td>Copy <code>MachineView_EULA.html</code> into <code>C:\MachineView\Licensing</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="values">Values</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All values are missing</td>
+<td><strong>Hub connected</strong> in the status bar? If not, start MachineView.HubService and check its log.</td>
+</tr>
+<tr>
+<td>One driver's values are missing</td>
+<td>Diagnostics → Runtime for that driver: connections, last error. The driver is <strong>Enabled</strong>? <strong>Test Connection</strong> in the driver.</td>
+</tr>
+<tr>
+<td>One tag shows <code>---</code> or no value</td>
+<td>The address and data type; the tag exists in the PLC; the value is in range for the data type</td>
+</tr>
+<tr>
+<td>Values are wrong</td>
+<td>The data type (for example REAL read as INT), scaling, byte order (Modbus <code>format=</code> setting), the right PLC or slot</td>
+</tr>
+<tr>
+<td>Values update slowly</td>
+<td>The driver's poll rate; overruns in Diagnostics → Runtime; too many fast tags on one device</td>
+</tr>
+<tr>
+<td>A memory tag has no value</td>
+<td>Nothing has written it yet. Write it from a screen or an expression.</td>
+</tr>
+<tr>
+<td>An MQTT tag has no value</td>
+<td>The broker is running; the device publishes to that exact topic (see the Topics tab); the <code>#field</code> path is right</td>
+</tr>
+</tbody>
+</table>
+<h2 id="writes">Writes</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Sign in to operate</em></td>
+<td>Sign in. View-only users cannot write.</td>
+</tr>
+<tr>
+<td><em>Access denied - Changing this needs access level N</em></td>
+<td>Your level is too low for the control. Ask an administrator.</td>
+</tr>
+<tr>
+<td>The write is accepted but the value goes back</td>
+<td>The PLC overwrites it every scan, or the PLC address is read-only.</td>
+</tr>
+<tr>
+<td>A recipe download is refused</td>
+<td>A value is outside its Min..Max, or you are not signed in.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="alarms">Alarms</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An alarm never becomes active</td>
+<td>The alarm is <strong>Enabled</strong>; the tag has values; the condition and setpoint; MachineView.AlarmService is running</td>
+</tr>
+<tr>
+<td>The banner is empty in the designer</td>
+<td>Normal: alarms show in Run mode only.</td>
+</tr>
+<tr>
+<td>Acknowledge does nothing</td>
+<td>You must be signed in. MachineView.AlarmService must be running (otherwise you are told the alarm was not acknowledged).</td>
+</tr>
+<tr>
+<td>An alarm chatters (on / off)</td>
+<td>Add <strong>Deadband</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="historical-and-trends">Historical and trends</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No data</td>
+<td>The logged tag is <strong>Enabled</strong>; MachineView.HistoricalService is running; the tag has values</td>
+</tr>
+<tr>
+<td>A long Live Trend is empty</td>
+<td>Spans over 15 minutes use logged history. Log the tag.</td>
+</tr>
+<tr>
+<td>Reports show <em>sample</em> or empty charts</td>
+<td>The report's tags are not logged, or <em>Hours back</em> covers a time without data.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e-mail-and-reports">E-mail and reports</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No e-mails</td>
+<td>SMTP Settings → <strong>Test...</strong>; the alert is <strong>Enabled</strong>; the time limit has passed; Event Log entries for the failure</td>
+</tr>
+<tr>
+<td>The SMTP password stopped working after a move</td>
+<td>Enter it again (passwords are encrypted per computer).</td>
+</tr>
+<tr>
+<td>A report is not printed</td>
+<td>The printer address; for Windows printing, a PDF program installed on the server</td>
+</tr>
+<tr>
+<td>A scheduled report did not run</td>
+<td>The hub was running at that time; the schedule's date is not in the past</td>
+</tr>
+</tbody>
+</table>
+<h2 id="designer">Designer</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A panel is missing</td>
+<td><strong>View</strong> → the panel, or <strong>Window → Reset Window Layout</strong></td>
+</tr>
+<tr>
+<td>A node cannot be moved</td>
+<td>It is <strong>locked</strong>: right-click → Unlock</td>
+</tr>
+<tr>
+<td>Changes are read-only</td>
+<td>You are not an administrator, or this server is a redundancy <strong>secondary</strong>. Edit on the primary.</td>
+</tr>
+<tr>
+<td>A tag cannot be deleted</td>
+<td>It is used by an alarm, logging, a recipe or an expression. Use <strong>Tools → Cross Reference</strong>.</td>
+</tr>
+<tr>
+<td>A pipe has a gap or the wrong thickness</td>
+<td>Select it and use <strong>Standard pipe size</strong>; drop it again next to the other pipe to snap</td>
+</tr>
+</tbody>
+</table>
+<h2 id="git-and-github">Git and GitHub</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push fails with <em>HTTP 403</em> while creating repositories and listing them works</td>
+<td>The token may read but not write that repository. For a fine-grained token, choose <strong>All repositories</strong> (or add the new repository) with <strong>Contents: Read and write</strong>. For a classic token, give it the <strong>repo</strong> scope.</td>
+</tr>
+<tr>
+<td><em>refused the sign-in</em></td>
+<td>The GitHub user name or token is wrong, expired or revoked. Enter it again and select <strong>Test</strong>.</td>
+</tr>
+<tr>
+<td>A pull stops with a conflict</td>
+<td>The same item was changed on both sides. Restore a version, commit, then pull again.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="services">Services</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A program does not connect to the hub</td>
+<td>All programs use the same <code>Hub:Url</code> and <code>RootPath</code>; <code>Hub.key</code> is readable. Delete <code>Hub.key</code> and restart all MachineView programs to issue a new key.</td>
+</tr>
+<tr>
+<td>A restore fails with <em>in use</em></td>
+<td>Stop the hub and alarm services for a moment, or restore under another name.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-help">Getting help</h2>
+<p>Use <strong>Help → Email Support...</strong> to send a support request with the current logs attached. Describe what you were
+doing, what happened and when, and include the version from <strong>Help → About MachineView</strong>.</p></article>
+<nav class="pager"><a class="prev" href="files.html"><span>Previous</span>Files and folders reference</a></nav>
+<footer><span>MachineView Help</span><a href="troubleshooting.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-browser">The browser</a><a href="#values">Values</a><a href="#writes">Writes</a><a href="#alarms">Alarms</a><a href="#historical-and-trends">Historical and trends</a><a href="#e-mail-and-reports">E-mail and reports</a><a href="#designer">Designer</a><a href="#git-and-github">Git and GitHub</a><a href="#services">Services</a><a href="#getting-help">Getting help</a></nav>
+</div></body></html>

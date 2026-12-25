@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Images | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html" aria-current="page">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Screens</div>
+<article><h1 id="images">Images</h1>
+<p>Each project has its own image files: logos, photos of machines, plant layouts and background drawings. The
+<strong>Image</strong> object (Toolbox → Drawing), Multistate Indicator states and reports use them.</p>
+<h2 id="supported-files">Supported files</h2>
+<p>PNG, JPG / JPEG, GIF, BMP, WebP, SVG, ICO, AVIF and APNG, up to 20 MB each. Images are kept as plain files in
+<code>C:\MachineView\Projects\{Project}\Images</code>. Files that you copy into that folder by hand show up as well.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>SVG files are served with a policy that blocks scripts, so an SVG cannot run code in the operator's browser.
+Reports print JPEG and PNG images; use one of those formats for images on reports.</p>
+</div>
+<h2 id="adding-images">Adding images</h2>
+<p>Use any of these:</p>
+<ul>
+<li>Open <strong>Images</strong> and drop files on the drop area, or select <strong>Import Images</strong>.</li>
+<li>Right-click <strong>Images</strong> → <strong>Add New Image...</strong>.</li>
+<li>Import a .zip of images with <strong>Image Import / Export...</strong> (see <a href="import-export.html">Import and export</a>).</li>
+</ul>
+<p>When a file name is already in use, the new image gets <em>" (2)"</em>, <em>" (3)"</em> and so on.</p>
+<h2 id="managing-images">Managing images</h2>
+<p>The Images panel lists the project's images:</p>
+<ul>
+<li><strong>Double-click</strong> an image to preview it.</li>
+<li><strong>Rename</strong>: changes the name. The extension is kept.</li>
+<li><strong>Delete</strong>: removes the file. Check first that no diagram or report still uses it (<strong>Tools → Find</strong> with the file
+  name).</li>
+<li>Images can be organised in folders, copied and pasted like other items. See
+  <a href="solution-explorer.html">Solution Explorer</a>.</li>
+</ul>
+<h2 id="using-an-image-on-a-diagram">Using an image on a diagram</h2>
+<ol>
+<li>From <strong>Toolbox → Drawing</strong>, add an <strong>Image</strong>.</li>
+<li>In Properties, choose the <strong>Image</strong>. The picker shows the project's images with a preview.</li>
+<li>
+<p>Set <strong>Fit</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Fit</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contain</strong></td>
+<td>The whole image fits inside the node, keeping its proportions</td>
+</tr>
+<tr>
+<td><strong>Cover</strong></td>
+<td>Fills the node, keeping proportions; the edges may be cut off</td>
+</tr>
+<tr>
+<td><strong>Stretch</strong></td>
+<td>Fills the node exactly; the image may be distorted</td>
+</tr>
+<tr>
+<td><strong>Original</strong></td>
+<td>Shown at its own size</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Set <strong>Opacity</strong> for watermarks or faded backgrounds.</p>
+</li>
+</ol>
+<p>For a background drawing, put the image at the back (<strong>Send to Back</strong>) and <strong>Lock</strong> it.</p>
+<h2 id="images-in-diagram-exports">Images in diagram exports</h2>
+<p><strong>Diagram Import / Export</strong> includes the images that the exported diagrams use, and an import adds them to the
+target project when it does not already have an image of that name.</p></article>
+<nav class="pager"><a class="prev" href="objects.html"><span>Previous</span>Display objects reference</a><a class="next" href="alarms.html"><span>Next</span>Alarms</a></nav>
+<footer><span>MachineView Help</span><a href="images.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#supported-files">Supported files</a><a href="#adding-images">Adding images</a><a href="#managing-images">Managing images</a><a href="#using-an-image-on-a-diagram">Using an image on a diagram</a><a href="#images-in-diagram-exports">Images in diagram exports</a></nav>
+</div></body></html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects, backups and restore | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html" aria-current="page">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
+<article><h1 id="projects-backups-and-restore">Projects, backups and restore</h1>
+<p>A <em>project</em> holds one complete HMI application: its screens, reports, images, drivers, tags, alarms, logging,
+recipes, expressions, e-mail alerts, MQTT broker and OPC UA server. One MachineView server can hold many projects.
+Each project is a folder under <code>C:\MachineView\Projects</code>.</p>
+<h2 id="creating-a-project">Creating a project</h2>
+<ol>
+<li>Choose <strong>File → New Project...</strong>, or right-click <strong>Projects</strong> → <strong>New Project...</strong>.</li>
+<li>
+<p>Fill in the dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Unique on this server. It is also the folder name, so <code>\ / : * ? " &lt; &gt; &#124;</code> are not allowed.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text, shown on the project page and in Properties.</td>
+</tr>
+<tr>
+<td><strong>Set as startup project (opened at startup and by Run)</strong></td>
+<td>Makes this the project that Run and the address <code>/</code> open.</td>
+</tr>
+<tr>
+<td><strong>Automatic backup</strong></td>
+<td>Daily backup on or off, with its time and how many days of backups to keep. See <a href="#automatic-backup">Automatic backup</a>.</td>
+</tr>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>A primary and a secondary server for this project. See <a href="redundancy.html">Redundancy</a>.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Create</strong>.</p>
+</li>
+</ol>
+<p>The new project gets a <strong>Main</strong> diagram (1920 × 1080, a navigation diagram) and empty sections.</p>
+<h2 id="the-project-page">The project page</h2>
+<p>Click a project in the Solution Explorer to open its page in the middle. Administrators can edit it; other users see
+it read-only.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Description</strong></td>
+<td>Edit, then <strong>Save</strong> or <strong>Revert</strong>.</td>
+</tr>
+<tr>
+<td><strong>Startup project</strong></td>
+<td>Shows whether this is the startup project. <strong>Set as startup project</strong> makes it so.</td>
+</tr>
+<tr>
+<td><strong>Open runtime display</strong></td>
+<td>Opens the project's runtime.</td>
+</tr>
+<tr>
+<td>Section buttons</td>
+<td>Open each section (Diagrams, Tags, Alarms ...), with item counts.</td>
+</tr>
+<tr>
+<td><strong>Automatic backup</strong></td>
+<td>Daily backup settings, <strong>Back Up Now...</strong>, and the latest three backups.</td>
+</tr>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>Primary / secondary settings and state, <strong>Compare with Secondary</strong>, <strong>Replicate to Secondary</strong>, <strong>Make Primary Active</strong>. See <a href="redundancy.html">Redundancy</a>.</td>
+</tr>
+<tr>
+<td><strong>Delete project</strong></td>
+<td>Deletes the project (see below).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-startup-project">The startup project</h2>
+<p>The startup project is the one that:</p>
+<ul>
+<li>the <strong>Run</strong> button and <strong>File → Exit</strong> open,</li>
+<li>the server address <code>/</code> and <code>/run</code> open, for example on a panel PC that starts the browser on the server address,</li>
+<li>the status bar names, with its redundancy state.</li>
+</ul>
+<p>Set it with <strong>Set as Startup Project</strong> in the project's right-click menu, on the project page, or when you create the
+project. It is shown in <strong>bold</strong> in the Solution Explorer. Run is disabled until there is a startup project.</p>
+<h2 id="main-diagram">Main diagram</h2>
+<p>Every project has one <em>Main</em> diagram, the first screen of its runtime and the target of <strong>Home</strong> buttons. A new
+project's Main diagram is called <strong>Main</strong>. To make another diagram Main, choose it under <strong>Main display</strong> on the
+project's page (right-click the project → <strong>Open</strong>; also in the project's <strong>Properties</strong>), or right-click the diagram →
+<strong>Set as Main</strong>. The Main diagram is marked with a house in the Solution Explorer. It must be a full diagram (not a
+popup) and cannot be deleted. Renaming it keeps it Main.</p>
+<h2 id="backup-and-restore">Backup and restore</h2>
+<p>A backup is one <code>.zip</code> file of the whole project folder: Project.json, diagrams, reports, images, drivers, tags,
+alarms and their history, logged-tag settings and historical data, recipes, expressions, e-mail alerts, MQTT and OPC
+UA settings, and empty folders. The zip also holds a <code>MachineViewBackup.json</code> that describes the backup. Databases
+are copied with SQLite's online backup, so a backup is consistent even while the services are writing.</p>
+<p>Backups go to <code>C:\MachineView\Backups</code> unless you choose another folder.</p>
+<h3 id="manual-backup">Manual backup</h3>
+<ol>
+<li>Choose <strong>File → Project Backup...</strong>, right-click the project → <strong>Backup...</strong>, or select <strong>Back Up Now...</strong> on the
+   project page.</li>
+<li>Pick the <strong>Project</strong>.</li>
+<li>Keep the <strong>Folder</strong> (<code>C:\MachineView\Backups</code>), or select <strong>Browse...</strong> to pick another folder on the MachineView
+   server. In the folder browser you can also create a <strong>New Folder</strong>.</li>
+<li>Select <strong>Back Up</strong>. The file is named <code>{Project}_{yyyy-MM-dd_HHmmss}.zip</code>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The folder is a folder <strong>on the MachineView server</strong>, not on the computer you are using. To keep a copy
+elsewhere, copy the zip from the server to your backup storage.</p>
+</div>
+<h3 id="automatic-backup">Automatic backup</h3>
+<p>On the project page (or in New Project), under <strong>Automatic backup</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Back up daily to C:\MachineView\Backups</strong></td>
+<td>Turns the daily backup on. Off by default.</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>Time of day (HH:mm, server clock)</td>
+</tr>
+<tr>
+<td><strong>Keep</strong></td>
+<td>Number of days of automatic backups to keep</td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Save</strong>. Once the time has passed each day, MachineView makes <code>{Project}_auto_{yyyy-MM-dd_HHmmss}.zip</code>, then
+deletes the oldest <em>automatic</em> backups beyond the number kept. <strong>Manual backups are never deleted automatically.</strong> If
+the server was not running at the backup time, the backup is made when it runs again that day. Every backup is
+written to the event log.</p>
+<h3 id="restore">Restore</h3>
+<ol>
+<li>Choose <strong>File → Project Restore...</strong>, or right-click a project → <strong>Restore...</strong>.</li>
+<li>Keep the <strong>Folder</strong> or select <strong>Browse...</strong>. The dialog lists the MachineView backups in the folder with their
+   project, date, type (daily or manual) and size.</li>
+<li>Select a backup.</li>
+<li><strong>Restore as</strong>: the backup's project name, or a new name to restore a copy beside the existing project.</li>
+<li>To overwrite an existing project of that name, tick <strong>Replace the existing project "..."</strong> and confirm. The existing project is moved aside first, and put
+   back if anything goes wrong.</li>
+<li>Select <strong>Restore</strong>. The restored project opens.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Restoring over a project replaces all of its configuration <strong>and its history</strong> with the backup's. Make a fresh
+backup of the current project first if you might need it.</p>
+</div>
+<p>On Windows, a project whose databases are open in the hub or alarm service may refuse to be replaced. Restore it
+under another name, or stop those services for a moment.</p>
+<h2 id="deleting-a-project">Deleting a project</h2>
+<p>Right-click the project → <strong>Delete Project...</strong>, or <strong>Delete project</strong> on the project page. You are asked to confirm.
+The project folder and everything in it, including historical data and alarm history, is deleted. Backups in
+<code>C:\MachineView\Backups</code> are kept.</p>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>Deleting a project cannot be undone. Make a backup first.</p>
+</div>
+<h2 id="changelog">Changelog</h2>
+<p>Each project has a <strong>Changelog</strong>: numbered entries (#1, #2 ...) that record what was changed, why, and how it was
+tested. Use it as the project's engineering log.</p>
+<ul>
+<li>Right-click <strong>Changelog</strong> → <strong>Add New Change Entry...</strong>, or select <strong>New Entry</strong> in the Changelog panel.
+  MachineView fills in the number, your user name and the date. Write a one-line <strong>Description</strong> and a <strong>Body</strong>.</li>
+<li>Entries show in the Solution Explorer as <em>#n Description</em> and can be searched in the panel.</li>
+<li>Every signed-in user may add entries. Authors can edit or delete their own entries; administrators can edit or
+  delete any entry. An edit records who changed the entry and when. Numbers are never reused.</li>
+<li>Adding, editing and deleting entries is written to the event log.</li>
+</ul>
+<h2 id="copying-a-project-to-another-server">Copying a project to another server</h2>
+<ul>
+<li><strong>Backup and restore</strong>: back up on one server, copy the zip into the other server's <code>Backups</code> folder, and restore it
+  there.</li>
+<li><strong>Import / export</strong>: move selected diagrams, tags, alarms and other items between projects or servers. See
+  <a href="import-export.html">Import and export</a>.</li>
+<li><strong>Redundancy</strong>: keeps a secondary server's copy up to date. See <a href="redundancy.html">Redundancy</a>.</li>
+</ul>
+<p>Passwords stored in a project (SMTP) are encrypted for the computer that saved them. After you move a project to
+another computer, enter the SMTP password again.</p></article>
+<nav class="pager"><a class="prev" href="solution-explorer.html"><span>Previous</span>Solution Explorer</a><a class="next" href="redundancy.html"><span>Next</span>Redundancy</a></nav>
+<footer><span>MachineView Help</span><a href="projects.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-a-project">Creating a project</a><a href="#the-project-page">The project page</a><a href="#the-startup-project">The startup project</a><a href="#main-diagram">Main diagram</a><a href="#backup-and-restore">Backup and restore</a><a href="#deleting-a-project">Deleting a project</a><a href="#changelog">Changelog</a><a href="#copying-a-project-to-another-server">Copying a project to another server</a></nav>
+</div></body></html>

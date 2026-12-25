@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expressions | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html" aria-current="page">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
+<article><h1 id="expressions">Expressions</h1>
+<p>An <em>expression</em> computes a value from other tags and writes the result to a tag. Examples are a total flow from
+three meters, a tank volume from a level, a running state from several bits, or a text built from a batch number.
+Expressions run in the hub. They are evaluated again whenever one of their input tags changes.</p>
+<h2 id="creating-an-expression">Creating an expression</h2>
+<ol>
+<li>Right-click <strong>Expressions</strong> → <strong>Add New Expression...</strong>, or open <strong>Expressions</strong> and select <strong>New Expression</strong>.</li>
+<li>
+<p>Fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Unique in the project</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>Tag that receives the result</strong></td>
+<td>The result tag. A memory tag simply takes the value; a device tag is written to the device.</td>
+</tr>
+<tr>
+<td><strong>Expression</strong></td>
+<td>The formula</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Build the formula in the editor at the bottom of the panel:</p>
+<ul>
+<li><strong>Insert tag...</strong> puts a tag name at the cursor.</li>
+<li><strong>Insert function...</strong> puts a function with its arguments, for example <code>round(, )</code>.</li>
+<li>The operator buttons insert <code>+ - * / % ^ &amp; == != &lt; &lt;= &gt; &gt;= &amp;&amp; ||</code> and parentheses.</li>
+<li><strong>IF</strong> and <strong>CASE</strong> insert the condition templates.</li>
+</ul>
+</li>
+<li>The editor checks the formula as you type. Syntax errors and unknown tag names are shown below it.</li>
+<li>Use the <strong>Test</strong> area: type a value for each input tag and select <strong>Evaluate</strong> to see the result.</li>
+<li>Select <strong>Save</strong> (or <strong>Revert</strong> to discard your changes).</li>
+</ol>
+<p>The grid lists every expression with its result tag and formula. Use <strong>Duplicate</strong> and <strong>Delete</strong> there.</p>
+<h2 id="syntax">Syntax</h2>
+<p>Tags are used <strong>by name</strong>, without quotes: <code>Flow1 + Flow2</code>. Names are not case-sensitive. Text is written in double
+quotes: <code>"Running"</code>.</p>
+<h3 id="operators">Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+ - * /</code></td>
+<td>Add, subtract, multiply, divide</td>
+<td><code>(Level / 100) * TankVolume</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Remainder</td>
+<td><code>Counter % 10</code></td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Power</td>
+<td><code>Radius ^ 2 * pi</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>Join text</td>
+<td><code>"Batch " &amp; BatchNo</code></td>
+</tr>
+<tr>
+<td><code>==</code> <code>!=</code></td>
+<td>Equal, not equal</td>
+<td><code>State == 3</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
+<td>Comparisons</td>
+<td><code>Temp &gt; 80</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code> <code>&#124;&#124;</code></td>
+<td>And, or</td>
+<td><code>Pump1_Run &amp;&amp; Pump2_Run</code></td>
+</tr>
+<tr>
+<td><code>-x</code>, <code>+x</code></td>
+<td>Negative, positive</td>
+<td><code>-Offset</code></td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>Grouping</td>
+<td><code>(A + B) / 2</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="constants">Constants</h3>
+<p><code>true</code>, <code>false</code>, <code>pi</code> (3.14159...), <code>e</code> (2.71828...).</p>
+<h3 id="if-and-case">IF and CASE</h3>
+<pre><code>IF(condition, value if true, value if false)
+IF(Level &gt; 90, &quot;High&quot;, IF(Level &lt; 10, &quot;Low&quot;, &quot;Normal&quot;))
+
+CASE(value, match1, result1, match2, result2, ..., default)
+CASE(Mode, 0, &quot;Off&quot;, 1, &quot;Manual&quot;, 2, &quot;Auto&quot;, &quot;Unknown&quot;)
+</code></pre>
+<h2 id="functions">Functions</h2>
+<p>Function names are not case-sensitive. <strong>Insert function...</strong> shows each function's arguments.</p>
+<h3 id="math">Math</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abs(x)</code></td>
+<td>Absolute value</td>
+</tr>
+<tr>
+<td><code>round(x, digits)</code></td>
+<td>Rounded to <em>digits</em> decimals</td>
+</tr>
+<tr>
+<td><code>floor(x)</code>, <code>ceiling(x)</code>, <code>int(x)</code></td>
+<td>Rounded down, rounded up, whole part</td>
+</tr>
+<tr>
+<td><code>mod(x, y)</code></td>
+<td>Remainder of x / y</td>
+</tr>
+<tr>
+<td><code>power(x, y)</code>, <code>sqrt(x)</code>, <code>exp(x)</code></td>
+<td>xʸ, square root, eˣ</td>
+</tr>
+<tr>
+<td><code>ln(x)</code>, <code>log10(x)</code></td>
+<td>Natural and base-10 logarithm</td>
+</tr>
+<tr>
+<td><code>fact(n)</code></td>
+<td>Factorial</td>
+</tr>
+<tr>
+<td><code>min(a, b, ...)</code>, <code>max(a, b, ...)</code></td>
+<td>Smallest, largest</td>
+</tr>
+<tr>
+<td><code>sum(a, b, ...)</code>, <code>average(a, b, ...)</code></td>
+<td>Total, mean</td>
+</tr>
+<tr>
+<td><code>rand()</code></td>
+<td>Random number from 0 to 1</td>
+</tr>
+<tr>
+<td><code>pi()</code></td>
+<td>π</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trigonometry">Trigonometry</h3>
+<p><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code>, <code>sec</code>, <code>csc</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>acot</code>, <code>atan2(y, x)</code>, <code>sinh</code>, <code>cosh</code>, <code>tanh</code>,
+<code>coth</code>. These work in radians. <code>degrees(x)</code> and <code>radians(x)</code> convert between radians and degrees.</p>
+<h3 id="logic-and-bits">Logic and bits</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and(a, b, ...)</code>, <code>or(a, b, ...)</code>, <code>xor(a, b)</code>, <code>not(a)</code></td>
+<td>Logical functions</td>
+</tr>
+<tr>
+<td><code>bool(x)</code></td>
+<td>x as true / false</td>
+</tr>
+<tr>
+<td><code>bitand(a, b)</code>, <code>bitor(a, b)</code>, <code>bitxor(a, b)</code>, <code>bitnot(a)</code></td>
+<td>Bitwise operations on whole numbers</td>
+</tr>
+<tr>
+<td><code>bitlshift(a, n)</code>, <code>bitrshift(a, n)</code></td>
+<td>Shift left / right by <em>n</em> bits</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>bitand(StatusWord, 4) != 0</code> is true while bit 2 of <code>StatusWord</code> is set.</p>
+<h3 id="text">Text</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>concat(a, b, ...)</code></td>
+<td>Joined text</td>
+</tr>
+<tr>
+<td><code>len(t)</code></td>
+<td>Number of characters</td>
+</tr>
+<tr>
+<td><code>left(t, n)</code>, <code>right(t, n)</code>, <code>mid(t, start, n)</code></td>
+<td>Part of the text (<code>mid</code> counts from 1)</td>
+</tr>
+<tr>
+<td><code>upper(t)</code>, <code>lower(t)</code>, <code>proper(t)</code></td>
+<td>Change case</td>
+</tr>
+<tr>
+<td><code>trim(t)</code></td>
+<td>Spaces removed from both ends</td>
+</tr>
+<tr>
+<td><code>lpad(t, n, c)</code>, <code>rpad(t, n, c)</code></td>
+<td>Padded to <em>n</em> characters with <em>c</em></td>
+</tr>
+<tr>
+<td><code>rept(t, n)</code></td>
+<td>Repeated <em>n</em> times</td>
+</tr>
+<tr>
+<td><code>reverse(t)</code></td>
+<td>Reversed</td>
+</tr>
+<tr>
+<td><code>find(what, t[, start])</code>, <code>search(what, t)</code></td>
+<td>Position of <em>what</em>, counting from 1 (find is case-sensitive)</td>
+</tr>
+<tr>
+<td><code>replace(t, start, n, new)</code>, <code>substitute(t, old, new)</code></td>
+<td>Replace by position, or by text</td>
+</tr>
+<tr>
+<td><code>char(n)</code>, <code>code(t)</code></td>
+<td>Character of a code, code of the first character</td>
+</tr>
+<tr>
+<td><code>text(x, format)</code></td>
+<td>A number formatted as text, for example <code>text(Speed, "0.0")</code></td>
+</tr>
+<tr>
+<td><code>value(t)</code></td>
+<td>Text converted to a number</td>
+</tr>
+<tr>
+<td><code>isnumber(x)</code>, <code>isblank(x)</code></td>
+<td>Tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="date">Date</h3>
+<p><code>today()</code> gives the current date.</p>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Expression</th>
+<th>Result tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total flow</td>
+<td><code>Flow1 + Flow2 + Flow3</code></td>
+<td><code>Flow_Total</code> (Float)</td>
+</tr>
+<tr>
+<td>Volume from level (m³)</td>
+<td><code>round(Level / 100 * 25.0, 2)</code></td>
+<td><code>Tank1_Volume</code></td>
+</tr>
+<tr>
+<td>Any pump running</td>
+<td><code>Pump1_Run &#124;&#124; Pump2_Run &#124;&#124; Pump3_Run</code></td>
+<td><code>Pumps_Any</code> (Bool)</td>
+</tr>
+<tr>
+<td>Mode text</td>
+<td><code>CASE(Mode, 0, "Off", 1, "Manual", 2, "Auto", "?")</code></td>
+<td><code>Mode_Text</code> (String)</td>
+</tr>
+<tr>
+<td>Degrees F</td>
+<td><code>TempC * 9 / 5 + 32</code></td>
+<td><code>TempF</code></td>
+</tr>
+<tr>
+<td>Fault bit 3</td>
+<td><code>bitand(FaultWord, 8) != 0</code></td>
+<td><code>Fault_Overload</code> (Bool)</td>
+</tr>
+<tr>
+<td>Batch label</td>
+<td><code>"Batch " &amp; text(BatchNo, "0000")</code></td>
+<td><code>Batch_Label</code> (String)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="good-practice">Good practice</h2>
+<ul>
+<li>Write results to <strong>memory tags</strong> unless the PLC really needs the value. A result written to a device tag is a PLC
+  write on every change.</li>
+<li>Avoid loops: an expression must not use its own result tag, directly or through other expressions.</li>
+<li>Guard divisions: <code>IF(Count == 0, 0, Total / Count)</code>.</li>
+<li>If a result never appears, check that the input tags have values (for example in <strong>Diagnostics → Runtime</strong> or on a test
+  screen).</li>
+<li>Renaming a tag does <strong>not</strong> change expressions that use it (they use names). MachineView warns you when you rename
+  a tag that expressions use. Use <strong>Tools → Replace</strong> (<em>Replace tag</em>) to update formulas.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="tags.html"><span>Previous</span>Data tags</a><a class="next" href="diagrams.html"><span>Next</span>Diagram design</a></nav>
+<footer><span>MachineView Help</span><a href="expressions.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-an-expression">Creating an expression</a><a href="#syntax">Syntax</a><a href="#functions">Functions</a><a href="#examples">Examples</a><a href="#good-practice">Good practice</a></nav>
+</div></body></html>

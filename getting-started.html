@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html" aria-current="page">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Introduction</div>
+<article><h1 id="getting-started">Getting started</h1>
+<p>This topic takes you from a new installation to a working operator screen with live values. Allow about 30 minutes.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<ul>
+<li>MachineView is installed and its programs are running: <strong>MachineView.Server</strong>, <strong>MachineView.HubService</strong>,
+  <strong>MachineView.AlarmService</strong> and <strong>MachineView.HistoricalService</strong>. See
+  <a href="architecture.html">System architecture and installation</a>.</li>
+<li>You know the address of the MachineView server, for example <code>https://mv-server:5001</code>. In this help it is called
+  <em>the server address</em>.</li>
+<li>For live data you need a PLC or device on the network that MachineView can reach. Without one, you can still follow
+  every step with <em>memory tags</em> (internal tags that need no device).</li>
+</ul>
+<h2 id="step-1-create-the-administrator-account">Step 1 – Create the administrator account</h2>
+<p>The first time a browser opens the server address, MachineView has no users. Every page goes to the <strong>setup</strong> window.</p>
+<ol>
+<li>Enter a <strong>Username</strong> for the first administrator.</li>
+<li>Enter a <strong>Password</strong> and confirm it. Passwords need at least 8 characters, with an upper-case letter, a lower-case
+   letter and a digit.</li>
+<li>Enter a 6-digit <strong>Recovery PIN</strong>. With the PIN you can reset a forgotten password later at <code>/reset</code>. Keep it safe.</li>
+<li>Select <strong>Create account</strong>.</li>
+</ol>
+<p>This account gets access level 10 (Administrator). You are signed in, and the designer opens with the MachineView
+welcome window in the middle.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Create a second administrator account as soon as possible (<strong>File → Users</strong>). The last administrator can never be
+removed or demoted, but a forgotten password plus a lost PIN would leave you locked out.</p>
+</div>
+<h2 id="step-2-create-a-project">Step 2 – Create a project</h2>
+<ol>
+<li>Choose <strong>File → New Project...</strong>, or right-click <strong>Projects</strong> in the Solution Explorer and choose <strong>New Project...</strong>.</li>
+<li>Enter a <strong>Name</strong>, for example <code>Line1</code>. The name becomes a folder name, so keep it short and leave out
+   <code>\ / : * ? " &lt; &gt; |</code>.</li>
+<li>Enter a <strong>Description</strong> (optional).</li>
+<li>Tick <strong>Set as startup project</strong>. The startup project is the one that <strong>Run</strong> opens.</li>
+<li>Leave <strong>Automatic backup</strong> and <strong>Redundancy</strong> as they are for now. You can change them later on the project page.</li>
+<li>Select <strong>Create</strong>.</li>
+</ol>
+<p>The project appears under <strong>Projects</strong> in the Solution Explorer, with its sections: Diagrams, Reports, Images,
+Drivers, MQTT Broker, OPC UA Server, Tags, Alarms, Historical, Recipes, Expressions, Email Alerts and Changelog.
+Every new project gets a diagram named <strong>Main</strong>. It is the first screen operators see.</p>
+<h2 id="step-3-add-a-driver-live-data">Step 3 – Add a driver (live data)</h2>
+<p>Skip this step if you only want to try MachineView with memory tags.</p>
+<ol>
+<li>In the Solution Explorer, right-click <strong>Drivers</strong> and choose <strong>Add New Driver...</strong>.</li>
+<li>Enter a <strong>Name</strong>, for example <code>PLC1</code>, and pick the <strong>Protocol</strong>, for example
+   <em>Allen-Bradley ControlLogix / CompactLogix (CIP)</em>.</li>
+<li>Fill in the <strong>Connection</strong> fields. Required fields are marked with an asterisk; for most PLCs this is the IP
+   address, plus the slot or station where the protocol needs it.</li>
+<li>Set the <strong>Poll rate (ms)</strong>, for example 500. No tag of this driver is read faster than this.</li>
+<li>Select <strong>Test Connection</strong>. MachineView connects, reports the result and disconnects.</li>
+<li>Select <strong>Save</strong>.</li>
+</ol>
+<p>See <a href="drivers.html">Communication drivers</a> for every protocol and its address formats.</p>
+<h2 id="step-4-create-tags">Step 4 – Create tags</h2>
+<ol>
+<li>Right-click <strong>Tags</strong> and choose <strong>Add New Tag...</strong>.</li>
+<li>Enter a <strong>Name</strong>, for example <code>Tank1_Level</code>. Tag names may use letters, digits and <code>_</code>, and must not start with a
+   digit.</li>
+<li>Choose the <strong>Tag type</strong>:<ul>
+<li><strong>Device</strong>: pick the <strong>Driver</strong> and enter the <strong>Address</strong>, for example <code>Program:MainProgram.Tank1Level</code>. For
+  Logix, TwinCAT and S7 Plus drivers, select <strong>Browse</strong> to pick the tag from the controller.</li>
+<li><strong>Memory</strong>: no driver; the value is held by MachineView.</li>
+</ul>
+</li>
+<li>Choose the <strong>Data type</strong>, for example <em>Float</em>.</li>
+<li>Optional: fill in <strong>Scaling</strong> to turn raw counts into engineering units (for example 0–32767 → 0–100 %).</li>
+<li>Select <strong>Save</strong>.</li>
+</ol>
+<p>Add a second tag, <code>Pump1_Run</code> (Bool), for the next step.</p>
+<h2 id="step-5-design-the-main-screen">Step 5 – Design the Main screen</h2>
+<ol>
+<li>In the Solution Explorer, open <strong>Diagrams</strong> and click <strong>Main</strong>. The diagram opens in the middle of the designer.</li>
+<li>In the <strong>Toolbox</strong> (right side), open <strong>Tanks</strong> and drag a tank onto the diagram, or click it and then click on the
+   diagram.</li>
+<li>With the tank selected, look at the <strong>Properties</strong> window. Under <strong>Tags</strong>, select <strong>Add Tag</strong>, pick <code>Tank1_Level</code>
+   and tick <strong>Fill</strong>. The tank now shows its level from the tag.</li>
+<li>From <strong>Pumps</strong>, add a pump. Add the tag <code>Pump1_Run</code> and tick <strong>Run Animation</strong> and <strong>Color</strong>. The pump turns and
+   changes color while the tag is 1.</li>
+<li>From <strong>Numeric</strong>, add a <strong>Value</strong> next to the tank. Set its <strong>Tag</strong> to <code>Tank1_Level</code>, <strong>Label</strong> to <em>Level</em> and
+   <strong>Units</strong> to <em>%</em>.</li>
+<li>From <strong>Buttons</strong>, add a pushbutton. Under <strong>Tags</strong> add <code>Pump1_Run</code>; set <strong>Mode</strong> to <em>Maintained</em>. Each click
+   switches the pump on or off.</li>
+<li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save.</li>
+</ol>
+<h2 id="step-6-run-it">Step 6 – Run it</h2>
+<p>Select <strong>Run</strong> at the top right. The Main diagram fills the browser window, with live values. Click the pushbutton to
+start the pump. Select <strong>Design</strong> to go back to the designer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Run mode anyone may <em>view</em> screens without signing in (this can be switched off). To <em>operate</em>, which means
+writing values, acknowledging alarms or downloading recipes, the operator must sign in. See
+<a href="security.html">Users and security</a>.</p>
+</div>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>Add more screens and link them with <strong>Navigation Buttons</strong>, or tick <strong>Navigation diagram</strong> so they show in the
+  runtime <strong>Navigation</strong> menu. See <a href="diagrams.html">Diagram design</a>.</li>
+<li>Define <a href="alarms.html">alarms</a> and put an <strong>Alarm Banner</strong> on the Main screen.</li>
+<li>Log tags in <a href="historical.html">Historical</a> and show them in a <strong>Live Trend</strong>.</li>
+<li>Set up a daily automatic <a href="projects.html#automatic-backup">backup</a>.</li>
+<li>Give each operator their own user account with a suitable <a href="security.html">access level</a>.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="index.html"><span>Previous</span>Welcome to MachineView</a><a class="next" href="architecture.html"><span>Next</span>System architecture and installation</a></nav>
+<footer><span>MachineView Help</span><a href="getting-started.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#before-you-begin">Before you begin</a><a href="#step-1-create-the-administrator-account">Step 1 – Create the administrator account</a><a href="#step-2-create-a-project">Step 2 – Create a project</a><a href="#step-3-add-a-driver-live-data">Step 3 – Add a driver (live data)</a><a href="#step-4-create-tags">Step 4 – Create tags</a><a href="#step-5-design-the-main-screen">Step 5 – Design the Main screen</a><a href="#step-6-run-it">Step 6 – Run it</a><a href="#next-steps">Next steps</a></nav>
+</div></body></html>

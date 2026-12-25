@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagram design | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html" aria-current="page">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Screens</div>
+<article><h1 id="diagram-design">Diagram design</h1>
+<p>A <em>diagram</em> is one operator screen: a full screen or a popup window. You build it from the
+<a href="objects.html">display objects</a> in the Toolbox and connect them to tags. This topic covers creating diagrams and
+working in the diagram designer. <a href="animation.html">Tag bindings and animation</a> covers making objects come alive.</p>
+<h2 id="full-diagrams-and-popups">Full diagrams and popups</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use</th>
+<th>In Run mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full diagram</strong></td>
+<td>A main screen, an overview, a process area</td>
+<td>Fills the browser window, scaled to fit any monitor</td>
+</tr>
+<tr>
+<td><strong>Popup</strong></td>
+<td>A faceplate, a detail window, a confirmation, a settings panel</td>
+<td>Opens in a window on top of the current screen, with an × to close it. Several popups can be open.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-a-diagram">Creating a diagram</h2>
+<ol>
+<li>Right-click <strong>Diagrams</strong> (or a diagram folder) → <strong>Add New Diagram...</strong>, or open the Diagrams list and select
+   <strong>New Diagram</strong>.</li>
+<li>
+<p>Fill in the <strong>Diagram</strong> properties:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Unique in the project. Navigation buttons and addresses (<code>/run/Line1/Boiler</code>) use it.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text</td>
+</tr>
+<tr>
+<td><strong>Diagram type</strong></td>
+<td><strong>Full diagram</strong> or <strong>Popup</strong></td>
+</tr>
+<tr>
+<td><strong>Size (pixels)</strong></td>
+<td>Width × height of the screen area, from 50 to 20 000 (default 1920 × 1080). <strong>Presets</strong> offers common screen sizes, including <em>this monitor</em>.</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>The access level needed to open the diagram in Run mode. Level 0 (the default) is everyone. See <a href="security.html#screen-security">Users and security</a>.</td>
+</tr>
+<tr>
+<td><strong>Navigation diagram</strong></td>
+<td>Lists the diagram in the runtime <strong>Navigation</strong> menu</td>
+</tr>
+<tr>
+<td><strong>Virtual keyboard (Run mode)</strong></td>
+<td>Opens an on-screen keyboard for text and number boxes on this diagram and its popups. <strong>Type</strong>: Alphanumeric, Numpad or both; <strong>Placement</strong>: Auto, Bottom or Top. Use it on touch panels without a keyboard.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Save</strong>. The diagram opens in the designer.</p>
+</li>
+</ol>
+<p>To change these later, right-click the diagram → <strong>Properties...</strong>, or right-click empty diagram space →
+<strong>Diagram Properties</strong>.</p>
+<h3 id="choosing-a-size">Choosing a size</h3>
+<p>Design every full diagram at the resolution of your most common operator monitor, for example 1920 × 1080. In Run
+mode, the diagram is scaled to fit the window and keeps its proportions. On a wider screen, the layout is also spread
+across the extra width, so pipes and conveyors stay joined. Popups keep their size, and are scaled down only when the
+window is too small for them.</p>
+<h2 id="the-diagrams-list">The Diagrams list</h2>
+<p>Click <strong>Diagrams</strong> in the Solution Explorer for the list: <strong>New Diagram</strong>, <strong>New Folder</strong>, <strong>Open</strong>,
+<strong>Show Popup</strong> (popups), <strong>Properties</strong>, <strong>Duplicate</strong>, <strong>Set as Main</strong> and <strong>Delete</strong>. The Main diagram is marked with a house (🏠); change it with <strong>Set as Main</strong> or under <strong>Main display</strong> on the project's page.
+It cannot be deleted and must be a full diagram.</p>
+<h2 id="working-in-the-designer">Working in the designer</h2>
+<p>The diagram opens at 65 %. The screen area is drawn as a dashed page: grey for full diagrams, blue for popups.
+Anything outside the page is not shown in Run mode.</p>
+<h3 id="placing-objects">Placing objects</h3>
+<ul>
+<li><strong>Drag</strong> an object from the Toolbox onto the diagram. It is placed where you release the mouse.</li>
+<li>Or <strong>click</strong> an object in the Toolbox to pick it (it is highlighted). Then <strong>click</strong> on the diagram to place it at its
+  default size, or <strong>drag</strong> a rectangle to place it at that size. For a Line, drag from its start to its end. Press
+  <kbd>Esc</kbd>, right-click, or click the Toolbox item again to cancel.</li>
+<li>Use the search box at the top of the Toolbox to find an object by name.</li>
+</ul>
+<h3 id="selecting">Selecting</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click a node</td>
+<td>Selects it</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+click</td>
+<td>Adds or removes a node</td>
+</tr>
+<tr>
+<td>Drag on empty space</td>
+<td>Draws a selection box (when Pan Mode is off)</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+drag</td>
+<td>Always draws a selection box</td>
+</tr>
+<tr>
+<td>Right-click empty space → <strong>Select All</strong></td>
+<td>Selects every node</td>
+</tr>
+</tbody>
+</table>
+<h3 id="moving-resizing-and-rotating">Moving, resizing and rotating</h3>
+<ul>
+<li>Drag a selected node to move it. Several selected nodes move together.</li>
+<li>Or press the <strong>arrow keys</strong>: the selection moves 1 px per press, 10 px with <kbd>Shift</kbd>. Locked nodes do not move.</li>
+<li>Drag a corner or edge handle to resize. Hold <kbd>Shift</kbd> to keep the proportions.</li>
+<li>Drag the round handle above the node to rotate it. Trends and alarm banners cannot be rotated.</li>
+<li>Type exact values in <strong>X</strong>, <strong>Y</strong>, <strong>Width</strong>, <strong>Height</strong> and <strong>Rotation</strong> in Properties. The status bar shows them
+  while you drag.</li>
+<li>With <strong>Snap to Grid</strong> on, dropped nodes land on the 20 px grid.</li>
+</ul>
+<h3 id="pipes-snap-together">Pipes snap together</h3>
+<p>Pipes and pipe fittings snap to each other when you <strong>drop</strong> a dragged pipe within 8 screen pixels of another pipe.
+Ends meet, and centerlines line up. Hold <kbd>Alt</kbd> while dropping to place a pipe freely. From the Toolbox, every pipe
+comes at its drawing's own size, so straight pipes and fittings are all 32 px thick (small bore 16 px) and line up.
+Use <strong>Standard pipe size</strong> in Properties to bring an older pipe back to the standard thickness.</p>
+<h3 id="right-click-menu-of-a-node">Right-click menu of a node</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cut</strong>, <strong>Copy</strong>, <strong>Paste</strong>, <strong>Duplicate</strong>, <strong>Delete</strong></td>
+<td>Duplicate places a copy 20 px down and right and leaves the clipboard alone.</td>
+</tr>
+<tr>
+<td><strong>Group</strong>, <strong>Ungroup</strong>, <strong>Edit Group</strong></td>
+<td>See <a href="#groups">Groups</a></td>
+</tr>
+<tr>
+<td><strong>Bring to Front</strong>, <strong>Bring Forward</strong>, <strong>Send Backward</strong>, <strong>Send to Back</strong></td>
+<td>Drawing order</td>
+</tr>
+<tr>
+<td><strong>Rotate 90° Left / Right</strong></td>
+<td>Turns the selection about its center</td>
+</tr>
+<tr>
+<td><strong>Flip Horizontal / Vertical</strong></td>
+<td>Mirrors the selection</td>
+</tr>
+<tr>
+<td><strong>Lock / Unlock</strong></td>
+<td>A locked node cannot be moved, resized, rotated or deleted. Its menu offers only Copy, Unlock and Properties.</td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td>Opens the node's properties in a dialog</td>
+</tr>
+</tbody>
+</table>
+<p>Commands that do not apply are greyed out. For example, Paste is grey with an empty clipboard, and Group with fewer
+than two nodes.</p>
+<p>Right-click empty diagram space for <strong>Paste</strong> (at the mouse), <strong>Select All</strong> and <strong>Diagram Properties</strong> (reports also
+offer <strong>Preview PDF</strong> and <strong>Schedule</strong>).</p>
+<h3 id="copy-and-paste">Copy and paste</h3>
+<p><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> copy and paste the selected nodes. Each paste lands 20 px further down and
+right. You can paste into another open diagram. Pasted nodes get new names (Pump1 → Pump2).</p>
+<h3 id="groups">Groups</h3>
+<p>Select two or more nodes and choose <strong>Group</strong> (toolbar or right-click). A group acts as one piece: clicking any of its
+nodes selects the whole group, which moves, resizes and rotates as one. To change one node inside a group,
+double-click the group (or choose <strong>Edit Group</strong>). A dashed blue outline shows that you are editing it. Click outside
+the group to finish.</p>
+<h3 id="undo-and-redo">Undo and redo</h3>
+<p><strong>Undo</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) steps back through your changes since the last save: placing, moving, deleting and
+property edits, up to 100 steps. <strong>Redo</strong> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) steps forward again. Saving clears the history. Inside
+a text box, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes your typing as usual.</p>
+<h3 id="zoom-and-scroll">Zoom and scroll</h3>
+<p>The mouse wheel zooms at the pointer. Use <strong>Zoom In</strong>, <strong>Zoom Out</strong> and <strong>Fit Page</strong> in the toolbar. The scroll bars
+reach every part of the diagram. In <strong>Pan Mode</strong>, dragging empty space moves the view.</p>
+<h3 id="saving">Saving</h3>
+<p><strong>Save</strong> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) or <strong>Save All</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Open runtime screens and popups that show
+the diagram reload by themselves when it is saved. Until then, operators see the last saved version.</p>
+<h2 id="navigation-between-screens">Navigation between screens</h2>
+<p>Operators can move between screens in four ways:</p>
+<ol>
+<li><strong>Navigation Button</strong> (Toolbox → Navigation). Set its <strong>Diagram</strong>. A full diagram replaces the screen; a popup opens
+   on top. Optional <strong>Parameters</strong> pass values to the target (see <a href="animation.html#parameters">Parameters</a>).</li>
+<li><strong>Previous Button</strong>: goes back to the screen shown before, with the parameters it had. In a popup, it closes the
+   popup.</li>
+<li><strong>On Press / On Release → Navigation</strong> on any object, for example a click on a pump symbol that opens its faceplate
+   popup. See <a href="animation.html#touch-actions">Touch actions</a>.</li>
+<li>The runtime <strong>Navigation</strong> menu lists every diagram with <strong>Navigation diagram</strong> ticked, in the same folders as the
+   Solution Explorer.</li>
+</ol>
+<p>Diagrams the operator's access level does not allow are greyed out with a lock in the menu, and navigation to them
+is refused.</p>
+<h2 id="popups">Popups</h2>
+<ul>
+<li><strong>Show Popup</strong> (Diagrams list or right-click) previews a popup in the designer.</li>
+<li>In Run mode, a popup opens in a window sized to its Width × Height, scaled down if the window is smaller.</li>
+<li>A popup can contain navigation buttons and can open further popups.</li>
+<li>A popup can receive parameters, which makes one faceplate serve many motors or valves.</li>
+</ul>
+<h2 id="reports-use-the-same-designer">Reports use the same designer</h2>
+<p>Reports are designed exactly like diagrams, on a Letter page. See <a href="reports.html">Reports</a>.</p>
+<h2 id="design-tips">Design tips</h2>
+<ul>
+<li><strong>Make a template diagram</strong> (frame, title, navigation bar), then <strong>Duplicate</strong> it for new screens.</li>
+<li><strong>Use popups with parameters</strong> for repeated equipment: one <em>Motor faceplate</em> popup with <code>#1</code> tags serves every
+  motor.</li>
+<li><strong>Keep colors meaningful.</strong> Use the same color for running everywhere, and keep bright colors for alarms.</li>
+<li><strong>Lock</strong> background drawings and frames so they cannot be moved by accident.</li>
+<li><strong>Test at the real resolution</strong> of the operator monitor, and on a touch panel if one is used.</li>
+<li>Use <strong>Tools → Cross Reference</strong> before you delete tags that screens may use.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="expressions.html"><span>Previous</span>Expressions</a><a class="next" href="animation.html"><span>Next</span>Tag bindings and animation</a></nav>
+<footer><span>MachineView Help</span><a href="diagrams.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#full-diagrams-and-popups">Full diagrams and popups</a><a href="#creating-a-diagram">Creating a diagram</a><a href="#the-diagrams-list">The Diagrams list</a><a href="#working-in-the-designer">Working in the designer</a><a href="#navigation-between-screens">Navigation between screens</a><a href="#popups">Popups</a><a href="#reports-use-the-same-designer">Reports use the same designer</a><a href="#design-tips">Design tips</a></nav>
+</div></body></html>

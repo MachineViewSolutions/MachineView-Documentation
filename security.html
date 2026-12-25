@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Users and security | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html" aria-current="page">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Operation</div>
+<article><h1 id="users-and-security">Users and security</h1>
+<p>MachineView controls who may change the project and who may operate the process. It uses <strong>access levels</strong>:
+every user has exactly one level from 0 to 10.</p>
+<h2 id="access-levels">Access levels</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10</strong></td>
+<td><strong>Administrator</strong>: full access to the designer, users, projects and every runtime function</td>
+</tr>
+<tr>
+<td><strong>1–9</strong></td>
+<td>Operator levels. You give each level a name, for example 3 = <em>Operator</em>, 5 = <em>Shift lead</em>, 8 = <em>Maintenance</em>.</td>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>Viewer. Everyone counts as level 0, signed in or not.</td>
+</tr>
+</tbody>
+</table>
+<p>Higher levels include everything lower levels may do. Name the levels on the Users page under <strong>Access levels</strong>.
+The names appear wherever a level is chosen (diagram and control security).</p>
+<h2 id="managing-users">Managing users</h2>
+<p>Administrators open <strong>File → Users</strong> (or <strong>System → Users</strong> in the Solution Explorer).</p>
+<ul>
+<li><strong>Add User</strong>: <strong>Username</strong>, <strong>Access level</strong>, <strong>Password</strong> and <strong>Confirm password</strong>, and a 6-digit <strong>Recovery PIN</strong>.</li>
+<li><strong>Edit</strong>: change the level, or set a <strong>New password</strong> / <strong>New recovery PIN</strong> (leave them blank to keep the current
+  ones). <strong>Unlock this account</strong> clears a lockout.</li>
+<li><strong>Remove</strong>: deletes the user.</li>
+</ul>
+<p>The list shows each user's name, level and status (<em>Locked</em>, <em>You</em>).</p>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Passwords: at least 8 characters, with an upper-case letter, a lower-case letter and a digit.</li>
+<li><strong>5 wrong passwords</strong> lock the account for 15 minutes.</li>
+<li>Passwords and PINs are stored as hashes only; nobody can read them back.</li>
+<li>The last administrator cannot be removed or demoted, and you cannot remove yourself.</li>
+<li>Changing a user's name, level or password signs their other sessions out within about a minute.</li>
+</ul>
+<h3 id="forgotten-password">Forgotten password</h3>
+<p>Select <strong>Forgot password?</strong> on the sign-in page (or go to <code>/reset</code>). Enter the username and the recovery PIN, then a new
+password. <strong>5 wrong PINs</strong> lock recovery for 30 minutes. An administrator can also set a new password with <strong>Edit</strong>.</p>
+<h2 id="what-each-level-may-do">What each level may do</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the designer</td>
+<td>Any signed-in user (read-only below level 10)</td>
+</tr>
+<tr>
+<td>Change anything in the designer, users, projects, backups, imports</td>
+<td>Level 10</td>
+</tr>
+<tr>
+<td>Add Changelog entries</td>
+<td>Any signed-in user (edit or delete your own entries; administrators any entry)</td>
+</tr>
+<tr>
+<td>View runtime screens</td>
+<td>Everyone, while view-only access is on; otherwise a signed-in user</td>
+</tr>
+<tr>
+<td>Open a screen</td>
+<td>The diagram's <strong>Security</strong> level</td>
+</tr>
+<tr>
+<td>Write with a control</td>
+<td>Signed in, and the control's <strong>Security</strong> level</td>
+</tr>
+<tr>
+<td>Acknowledge alarms, save and download recipes, open reports</td>
+<td>A signed-in user</td>
+</tr>
+</tbody>
+</table>
+<h2 id="screen-security">Screen security</h2>
+<p>Each diagram has a <strong>Security</strong> level in its properties (default Level 0 = everyone). In Run mode, a diagram opens
+only for users whose level is at least that level:</p>
+<ul>
+<li>Navigation buttons, touch navigation and popups refuse it with <em>Access denied - needs access level N</em>.</li>
+<li>The Navigation menu greys it out with a lock.</li>
+<li>Opening its address directly shows a lock with <strong>Login</strong>.</li>
+<li>The server refuses to send the diagram to the browser.</li>
+</ul>
+<p>Use screen security for engineering screens, maintenance screens and settings popups.</p>
+<h2 id="control-security">Control security</h2>
+<p>Every object that changes values has a <strong>Security</strong> setting at the bottom of its <strong>Tags</strong> section: buttons,
+pushbuttons, switches, selector switches, sliders, numeric and text inputs, the recipe Download button, and objects
+with a Toggle or Set touch action.</p>
+<ul>
+<li><code>* - No security (everyone)</code> (default): any signed-in user may operate it.</li>
+<li><strong>Level 1–10</strong>: only users at that level or higher. Others get <em>Access denied - Changing this needs access level N
+  or higher</em>.</li>
+</ul>
+<p>The server checks writes too. A tag can be written only with the lowest Security of the controls that write it. If a
+tag is also written by a control without security, that tag stays open to every signed-in user. Give every control
+that writes an important tag the same Security level.</p>
+<h2 id="view-without-sign-in">View without sign-in</h2>
+<p>The setting <code>MachineView:RunViewWithoutSignIn</code> (on by default, in the Server's <code>appsettings.json</code>) lets anyone open
+the runtime and <strong>view</strong> screens without signing in. Writes, acknowledgements, recipe changes and reports still need
+a sign-in. Set it to <code>false</code> to require a sign-in for the runtime as well. See
+<a href="architecture.html#settings-appsettingsjson">System architecture</a>.</p>
+<h2 id="the-event-log">The event log</h2>
+<p>Everything that matters is recorded in the event log, with the user's name: sign-ins and failed sign-ins, user
+changes, project and configuration changes, tag writes, alarm acknowledgements, recipe downloads, imports, backups,
+replications and redundancy changes. View it in <strong>Diagnostics → Event Log</strong>. See
+<a href="maintenance.html">Diagnostics and maintenance</a>.</p>
+<h2 id="network-security">Network security</h2>
+<ul>
+<li>Serve MachineView over <strong>HTTPS</strong> with a certificate your browsers trust.</li>
+<li>Keep the server on the control network, and allow access from other networks only through your firewall.</li>
+<li>Protect the <strong>MQTT broker</strong> and <strong>OPC UA server</strong> with users, and allow network access only where needed.</li>
+<li>Keep <code>C:\MachineView</code> readable only by administrators and the account the services run under. It holds the user
+  database, keys and project data.</li>
+<li>Back up regularly, and keep backups off the server too.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>HMI security does not replace safety. Never rely on an access level as the only protection for a dangerous
+action. Use PLC interlocks and hard-wired safety functions.</p>
+</div></article>
+<nav class="pager"><a class="prev" href="runtime.html"><span>Previous</span>Runtime operation</a><a class="next" href="ai-assistant.html"><span>Next</span>AI Assistant</a></nav>
+<footer><span>MachineView Help</span><a href="security.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#access-levels">Access levels</a><a href="#managing-users">Managing users</a><a href="#what-each-level-may-do">What each level may do</a><a href="#screen-security">Screen security</a><a href="#control-security">Control security</a><a href="#view-without-sign-in">View without sign-in</a><a href="#the-event-log">The event log</a><a href="#network-security">Network security</a></nav>
+</div></body></html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data tags | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html" aria-current="page">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
+<article><h1 id="data-tags">Data tags</h1>
+<p>A <em>tag</em> is a named value: a level, a speed, a run command, a batch name. Screens, alarms, logging, recipes,
+expressions, e-mail alerts, reports and the OPC UA server all use tags. Tags belong to a project, and tag names are
+unique within it.</p>
+<h2 id="tag-types">Tag types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Where the value comes from</th>
+<th>Writes go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Held by MachineView. It is set by operators, expressions, recipes or OPC UA clients.</td>
+<td>MachineView itself</td>
+</tr>
+<tr>
+<td><strong>Device</strong></td>
+<td>Read from a PLC or device through a <a href="drivers.html">driver</a>, at the tag's <strong>Address</strong></td>
+<td>The device, through the driver</td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td>Set when a device publishes to the tag's topic on the project's <a href="mqtt.html">MQTT broker</a></td>
+<td>A message published to the topic</td>
+</tr>
+</tbody>
+</table>
+<p>Memory tags are ideal for internal values (operator choices, calculated results) and for testing screens without a
+PLC.</p>
+<h2 id="data-types">Data types</h2>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bool</strong></td>
+<td>0 / 1 (false / true)</td>
+</tr>
+<tr>
+<td><strong>Byte</strong></td>
+<td>0 to 255</td>
+</tr>
+<tr>
+<td><strong>Int16</strong> / <strong>UInt16</strong></td>
+<td>−32 768 to 32 767 / 0 to 65 535</td>
+</tr>
+<tr>
+<td><strong>Int32</strong> / <strong>UInt32</strong></td>
+<td>−2 147 483 648 to 2 147 483 647 / 0 to 4 294 967 295</td>
+</tr>
+<tr>
+<td><strong>Int64</strong> / <strong>UInt64</strong></td>
+<td>64-bit whole numbers</td>
+</tr>
+<tr>
+<td><strong>Float</strong></td>
+<td>32-bit floating point (about 7 digits)</td>
+</tr>
+<tr>
+<td><strong>Double</strong></td>
+<td>64-bit floating point (about 15 digits)</td>
+</tr>
+<tr>
+<td><strong>String</strong></td>
+<td>Text, for example a batch or recipe name</td>
+</tr>
+</tbody>
+</table>
+<p>Choose the type that matches the PLC's data type. A wrong type gives wrong values, for example a REAL read as INT.</p>
+<h2 id="creating-a-tag">Creating a tag</h2>
+<ol>
+<li>Right-click <strong>Tags</strong> (or a tag folder) → <strong>Add New Tag...</strong>, or open <strong>Tags</strong> and select <strong>Add Tag</strong>.</li>
+<li>
+<p>Fill in the dialog:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Up to 64 characters: letters, digits and <code>_</code>, not starting with a digit. Not case-sensitive (<code>Tank1</code> and <code>TANK1</code> are the same). Some words are reserved because expressions use them: <code>IF</code>, <code>CASE</code>, <code>SWITCH</code>, <code>true</code>, <code>false</code>, <code>null</code>, <code>pi</code>, <code>e</code>.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Free text. It is shown in tag pickers, tooltips and the OPC UA address space.</td>
+</tr>
+<tr>
+<td><strong>Tag type</strong></td>
+<td>Memory, Device or MQTT</td>
+</tr>
+<tr>
+<td><strong>Data type</strong></td>
+<td>See above</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>Device tags: the driver to read through</td>
+</tr>
+<tr>
+<td><strong>Address</strong></td>
+<td>Device tags: the address in the driver's syntax. MQTT tags: the topic (see <a href="#mqtt-tags">MQTT tags</a>). Select <strong>Browse</strong> to pick it.</td>
+</tr>
+<tr>
+<td><strong>Scaling</strong></td>
+<td>Numeric tags: raw and engineering ranges (see below)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Select <strong>Save</strong>.</p>
+</li>
+</ol>
+<p>The Tags list is a paged, sortable and filterable grid with <strong>Add Tag</strong>, <strong>Edit</strong>, <strong>Duplicate</strong>, <strong>Delete</strong> and
+refresh. It also shows the database file and the number of tags.</p>
+<h2 id="scaling">Scaling</h2>
+<p>Numeric tags can convert a raw device value into engineering units with a straight line:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Raw min</strong> / <strong>Raw max</strong></td>
+<td>0 / 32767 (the analog input's counts)</td>
+</tr>
+<tr>
+<td><strong>Engineering min</strong> / <strong>Engineering max</strong></td>
+<td>0 / 100 (percent)</td>
+</tr>
+</tbody>
+</table>
+<p>A raw value of 16383 is then shown as 50.0. Writes are converted back: an operator who enters 25 % writes 8192.
+When the raw and engineering ranges are the same, the tag is not scaled. Scaling does not apply to Bool and String
+tags, and it also applies to MQTT tags.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Scaling does not clamp. A raw value outside the raw range gives a value outside the engineering range. Use the
+PLC, or alarm limits, to deal with out-of-range values.</p>
+</div>
+<h2 id="browsing-and-structures">Browsing and structures</h2>
+<p>For drivers that support it (Allen-Bradley Logix, Beckhoff TwinCAT ADS, Siemens S7 Plus), <strong>Browse</strong> next to
+<strong>Address</strong> connects to the controller and shows its tags as a tree with a search box.</p>
+<ul>
+<li><strong>A single value</strong>: select it and select <strong>OK</strong>, or double-click it. The address and data type are filled in. A new
+  tag is named by the whole path, with dots, brackets and array indexes turned into <code>_</code>:
+  <code>Pump1.RunCommand</code> → <code>Pump1_RunCommand</code>, <code>Line.Motors[2].Speed</code> → <code>Line_Motors_2_Speed</code>. TwinCAT program names
+  (<code>MAIN</code>, <code>GVL</code> ...) are left out.</li>
+<li>
+<p><strong>A structure (UDT), function block or array</strong>: select it and select <strong>OK</strong>. MachineView counts what it would
+  create and asks you to confirm: the number of tags and sub folders, the members it will skip, and whether the
+  5000-tag limit cuts the import short. Then it:</p>
+<ul>
+<li>creates a tag folder named after the structure in the current folder,</li>
+<li>adds a device tag for every member, with the matching data type, named by path (<code>Pump1_Status_Running</code>),</li>
+<li>turns nested structures and arrays into sub folders.</li>
+</ul>
+<p>Members that cannot be one tag (pointers, multi-dimensional arrays, S7 arrays) are skipped and counted.</p>
+</li>
+</ul>
+<h2 id="mqtt-tags">MQTT tags</h2>
+<p>An MQTT tag takes its value from messages published to the project's <a href="mqtt.html">MQTT broker</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plant/line1/temp</code></td>
+<td>The whole payload: a number, <code>true</code> / <code>false</code> / <code>on</code> / <code>off</code>, a quoted number, or <code>{"value": x}</code></td>
+</tr>
+<tr>
+<td><code>plant/line1/motor#status.code</code></td>
+<td>The field <code>status.code</code> of a JSON payload</td>
+</tr>
+<tr>
+<td><code>sensors/a#temps[1]</code></td>
+<td>The second element of the array <code>temps</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Browse</strong> opens the broker's live topic tree. JSON payloads open into their fields. <strong>OK</strong> fills in the topic, a
+data type (Bool for true/false/on/off, otherwise Float) and a suggested name. You can also right-click a topic in the
+Solution Explorer → <strong>Create Tag...</strong>, or use <strong>Create Tag</strong> in the MQTT Broker panel.</p>
+<p>Writing an MQTT tag publishes the value to its topic (not retained): the plain value, or <code>{"field": value}</code> for a
+field address.</p>
+<h2 id="folders">Folders</h2>
+<p>Organise tags in folders (right-click <strong>Tags</strong> → <strong>New Folder...</strong>, then drag tags in). Folders also give the
+<a href="opcua.html">OPC UA server</a> its browse tree. See <a href="solution-explorer.html#folders">Solution Explorer</a> for selecting,
+copying, moving and deleting many tags at once.</p>
+<h2 id="tag-values-in-texts">Tag values in texts</h2>
+<p>Texts on screens can show live tag values. This works in a node's <em>Text</em> and <em>Title</em>, in Multistate Indicator state
+texts and in alarm messages.</p>
+<ul>
+<li>Type <code>{Tag name}</code> or <code>{Tag name|0.0}</code> (with a number format), or select the <strong>{ }</strong> button next to the text box to
+  pick the tag and format with a live preview.</li>
+<li>Tags are stored by their id, so renaming a tag keeps the text working.</li>
+<li>Diagram texts can use parameters: <code>{#1_Speed|0.0}</code>. See <a href="animation.html#parameters">Parameters</a>.</li>
+<li>The runtime shows the live value. <code>---</code> means the tag has no value yet. The designer shows <code>[Tag name]</code>.</li>
+<li>Alarm messages are filled in when the alarm event is recorded, so the alarm history keeps the value from that moment.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>0.0</code></td>
+<td>42.3</td>
+</tr>
+<tr>
+<td><code>0.00</code></td>
+<td>42.27</td>
+</tr>
+<tr>
+<td><code>#,##0</code></td>
+<td>1,234</td>
+</tr>
+<tr>
+<td><code>000</code></td>
+<td>042</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quality-and-missing-values">Quality and missing values</h2>
+<p>Device and MQTT tags carry a <em>quality</em>. While a driver is disconnected or an address cannot be read, the tag's quality
+is bad. Screens then keep the last value or show <code>---</code>, so do not rely on a frozen value. Check
+<strong>Diagnostics → Runtime</strong> for the driver.</p>
+<h2 id="renaming-and-deleting">Renaming and deleting</h2>
+<ul>
+<li><strong>Renaming</strong> a tag keeps it working on screens, alarms, logging, recipes and e-mail alerts, because they refer to
+  the tag by id. <a href="expressions.html">Expressions</a> use tag <em>names</em>, so MachineView warns you about expressions that
+  still use the old name.</li>
+<li><strong>Deleting</strong> is refused for tags used by alarms, logging, recipes or expressions. Use <strong>Tools → Cross Reference</strong>
+  to see where a tag is used, and <strong>Tools → Replace</strong> (<em>Replace tag</em>) to switch its uses to another tag.</li>
+</ul>
+<h2 id="import-and-export">Import and export</h2>
+<p><strong>Tools → Tag Import / Export...</strong> (or <strong>Export...</strong> / <strong>Import...</strong> on the Tags section or a folder) exchanges tags
+with Excel. The workbook has one row per tag, and the driver is given by name. On import, tags are matched by name:
+existing tags are updated, and new ones are added. See <a href="import-export.html">Import and export</a>.</p></article>
+<nav class="pager"><a class="prev" href="drivers.html"><span>Previous</span>Communication drivers</a><a class="next" href="expressions.html"><span>Next</span>Expressions</a></nav>
+<footer><span>MachineView Help</span><a href="tags.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#tag-types">Tag types</a><a href="#data-types">Data types</a><a href="#creating-a-tag">Creating a tag</a><a href="#scaling">Scaling</a><a href="#browsing-and-structures">Browsing and structures</a><a href="#mqtt-tags">MQTT tags</a><a href="#folders">Folders</a><a href="#tag-values-in-texts">Tag values in texts</a><a href="#quality-and-missing-values">Quality and missing values</a><a href="#renaming-and-deleting">Renaming and deleting</a><a href="#import-and-export">Import and export</a></nav>
+</div></body></html>

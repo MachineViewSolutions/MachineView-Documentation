@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git and GitHub | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html" aria-current="page">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
+<article><h1 id="git-and-github">Git and GitHub</h1>
+<p>MachineView can keep each project in a <strong>Git repository</strong>. Every change to the configuration can then be committed as
+a version with a message, compared, restored, branched, and pushed to <strong>GitHub</strong> (or another Git server, a network
+share or a folder). Working with a remote on GitHub needs an internet connection; committing, history, branches and
+restoring work offline.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>One repository per project.</strong> It lives in <code>C:\MachineView\Git\{Project}</code> (the <em>working copy</em>), not in the project
+  folder itself. The project folder's databases are kept open by the services, and the folder also holds the logged
+  history.</li>
+<li><strong>What goes in.</strong> The project's whole configuration: Project.json, diagrams, reports and their saved PDFs, images,
+  drivers, tags, alarm definitions, logged-tag settings, recipes, expressions, e-mail alerts, alarm sounds, MQTT broker
+  and OPC UA server settings, the changelog and the folder layout.</li>
+<li><strong>What stays out.</strong><ul>
+<li>The logged values (<code>Historical\History_*.db</code>) and the alarm history (the alarm events).</li>
+<li>SQLite side files (<code>-wal</code>, <code>-shm</code>).</li>
+<li>The OPC UA server's certificate. It holds the server's private key, which must never be published.</li>
+</ul>
+</li>
+<li><strong>Empty folders.</strong> Git stores files, not folders, so an empty section folder (Images, Recipes ... with nothing in
+  it yet) is kept with an empty <code>.gitkeep</code> file. The folder comes back with a pull or clone.</li>
+<li><strong>Databases as text.</strong> <code>Tags.db</code>, <code>Alarms.db</code> and <code>HistoryConfig.db</code> are stored as SQL text (<code>Tags.db.sql</code> ...), one
+  line per row. That way you can read on GitHub which tag changed, and changes from two sides can be merged.</li>
+<li><strong>Applying a version.</strong> A pull, a branch switch or a restore puts the version back into the project the same way a
+  <a href="redundancy.html">redundancy</a> replication does. Files are written and deleted, database tables are replaced in one
+  transaction, and the history is kept. The services and open screens then reload the project.</li>
+</ul>
+<h2 id="the-git-node">The Git node</h2>
+<p>Every project has a <strong>Git</strong> node at the end of its sections in the Solution Explorer, with the Git icon. Its badge shows the
+current branch, for example <strong>main</strong>, or <strong>off</strong> when the project has no repository yet. Click it to open the Git
+panel. Right-click for <strong>Open</strong>, <strong>Create Repository</strong>, <strong>Commit...</strong>, <strong>Fetch</strong>, <strong>Pull</strong> and <strong>Push</strong>.</p>
+<p>Changing anything needs an administrator. Other users see the Git panel read-only. On a project's redundancy
+secondary, Git is read-only too.</p>
+<h2 id="setting-up-the-github-account">Setting up the GitHub account</h2>
+<p>MachineView uses <strong>one GitHub account for the whole server</strong>. Every project and every user pushes, pulls and fetches
+with it. Open any project's Git panel and go to <strong>GitHub Account</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GitHub user name</strong></td>
+<td>The account's login</td>
+</tr>
+<tr>
+<td><strong>Personal access token</strong></td>
+<td>Create it on GitHub: <strong>Settings → Developer settings → Personal access tokens</strong>. Give a classic token the <strong>repo</strong> scope (<em>public_repo</em> cannot push to private repositories). Give a fine-grained token <strong>Repository access: All repositories</strong>, with <strong>Contents: Read and write</strong> and, to create repositories from MachineView, <strong>Administration: Read and write</strong>. A fine-grained token limited to <em>selected repositories</em> cannot push to a repository created after the token, until you add that repository to the token. The token is stored encrypted for this computer.</td>
+</tr>
+<tr>
+<td><strong>Commit author name</strong> / <strong>e-mail</strong></td>
+<td>Written into every commit. They default to the user name and its GitHub <em>noreply</em> address.</td>
+</tr>
+<tr>
+<td><strong>Branch of new repositories</strong></td>
+<td>Default <code>main</code></td>
+</tr>
+</tbody>
+</table>
+<p>Select <strong>Test</strong> to check the token with GitHub, then <strong>Save</strong>. <strong>Remove Token</strong> deletes the stored token. The
+MachineView user who signed in is added to every commit message (<em>MachineView user: admin</em>), and every Git action is
+written to the event log.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The token gives access to the GitHub account. Use an account or token made for this server, with access only to
+the repositories it needs, and give it an expiry date. Anyone with administrator rights in MachineView can push and
+pull with it.</p>
+</div>
+<h2 id="starting-a-repository">Starting a repository</h2>
+<p>Open the project's Git panel. With no repository yet, it offers:</p>
+<ul>
+<li><strong>Create Repository</strong>: a new repository with the project as its first version.</li>
+<li><strong>Clone</strong>: enter the URL of an existing repository (or <strong>Pick from my GitHub repositories...</strong>).<ul>
+<li>If it holds a MachineView project, <strong>this project's configuration is replaced</strong> by that version. The logged
+  values and alarm history are kept.</li>
+<li>If it is empty, the project is committed and pushed into it.</li>
+</ul>
+</li>
+</ul>
+<h3 id="connecting-to-github">Connecting to GitHub</h3>
+<p>On the <strong>Remote</strong> tab:</p>
+<ul>
+<li><strong>Create on GitHub and Push</strong> creates a new GitHub repository (private by default) with the server's account. It
+  becomes the remote, and the project is pushed to it.</li>
+<li>Or enter the URL of an existing repository (<code>https://github.com/owner/name.git</code>) in <strong>Remote repository (origin)</strong>
+  and select <strong>Save</strong>, or pick one from <strong>Pick from my GitHub repositories...</strong>.</li>
+</ul>
+<p>HTTPS remotes sign in with the server's account. A network share or a folder path also works as a remote, with no
+account needed.</p>
+<h2 id="daily-work">Daily work</h2>
+<h3 id="commit">Commit</h3>
+<p>The <strong>Changes</strong> tab lists every file changed since the last commit: <strong>A</strong> added, <strong>M</strong> modified, <strong>D</strong> deleted. Write
+a <strong>Commit message</strong> that says what changed and why, then select <strong>Commit</strong>, or <strong>Commit and Push</strong> to send it to the
+remote straight away.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Commit after each finished piece of work, for example <em>"Line 2: added the filler screens and their alarms"</em>. Small
+commits with clear messages make the history easy to follow and to restore from.</p>
+</div>
+<h3 id="fetch-pull-and-push">Fetch, Pull and Push</h3>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fetch</strong></td>
+<td>Gets the remote's new commits without changing the project. The toolbar then shows ↑ commits to push and ↓ commits to pull.</td>
+</tr>
+<tr>
+<td><strong>Pull</strong></td>
+<td>Gets the remote's commits and applies them to the project. Your own commits are merged with them.</td>
+</tr>
+<tr>
+<td><strong>Push</strong></td>
+<td>Sends your commits to the remote</td>
+</tr>
+</tbody>
+</table>
+<p>A pull needs every change committed first, so that nothing uncommitted can be lost. If the remote changed the same
+item that you changed, nothing is merged: the pull is undone and reported. Resolve it on one side, for example by
+restoring a version and committing again, then pull again.</p>
+<h3 id="history-and-restoring-a-version">History and restoring a version</h3>
+<p>The <strong>History</strong> tab lists every commit with its version id, date, author and message. <strong>Restore</strong> puts the project
+back to that version and commits the result as a new version (<em>Restored version 1b4a05e</em>), so the history keeps
+everything and the restore itself can be undone.</p>
+<h3 id="branches">Branches</h3>
+<p>On the <strong>Branches</strong> tab, create a branch (tick <strong>Switch to it</strong> to work on it at once), or <strong>Switch to</strong> another local
+or remote branch. Switching applies that branch's version to the project. Use branches to try out a change, such as a
+new screen layout, without touching the main version. Then switch back, or merge it on GitHub.</p>
+<h3 id="removing-git-from-a-project">Removing Git from a project</h3>
+<p><strong>Remove Git from this project...</strong> (bottom of the panel) deletes the working copy on this server. The project and the
+remote repository stay as they are. Commits that were never pushed are lost.</p>
+<h2 id="good-practice">Good practice</h2>
+<ul>
+<li>Pull before you start working, and push when you finish, especially when several engineers or servers share a
+  repository.</li>
+<li>Do not edit the same diagram on two servers at the same time. Diagram files are merged by Git as text, and if both
+  sides change the same part, the pull stops with a conflict.</li>
+<li>Keep the repositories <strong>private</strong> unless the project is meant to be public. A project holds addresses of PLCs and
+  other details of your plant.</li>
+<li>Git does not replace <a href="projects.html#backup-and-restore">backups</a>. Backups also hold the logged values and alarm
+  history.</li>
+</ul>
+<h2 id="technical-notes">Technical notes</h2>
+<ul>
+<li>MachineView uses <strong>LibGit2Sharp</strong>, so nothing has to be installed on the server. A build made with
+  <code>-p:MvLibGit2=false</code> uses <code>git.exe</code> (Git for Windows) instead. The <strong>GitHub Account</strong> tab shows which engine runs.</li>
+<li>The server-wide settings are in <code>C:\MachineView\Git.json</code>, with the token encrypted. The working copies are in
+  <code>C:\MachineView\Git\{Project}</code>.</li>
+<li>Renaming or deleting a project leaves its working copy in place. Remove Git first, or delete the folder by hand.</li>
+</ul></article>
+<nav class="pager"><a class="prev" href="redundancy.html"><span>Previous</span>Redundancy</a><a class="next" href="drivers.html"><span>Next</span>Communication drivers</a></nav>
+<footer><span>MachineView Help</span><a href="git.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#how-it-works">How it works</a><a href="#the-git-node">The Git node</a><a href="#setting-up-the-github-account">Setting up the GitHub account</a><a href="#starting-a-repository">Starting a repository</a><a href="#daily-work">Daily work</a><a href="#good-practice">Good practice</a><a href="#technical-notes">Technical notes</a></nav>
+</div></body></html>

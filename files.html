@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Files and folders reference | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html" aria-current="page">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
+<article><h1 id="files-and-folders-reference">Files and folders reference</h1>
+<p>Everything MachineView stores is in the data folder, by default <code>C:\MachineView</code>. This reference helps with
+backups, support and troubleshooting.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Change these files only with MachineView itself, unless this help or support tells you otherwise. Stop all
+MachineView programs before you copy or replace database files by hand.</p>
+</div>
+<h2 id="the-data-folder">The data folder</h2>
+<pre><code>C:\MachineView
+├─ Users.json                 users, password and PIN hashes, access level names
+├─ Startup.json               the startup project
+├─ Events.db                  event (audit) log - SQLite
+├─ Hub.key                    access key between the MachineView programs
+├─ Redundancy.json            redundancy pairings (partner certificates)
+├─ RedundancyState.json       active / standby state of this computer
+├─ Keys\                      encryption keys for stored passwords (this computer only)
+├─ Logs\                      MachineView-, HubService-, AlarmService-, HistoricalService-yyyyMMdd.log (30 days)
+├─ Backups\                   project backups: {Project}_{date_time}.zip, {Project}_auto_{date_time}.zip
+├─ Documentation\             this help (index.html ...)
+├─ Licensing\                 MachineView_EULA.html (Help → License Agreement)
+├─ Git.json                   the server's GitHub account (token encrypted)
+├─ Git\{Project}\             each project's Git working copy (see Git and GitHub)
+└─ Projects\
+   └─ {Project}\              one folder per project
+</code></pre>
+<h2 id="a-project-folder">A project folder</h2>
+<pre><code>Projects\{Project}
+├─ Project.json               name, description, main diagram, backup and redundancy settings
+├─ Changelog.json             change entries
+├─ Colors.json                saved colors of the color pickers
+├─ Diagrams\
+│  ├─ {Name}.json             one file per diagram (size, type, security, layout)
+│  └─ _Folders.json           Solution Explorer folders of the section
+├─ Reports\
+│  ├─ {Name}.json             one file per report (layout and schedule)
+│  └─ Output\                 saved report PDFs
+├─ Images\                    image files
+├─ Drivers\{Name}.json        one file per driver
+├─ Tags\Tags.db               tags - SQLite
+├─ Alarms\
+│  ├─ Alarms.db               alarm definitions, conditions and alarm history - SQLite
+│  ├─ Sounds.json             alarm sound settings
+│  └─ Sounds\                 uploaded WAV files
+├─ Historical\
+│  ├─ HistoryConfig.db        logged tags and their settings - SQLite
+│  └─ History_yyyy-MM.db      logged values, one file per month - SQLite
+├─ Recipes\{Name}.json        one file per recipe
+├─ Expressions\{Name}.json    one file per expression
+├─ EmailAlerts\
+│  ├─ {Name}.json             one file per e-mail alert
+│  └─ _Smtp.json              SMTP settings (password encrypted)
+├─ MqttBroker\
+│  ├─ Broker.json             broker settings and users (password hashes)
+│  ├─ Topics.json             topics and last payloads
+│  └─ TopicAliases.json       MQTT 5 topic aliases of the clients
+└─ OpcUaServer\
+   ├─ Server.json             server settings and users
+   └─ Certificate.pfx         the server's certificate
+</code></pre>
+<p>Every section also has a <code>_Folders.json</code> with its Solution Explorer folders.</p>
+<h2 id="databases">Databases</h2>
+<p>The <code>.db</code> files are SQLite databases in WAL mode, so readers never block the writer. You may see <code>-wal</code> and <code>-shm</code>
+files next to them while MachineView runs; they belong to the database. Each database carries its own schema version
+and is upgraded automatically by newer MachineView versions.</p>
+<p>Historical and alarm data are compressed by MachineView itself. Use MachineView (the Historical Data view, trends and
+the alarm history) to read them, not an SQLite tool.</p>
+<h2 id="what-to-back-up">What to back up</h2>
+<ul>
+<li><strong>Projects</strong>: the automatic and manual project backups (<code>Backups\*.zip</code>) contain everything of a project. Copy
+  them off the server regularly.</li>
+<li><strong>Users</strong>: <code>Users.json</code> (it is also replicated to a redundant secondary).</li>
+<li><strong>Settings</strong>: the <code>appsettings.json</code> files of the programs, if you changed them.</li>
+</ul>
+<p><code>Keys\</code> belongs to the computer. Passwords encrypted with it (SMTP) must be entered again on another computer.</p>
+<h2 id="the-program-folders">The program folders</h2>
+<p>Each MachineView program has its own folder with its program files and <code>appsettings.json</code>. The Server's <code>AlarmSounds</code> folder holds the built-in alarm sounds
+(<code>alarm1.wav</code> to <code>alarm6.wav</code>). The Server's <code>wwwroot</code>
+folder holds the web files, including <code>symbols\</code> with the Toolbox symbols. You can add your own SVG files there
+(see <a href="objects.html#adding-your-own-symbols">Display objects</a>).</p></article>
+<nav class="pager"><a class="prev" href="maintenance.html"><span>Previous</span>Diagnostics and maintenance</a><a class="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
+<footer><span>MachineView Help</span><a href="files.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-data-folder">The data folder</a><a href="#a-project-folder">A project folder</a><a href="#databases">Databases</a><a href="#what-to-back-up">What to back up</a><a href="#the-program-folders">The program folders</a></nav>
+</div></body></html>
