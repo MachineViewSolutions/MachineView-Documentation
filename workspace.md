@@ -170,6 +170,11 @@ Double-click a node to open the same properties in a dialog.
 | <kbd>Delete</kbd> | Delete the selection |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> | Copy / paste items |
 
+**Folders filter the section list.** With a section's list open in the middle (Tags, Alarms, Historical, Recipes,
+Expressions, Email Alerts, Diagrams, Reports, Drivers, Images), clicking one of its folders in the Solution Explorer
+shows only the items in that folder and its sub folders. A bar above the list names the folder; **Show all** (or
+clicking the section itself) shows everything again. Clicking an item outside the folder also shows everything.
+
 ## Unsaved changes
 
 - A diagram tab with unsaved changes shows **\*** after its name, and the toolbar says *unsaved changes*. Moving or

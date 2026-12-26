@@ -2,8 +2,9 @@
 
 The **Diagnostic Assistant** answers questions about MachineView, your project and its current state, at once. It checks the
 project live (drivers, tags, alarms, logging, services), compares what it finds with a knowledge base of MachineView's
-errors, and points you to the help. Everything runs inside the MachineView server - no language model, nothing to install, and nothing is sent to
-the internet - so it also works on isolated control networks.
+errors, and points you to the help. By default it answers from this **knowledge base**, at once. Optionally an
+**offline AI model** can write the answer in plain words (see [AI answers](#ai-answers-optional)). Either way nothing is
+sent to the internet, so it also works on isolated control networks.
 
 It only **reads**: it never changes the project, writes tags or acknowledges alarms. It tells you how to do those
 things yourself.
@@ -119,10 +120,46 @@ Questions with *when*, *how often*, *what happened*, *timeline* or *outage* get 
 The period is **today** unless the question says *yesterday*, *last night*, *this morning*, *this week*, *last 24
 hours* or *last 3 hours* (any number of minutes, hours or days).
 
+## AI answers (optional)
+
+Administrators choose how the assistant answers with the **settings** button (gear) at the top of the panel:
+
+- **Knowledge base** (default): the answer comes at once from the live checks, the knowledge base and the help.
+- **AI model (offline)**: the same checks run first; their findings and your question go to a small language model,
+  which writes a short answer. The knowledge base's checks and help links follow it (**Show the knowledge base's
+  checks...**). When the model is not available, the knowledge base answers and says why.
+
+The model runs in **MachineView.AIService** on the server (it must be running for AI answers). It loads a `.gguf`
+model file from `C:\MachineView\AI\Models`. Download one on a computer with internet access and copy it there:
+
+| Model | Size | Notes |
+|---|---|---|
+| [Llama 3.2 1B Instruct, Q4_K_M](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf) | about 0.8 GB | Fastest; recommended |
+| [Qwen2.5 1.5B Instruct, Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf) | about 1.1 GB | A little better wording, a little slower |
+
+Use Q4_K_M files: IQ-type files (IQ4_XS ...) are smaller but noticeably slower on a CPU.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| **Model file** | the first `.gguf` file | The model in the Models folder |
+| **Context window** | 1,024 | Tokens the model sees at once (instructions, question, findings and answer). Smaller is faster. |
+| **Maximum output tokens** | 128 | The longest answer; the model stops there |
+| **Target normal answer tokens** | 50 | The length the model is asked for |
+| **Approx. normal answer words** | 37 | About ¾ of the target tokens (shown, not set) |
+| **Temperature** | 0.2 | 0 = plain and repeatable; higher = more varied wording |
+| **CPU threads** | 0 (automatic) | Threads the model uses |
+
+**Test / load model** loads the chosen model now and shows its state (Ready, Loading, or why it failed). The settings
+are kept in `C:\MachineView\AI\AiSettings.json`. The first question after the service starts may wait for the model
+to load (a few seconds); later answers start within a second or two on a modern CPU.
+
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
+| *AI answer not available (MachineView.AIService is not running)* | Start MachineView.AIService, or switch the assistant to Knowledge base |
+| *No .gguf model file* | Copy a model into `C:\MachineView\AI\Models` and choose it in the settings |
+| AI answers are slow | Use a 1B - 1.5B Q4_K_M model and keep the default context window (1,024) and output (128) |
 | The answer does not fit the question | Name the exact driver, tag or alarm; paste the error message; ask one thing at a time |
 | A driver is reported as *not running* | Normal when nothing needs its tags (no open screen, alarm or logging). Open a screen with its tags and ask again. |
 | A question about a make ("my Beckhoff") lists nothing | The project has no driver of that make; name the driver instead |

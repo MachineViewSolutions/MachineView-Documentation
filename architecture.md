@@ -13,6 +13,7 @@ MachineView runs as five programs on the server computer. They start together an
 | **MachineView.HubService** | The data hub. It runs every driver and reads each device tag once for everybody. It also evaluates expressions, checks e-mail alerts, runs scheduled reports, and hosts the per-project MQTT brokers and OPC UA servers. |
 | **MachineView.AlarmService** | Evaluates every alarm on each new value and records alarm events and acknowledgements in the project's alarm database. |
 | **MachineView.HistoricalService** | Logs the tags set up in Historical into monthly databases, compresses older data and deletes data past its retention. |
+| **MachineView.AIService** | Optional. Runs the Diagnostic Assistant's offline AI model (a `.gguf` file in `AI\Models`) on `http://localhost:5110`, local only. Needed only when the assistant is set to answer with AI. |
 
 ```
  Browsers (designer, operator screens)
@@ -68,6 +69,7 @@ All configuration and data live in one folder, by default **`C:\MachineView`**:
 | `Hub.key` | The hub access key |
 | `Keys\` | Encryption keys used for stored passwords (SMTP), protected for this computer |
 | `Logs\` | Daily diagnostic logs of each program, kept 30 days |
+| `AI\` | The Diagnostic Assistant's settings (`AiSettings.json`) and its offline model files (`Models\*.gguf`) |
 | `Backups\` | Project backups (.zip) |
 | `Documentation\` | This help |
 | `Git.json`, `Git\` | The GitHub account, and each project's Git working copy (see [Git and GitHub](git.html)) |

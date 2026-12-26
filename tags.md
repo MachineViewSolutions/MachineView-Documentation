@@ -104,7 +104,7 @@ field address.
 
 ## Folders
 
-Organise tags in folders (right-click **Tags** → **New Folder...**, then drag tags in). Folders also give the
+Organise tags in folders (right-click **Tags** → **New Folder...**, then drag tags in). Click a folder to show only its tags (and its sub folders') in the Tags list. Folders also give the
 [OPC UA server](opcua.html) its browse tree. See [Solution Explorer](solution-explorer.html#folders) for selecting,
 copying, moving and deleting many tags at once.
 

@@ -15,8 +15,9 @@
 <article><h1 id="diagnostic-assistant">Diagnostic Assistant</h1>
 <p>The <strong>Diagnostic Assistant</strong> answers questions about MachineView, your project and its current state, at once. It checks the
 project live (drivers, tags, alarms, logging, services), compares what it finds with a knowledge base of MachineView's
-errors, and points you to the help. Everything runs inside the MachineView server - no language model, nothing to install, and nothing is sent to
-the internet - so it also works on isolated control networks.</p>
+errors, and points you to the help. By default it answers from this <strong>knowledge base</strong>, at once. Optionally an
+<strong>offline AI model</strong> can write the answer in plain words (see <a href="#ai-answers-optional">AI answers</a>). Either way nothing is
+sent to the internet, so it also works on isolated control networks.</p>
 <p>It only <strong>reads</strong>: it never changes the project, writes tags or acknowledges alarms. It tells you how to do those
 things yourself.</p>
 <h2 id="opening-the-assistant">Opening the assistant</h2>
@@ -230,6 +231,87 @@ shows the device's raw value (before scaling). Both are reads only and do not di
 </ul>
 <p>The period is <strong>today</strong> unless the question says <em>yesterday</em>, <em>last night</em>, <em>this morning</em>, <em>this week</em>, <em>last 24
 hours</em> or <em>last 3 hours</em> (any number of minutes, hours or days).</p>
+<h2 id="ai-answers-optional">AI answers (optional)</h2>
+<p>Administrators choose how the assistant answers with the <strong>settings</strong> button (gear) at the top of the panel:</p>
+<ul>
+<li><strong>Knowledge base</strong> (default): the answer comes at once from the live checks, the knowledge base and the help.</li>
+<li><strong>AI model (offline)</strong>: the same checks run first; their findings and your question go to a small language model,
+  which writes a short answer. The knowledge base's checks and help links follow it (<strong>Show the knowledge base's
+  checks...</strong>). When the model is not available, the knowledge base answers and says why.</li>
+</ul>
+<p>The model runs in <strong>MachineView.AIService</strong> on the server (it must be running for AI answers). It loads a <code>.gguf</code>
+model file from <code>C:\MachineView\AI\Models</code>. Download one on a computer with internet access and copy it there:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf">Llama 3.2 1B Instruct, Q4_K_M</a></td>
+<td>about 0.8 GB</td>
+<td>Fastest; recommended</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf">Qwen2.5 1.5B Instruct, Q4_K_M</a></td>
+<td>about 1.1 GB</td>
+<td>A little better wording, a little slower</td>
+</tr>
+</tbody>
+</table>
+<p>Use Q4_K_M files: IQ-type files (IQ4_XS ...) are smaller but noticeably slower on a CPU.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model file</strong></td>
+<td>the first <code>.gguf</code> file</td>
+<td>The model in the Models folder</td>
+</tr>
+<tr>
+<td><strong>Context window</strong></td>
+<td>1,024</td>
+<td>Tokens the model sees at once (instructions, question, findings and answer). Smaller is faster.</td>
+</tr>
+<tr>
+<td><strong>Maximum output tokens</strong></td>
+<td>128</td>
+<td>The longest answer; the model stops there</td>
+</tr>
+<tr>
+<td><strong>Target normal answer tokens</strong></td>
+<td>50</td>
+<td>The length the model is asked for</td>
+</tr>
+<tr>
+<td><strong>Approx. normal answer words</strong></td>
+<td>37</td>
+<td>About ¾ of the target tokens (shown, not set)</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>0.2</td>
+<td>0 = plain and repeatable; higher = more varied wording</td>
+</tr>
+<tr>
+<td><strong>CPU threads</strong></td>
+<td>0 (automatic)</td>
+<td>Threads the model uses</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test / load model</strong> loads the chosen model now and shows its state (Ready, Loading, or why it failed). The settings
+are kept in <code>C:\MachineView\AI\AiSettings.json</code>. The first question after the service starts may wait for the model
+to load (a few seconds); later answers start within a second or two on a modern CPU.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
 <thead>
@@ -239,6 +321,18 @@ hours</em> or <em>last 3 hours</em> (any number of minutes, hours or days).</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><em>AI answer not available (MachineView.AIService is not running)</em></td>
+<td>Start MachineView.AIService, or switch the assistant to Knowledge base</td>
+</tr>
+<tr>
+<td><em>No .gguf model file</em></td>
+<td>Copy a model into <code>C:\MachineView\AI\Models</code> and choose it in the settings</td>
+</tr>
+<tr>
+<td>AI answers are slow</td>
+<td>Use a 1B - 1.5B Q4_K_M model and keep the default context window (1,024) and output (128)</td>
+</tr>
 <tr>
 <td>The answer does not fit the question</td>
 <td>Name the exact driver, tag or alarm; paste the error message; ask one thing at a time</td>
@@ -255,5 +349,5 @@ hours</em> or <em>last 3 hours</em> (any number of minutes, hours or days).</p>
 </table></article>
 <nav class="pager"><a class="prev" href="security.html"><span>Previous</span>Users and security</a><a class="next" href="import-export.html"><span>Next</span>Import and export</a></nav>
 <footer><span>MachineView Help</span><a href="ai-assistant.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#opening-the-assistant">Opening the assistant</a><a href="#asking-questions">Asking questions</a><a href="#how-it-answers">How it answers</a><a href="#testing-the-device">Testing the device</a><a href="#timelines">Timelines</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#opening-the-assistant">Opening the assistant</a><a href="#asking-questions">Asking questions</a><a href="#how-it-answers">How it answers</a><a href="#testing-the-device">Testing the device</a><a href="#timelines">Timelines</a><a href="#ai-answers-optional">AI answers (optional)</a><a href="#troubleshooting">Troubleshooting</a></nav>
 </div></body></html>

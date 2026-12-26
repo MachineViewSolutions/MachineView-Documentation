@@ -41,6 +41,10 @@ administrator or system integrator may need to change.</p>
 <td><strong>MachineView.HistoricalService</strong></td>
 <td>Logs the tags set up in Historical into monthly databases, compresses older data and deletes data past its retention.</td>
 </tr>
+<tr>
+<td><strong>MachineView.AIService</strong></td>
+<td>Optional. Runs the Diagnostic Assistant's offline AI model (a <code>.gguf</code> file in <code>AI\Models</code>) on <code>http://localhost:5110</code>, local only. Needed only when the assistant is set to answer with AI.</td>
+</tr>
 </tbody>
 </table>
 <pre><code> Browsers (designer, operator screens)
@@ -113,6 +117,10 @@ delete <code>Hub.key</code> and restart all MachineView programs.</p>
 <tr>
 <td><code>Logs\</code></td>
 <td>Daily diagnostic logs of each program, kept 30 days</td>
+</tr>
+<tr>
+<td><code>AI\</code></td>
+<td>The Diagnostic Assistant's settings (<code>AiSettings.json</code>) and its offline model files (<code>Models\*.gguf</code>)</td>
 </tr>
 <tr>
 <td><code>Backups\</code></td>
