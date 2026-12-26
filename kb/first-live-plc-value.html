@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I show my first live PLC value on a screen? | MachineView</title>
+<meta name="description" content="Show a live PLC value on a MachineView HMI screen: create a project, add a driver, create a tag, add it to a screen and run it.">
+<link rel="canonical" href="https://machineviewsolutions.github.io/MachineView-Documentation/kb/first-live-plc-value.html">
+<meta property="og:title" content="How do I show my first live PLC value on a screen?"><meta property="og:description" content="Show a live PLC value on a MachineView HMI screen: create a project, add a driver, create a tag, add it to a screen and run it."><meta property="og:url" content="https://machineviewsolutions.github.io/MachineView-Documentation/kb/first-live-plc-value.html"><meta property="og:type" content="article">
+<link rel="icon" href="../images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../help.css"><script defer src="../search-index.js"></script><script defer src="kb.js"></script><script defer src="../help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="../images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Knowledgebase</span></a>
+<span class="spacer"></span></header>
+<div class="layout">
+<aside class="side"><label for="search">Search all help</label>
+<input id="search" type="search" placeholder="Search articles and topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Knowledgebase</div><a href="index.html">All articles</a></div><div class="nav-group"><div class="nav-title">Getting Started</div><a href="first-live-plc-value.html" aria-current="page">How do I show my first live PLC value on a screen?</a></div><div class="nav-group"><div class="nav-title">PLC Drivers</div><a href="plc-driver-not-connecting.html">Why won't my PLC driver connect?</a><a href="allen-bradley-driver.html">Which driver do I use for my Allen-Bradley PLC?</a><a href="siemens-s7-tag-no-value.html">Why does my Siemens S7 tag have no value?</a><a href="modbus-tcp-addresses.html">How do I enter Modbus TCP addresses?</a></div><div class="nav-group"><div class="nav-title">Tags and Values</div><a href="tag-shows-no-value-or-wrong-value.html">Why does my tag show --- or the wrong value?</a></div><div class="nav-group"><div class="nav-title">MQTT and OPC UA</div><a href="connect-uaexpert-opc-ua-server.html">How do I connect UaExpert to the OPC UA server?</a><a href="mqtt-message-to-tag.html">How do I turn an MQTT message into a tag?</a></div><div class="nav-group"><div class="nav-title">Alarms and History</div><a href="stop-alarm-chattering.html">How do I stop an alarm from switching on and off?</a><a href="trend-empty-or-gaps.html">Why is my trend empty or full of gaps?</a></div><div class="nav-group"><div class="nav-title">More help</div><a href="../index.html">Full documentation</a><a href="https://machineviewsolutions.com/contact">Contact us</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Knowledgebase</a> &rsaquo; Getting Started</div>
+<article><h1>How do I show my first live PLC value on a screen?</h1>
+<p>You need a project, a driver, a tag and an object on a screen. If you don't have a PLC handy, skip step 2 and use a Memory tag, which needs no device.</p>
+<ol>
+<li><strong>Create a project.</strong> Choose File &gt; New Project, enter a name and tick Set as startup project.</li>
+<li><strong>Add a driver.</strong> In the Solution Explorer, right-click Drivers and choose Add New Driver. Pick the protocol, enter the IP address, then select Test Connection and Save.</li>
+<li><strong>Create a tag.</strong> Right-click Tags and choose Add New Tag. Choose Device, pick the driver, then enter the address and data type.</li>
+<li><strong>Put it on a screen.</strong> Open Diagrams &gt; Main. From Numeric in the Toolbox, add a Value object and set its Tag. Press Ctrl+S to save.</li>
+<li><strong>Select Run</strong> at the top right. The value updates live.</li>
+</ol>
+<p><strong>Good to know:</strong> by default anyone can view screens without signing in, but operators must sign in to change a value.</p>
+<p>Full guide: <a href="../getting-started.html">Getting started</a></p>
+</article>
+<nav class="pager"><a class="next" href="plc-driver-not-connecting.html"><span>Next</span>Why won't my PLC driver connect?</a></nav>
+<footer><span>MachineView Knowledgebase</span><a href="https://machineviewsolutions.com/">machineviewsolutions.com</a></footer></main>
+</div></body></html>

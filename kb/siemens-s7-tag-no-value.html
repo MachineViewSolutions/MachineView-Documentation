@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why does my Siemens S7 tag have no value? | MachineView</title>
+<meta name="description" content="Siemens S7 tag has no value although the driver connects? Check optimized block access, PUT/GET, rack and slot, and data types.">
+<link rel="canonical" href="https://machineviewsolutions.github.io/MachineView-Documentation/kb/siemens-s7-tag-no-value.html">
+<meta property="og:title" content="Why does my Siemens S7 tag have no value?"><meta property="og:description" content="Siemens S7 tag has no value although the driver connects? Check optimized block access, PUT/GET, rack and slot, and data types."><meta property="og:url" content="https://machineviewsolutions.github.io/MachineView-Documentation/kb/siemens-s7-tag-no-value.html"><meta property="og:type" content="article">
+<link rel="icon" href="../images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../help.css"><script defer src="../search-index.js"></script><script defer src="kb.js"></script><script defer src="../help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="../images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Knowledgebase</span></a>
+<span class="spacer"></span></header>
+<div class="layout">
+<aside class="side"><label for="search">Search all help</label>
+<input id="search" type="search" placeholder="Search articles and topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Knowledgebase</div><a href="index.html">All articles</a></div><div class="nav-group"><div class="nav-title">Getting Started</div><a href="first-live-plc-value.html">How do I show my first live PLC value on a screen?</a></div><div class="nav-group"><div class="nav-title">PLC Drivers</div><a href="plc-driver-not-connecting.html">Why won't my PLC driver connect?</a><a href="allen-bradley-driver.html">Which driver do I use for my Allen-Bradley PLC?</a><a href="siemens-s7-tag-no-value.html" aria-current="page">Why does my Siemens S7 tag have no value?</a><a href="modbus-tcp-addresses.html">How do I enter Modbus TCP addresses?</a></div><div class="nav-group"><div class="nav-title">Tags and Values</div><a href="tag-shows-no-value-or-wrong-value.html">Why does my tag show --- or the wrong value?</a></div><div class="nav-group"><div class="nav-title">MQTT and OPC UA</div><a href="connect-uaexpert-opc-ua-server.html">How do I connect UaExpert to the OPC UA server?</a><a href="mqtt-message-to-tag.html">How do I turn an MQTT message into a tag?</a></div><div class="nav-group"><div class="nav-title">Alarms and History</div><a href="stop-alarm-chattering.html">How do I stop an alarm from switching on and off?</a><a href="trend-empty-or-gaps.html">Why is my trend empty or full of gaps?</a></div><div class="nav-group"><div class="nav-title">More help</div><a href="../index.html">Full documentation</a><a href="https://machineviewsolutions.com/contact">Contact us</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Knowledgebase</a> &rsaquo; PLC Drivers</div>
+<article><h1>Why does my Siemens S7 tag have no value?</h1>
+<p>Check these PLC settings first when you use absolute addresses such as DB1.DBW0:</p>
+<ol>
+<li><strong>Optimized block access must be off</strong> for that data block. An optimized block has no fixed addresses to read.</li>
+<li><strong>PUT/GET must be allowed</strong> in the PLC's protection settings.</li>
+<li><strong>The rack, slot and CPU family</strong> in the driver must match the PLC.</li>
+<li><strong>The data type must match.</strong> For example, use DBD for a 32-bit REAL and DBX with a bit number for a BOOL.</li>
+</ol>
+<p><strong>Prefer symbolic names?</strong> For the S7-1200 and S7-1500, use the Siemens S7 Plus driver. You pick tags with Browse instead of typing absolute addresses.</p>
+<p>Changing a PLC's block or protection settings means downloading to the PLC. Plan it with whoever is responsible for the machine.</p>
+<p>More detail: <a href="../drivers.html">Communication drivers</a></p>
+</article>
+<nav class="pager"><a class="prev" href="allen-bradley-driver.html"><span>Previous</span>Which driver do I use for my Allen-Bradley PLC?</a><a class="next" href="modbus-tcp-addresses.html"><span>Next</span>How do I enter Modbus TCP addresses?</a></nav>
+<footer><span>MachineView Knowledgebase</span><a href="https://machineviewsolutions.com/">machineviewsolutions.com</a></footer></main>
+</div></body></html>

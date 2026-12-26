@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I connect UaExpert to the OPC UA server? | MachineView</title>
+<meta name="description" content="Connect UaExpert to the MachineView OPC UA server: turn on the server, open port 4840, accept the certificate and sign in.">
+<link rel="canonical" href="https://machineviewsolutions.github.io/MachineView-Documentation/kb/connect-uaexpert-opc-ua-server.html">
+<meta property="og:title" content="How do I connect UaExpert to the OPC UA server?"><meta property="og:description" content="Connect UaExpert to the MachineView OPC UA server: turn on the server, open port 4840, accept the certificate and sign in."><meta property="og:url" content="https://machineviewsolutions.github.io/MachineView-Documentation/kb/connect-uaexpert-opc-ua-server.html"><meta property="og:type" content="article">
+<link rel="icon" href="../images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../help.css"><script defer src="../search-index.js"></script><script defer src="kb.js"></script><script defer src="../help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="../images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Knowledgebase</span></a>
+<span class="spacer"></span></header>
+<div class="layout">
+<aside class="side"><label for="search">Search all help</label>
+<input id="search" type="search" placeholder="Search articles and topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Knowledgebase</div><a href="index.html">All articles</a></div><div class="nav-group"><div class="nav-title">Getting Started</div><a href="first-live-plc-value.html">How do I show my first live PLC value on a screen?</a></div><div class="nav-group"><div class="nav-title">PLC Drivers</div><a href="plc-driver-not-connecting.html">Why won't my PLC driver connect?</a><a href="allen-bradley-driver.html">Which driver do I use for my Allen-Bradley PLC?</a><a href="siemens-s7-tag-no-value.html">Why does my Siemens S7 tag have no value?</a><a href="modbus-tcp-addresses.html">How do I enter Modbus TCP addresses?</a></div><div class="nav-group"><div class="nav-title">Tags and Values</div><a href="tag-shows-no-value-or-wrong-value.html">Why does my tag show --- or the wrong value?</a></div><div class="nav-group"><div class="nav-title">MQTT and OPC UA</div><a href="connect-uaexpert-opc-ua-server.html" aria-current="page">How do I connect UaExpert to the OPC UA server?</a><a href="mqtt-message-to-tag.html">How do I turn an MQTT message into a tag?</a></div><div class="nav-group"><div class="nav-title">Alarms and History</div><a href="stop-alarm-chattering.html">How do I stop an alarm from switching on and off?</a><a href="trend-empty-or-gaps.html">Why is my trend empty or full of gaps?</a></div><div class="nav-group"><div class="nav-title">More help</div><a href="../index.html">Full documentation</a><a href="https://machineviewsolutions.com/contact">Contact us</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Knowledgebase</a> &rsaquo; MQTT and OPC UA</div>
+<article><h1>How do I connect UaExpert to the OPC UA server?</h1>
+<p><strong>In MachineView</strong></p>
+<ol>
+<li>Open OPC UA Server in the Solution Explorer and go to Settings.</li>
+<li>Tick Run the OPC UA server.</li>
+<li>If UaExpert is on another computer, tick Accept clients from the network and allow port 4840 through the server's firewall.</li>
+<li>Under Users, add a user name and password for the client.</li>
+<li>Save, then copy the endpoint URL shown at the top, for example opc.tcp://mv-server:4840.</li>
+</ol>
+<p><strong>In UaExpert</strong></p>
+<ol>
+<li>Add a server with that URL.</li>
+<li>Choose Basic256Sha256 with Sign &amp; Encrypt.</li>
+<li>Accept MachineView's certificate and sign in with the user you added.</li>
+<li>Browse to Objects, then your project, to see your tags.</li>
+</ol>
+<p><strong>Safety:</strong> clients can only read by default. If you turn on Allow clients to write tags, those writes go straight to your PLCs, so leave it off unless a client must write.</p>
+<p>More detail: <a href="../opcua.html">OPC UA server</a></p>
+</article>
+<nav class="pager"><a class="prev" href="tag-shows-no-value-or-wrong-value.html"><span>Previous</span>Why does my tag show --- or the wrong value?</a><a class="next" href="mqtt-message-to-tag.html"><span>Next</span>How do I turn an MQTT message into a tag?</a></nav>
+<footer><span>MachineView Knowledgebase</span><a href="https://machineviewsolutions.com/">machineviewsolutions.com</a></footer></main>
+</div></body></html>
