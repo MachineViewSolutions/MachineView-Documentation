@@ -1,5 +1,9 @@
 // MachineView Help: topic search (search-index.js), current-section highlight and the phone menu.
 (function () {
+  // On the public website there is no designer or runtime, so hide those two links.
+  if (/(^|\.)machineviewsolutions\.com$|\.github\.io$/.test(location.hostname))
+    document.querySelectorAll('.app-link').forEach(a => a.remove());
+
   const input = document.querySelector('#search'), results = document.querySelector('#results');
   const toggle = document.querySelector('.menu-toggle');
   if (toggle) toggle.addEventListener('click', () => {
