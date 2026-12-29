@@ -171,8 +171,11 @@ Trends over logged history, for screens and for [reports](reports.html):
 | **Spline Trend** | The same with smoothed lines |
 | **Column Trend** | Average per interval, as columns |
 | **Stock Trend** | Open / high / low / close per interval (candlesticks) |
+| **Pie Chart** | A slice per tag: current values, or average / minimum / maximum / last logged value over the hours back |
+| **KPI Widget** | A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; follows the theme |
 
-Without data, a sample curve marked *sample* is shown in the designer. See [Historical data and trends](historical.html).
+Each trend and chart lists its tags with a color per tag, and has a check box per tag in Run mode, a right-click
+**Properties...** (this screen only) and **Export to CSV...**. Without data, a sample curve marked *sample* is shown in the designer. See [Historical data and trends](historical.html).
 
 ## Sliders
 
@@ -207,7 +210,7 @@ and, on agitated tanks, **Run Animation**.
 | **Trend Pause** | Pauses and resumes a trend |
 
 Trend buttons are bound to a trend by its **Trend** property (empty = the first trend on the diagram). In Run mode,
-hold <kbd>Ctrl</kbd> and drag across any trend to zoom into that time range, or <kbd>Ctrl</kbd>+click to zoom in 2×. After a
+hold <kbd>Ctrl</kbd> and drag a box on any trend to zoom into that time range and value range, or <kbd>Ctrl</kbd>+click to zoom in 2×. After a
 zoom or move, the trend stops following and shows **Reset**.
 
 ## Alarms

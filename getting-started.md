@@ -6,7 +6,7 @@ This topic takes you from a new installation to a working operator screen with l
 
 - MachineView is installed and its programs are running: **MachineView.Server**, **MachineView.HubService**,
   **MachineView.AlarmService** and **MachineView.HistoricalService**. See
-  [System architecture and installation](architecture.html).
+  [Installing, upgrading and removing](installation.html) and [System architecture](architecture.html).
 - You know the address of the MachineView server, for example `https://mv-server:5001`. In this help it is called
   *the server address*.
 - For live data you need a PLC or device on the network that MachineView can reach. Without one, you can still follow

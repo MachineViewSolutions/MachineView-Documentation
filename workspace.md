@@ -73,7 +73,15 @@ A check mark shows the panels that are open. Choose one to open it or bring it t
 ### Theme
 
 **Light** or **Dark**. The choice is kept in the browser and applies to the designer, the runtime and the sign-in
-pages. Diagrams keep their own colors. Texts with no color of their own follow the theme (black in Light, white in
+pages.
+
+**Customize Colors...** changes the colors of each theme, for every browser and Run screen: pick a **Palette** (for
+example *Bright white* or *Soft gray* for Light, *Black (OLED)*, *Slate* or *Control room* for Dark), then override
+single colors: **Background**, **Page background**, **Text**, **Accent** (buttons, selections, links; with ready-made
+swatches) and **Borders**. Empty colors keep the palette's, or the theme's own. **Back to standard** clears everything.
+The settings are saved in `C:\MachineView\Themes\ThemeColors.json`, which can also be edited by hand (colors as
+`#rrggbb`). Any further CSS can go in `C:\MachineView\Themes\Custom.css`; it is added after the theme. Open Run
+screens take a change when they are reloaded. Diagrams keep their own colors. Texts with no color of their own follow the theme (black in Light, white in
 Dark), and ISA symbols are drawn white in Dark.
 
 ### Help

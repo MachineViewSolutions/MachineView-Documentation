@@ -57,7 +57,7 @@ The editing commands are shown to administrators only.
 | **Users**, **Diagnostics** | Open Users, Open Diagnostics |
 | **Diagnostic Assistant** | Open Diagnostic Assistant (see [Diagnostic Assistant](ai-assistant.html)) |
 
-**Properties** selects the project and brings the Properties window to the front. **Export...** and **Import...**
+**Properties** opens the project's page (its properties) in the middle of the designer. **Export...** and **Import...**
 open the [Import / Export](import-export.html) dialog for the project.
 
 ### Sections and folders
@@ -114,8 +114,8 @@ Selected items are highlighted. Right-click the selection, or use the keys:
 | Command | Keys | Description |
 |---|---|---|
 | **Delete N Folders and M Items...** | <kbd>Delete</kbd> | Asks once, then deletes the selected folders with everything in them, and the selected items. Items that may not be deleted are skipped and listed with the reason. |
-| **Copy** | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copies the selected items (not folders). This works for tags, alarms, drivers, diagrams, reports, expressions, recipes, e-mail alerts and images. |
-| **Paste** | <kbd>Ctrl</kbd>+<kbd>V</kbd> | Pastes copies into the right-clicked folder or section, named *{Name}_Copy*, *_Copy2* ... Images get *" (2)"*. |
+| **Copy** | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copies the selected items. This works for tags, alarms, drivers, diagrams, reports, expressions, recipes, e-mail alerts and images. Tag **folders** can be copied too (with their sub folders and tags; right-click → **Copy Folder**). |
+| **Paste** | <kbd>Ctrl</kbd>+<kbd>V</kbd> | Pastes copies into the right-clicked folder or section, named *{Name}_Copy*, *_Copy2* ... Images get *" (2)"*. Tags open **Paste Tags** first: prefix, suffix, find / replace in names, addresses, descriptions and folder names, with a preview (see [Tags](tags.html#copying-and-pasting-tags-and-folders)). |
 | **Move to {Section} (top level)** | | Moves the selection out of its folders |
 | **Export Selected (n)...** | | Opens the export with these items ticked |
 

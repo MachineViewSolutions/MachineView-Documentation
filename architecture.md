@@ -115,6 +115,11 @@ section.
 
 Restart the program after changing its `appsettings.json`.
 
+**Site settings.** An installed MachineView also reads `C:\ProgramData\MachineView\MachineView.json` (Linux:
+`/etc/machineview/machineview.json`), written by the installer: the data folder and the web server's address and
+certificate (`MachineView:Server:Kestrel`). It wins over `appsettings.json`, so an upgrade can replace the programs'
+`appsettings.json` without losing them. See [Installing, upgrading and removing](installation.html).
+
 ## Addresses (URLs)
 
 | Address | Page |

@@ -76,7 +76,8 @@ Anything outside the page is not shown in Run mode.
 - Drag the round handle above the node to rotate it. Trends and alarm banners cannot be rotated.
 - Type exact values in **X**, **Y**, **Width**, **Height** and **Rotation** in Properties. The status bar shows them
   while you drag.
-- With **Snap to Grid** on, dropped nodes land on the 20 px grid.
+- The grid is shown by default (**Show Grid** in the toolbar hides it). With **Snap to Grid** on, dropped nodes land
+  on the 20 px grid.
 
 ### Pipes snap together
 

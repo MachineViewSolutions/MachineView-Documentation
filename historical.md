@@ -75,8 +75,8 @@ sensible deadband, and the longest interval that still shows what you need.
 
 | Property | Description |
 |---|---|
-| **Tag** | The tag to draw |
-| **Series name** | The name shown for the line |
+| **Tags (tag → color)** | One row per line: a check box (shown at first), the color, the tag and a name (empty = the tag's name). **Add tag** adds a row. **Logged (Historical) tags only** narrows the tag list to tags of the Historical section. |
+| **Show the tag list (check boxes)** | The legend under the chart, with a check box per tag |
 | **Value axis minimum** / **maximum** | Fixed axis range (empty = automatic) |
 | **Time span**, **Time span unit** | How much time is shown, for example 10 minutes |
 | **Line thickness (px)** | Default 2 |
@@ -89,15 +89,54 @@ once.
 ### Historical, Spline, Column and Stock trends
 
 **Toolbox → Reporting** has trends over logged history: **Historical Trend** (lines), **Spline Trend** (smooth lines),
-**Column Trend** (average per interval) and **Stock Trend** (open / high / low / close per interval). Set **Hours
-back** for the time range and **Refresh every (seconds)**; Column and Stock trends also have **Interval per bar /
-candle (minutes)**. These trends also print in [reports](reports.html).
+**Column Trend** (average per interval) and **Stock Trend** (open / high / low / close per interval). Each has the same
+**Tags (tag → color)** list as the Live Trend; its tag list starts with only the logged tags, because these trends read
+the history database. Set **Hours back** for the time range and **Refresh every (seconds)**; Column and Stock trends
+also have **Interval per bar / candle (minutes)**. The Column Trend has a **Direction**: *Up* (columns from the
+bottom), *Down* (from the top), *Right* or *Left* (horizontal bars). Several tags are drawn side by side. These trends
+also print in [reports](reports.html), with every shown tag.
+
+Trends made before tags could be listed keep their single tag; it becomes the first row of the list the first time
+the list is changed.
+
+### Pie Chart
+
+**Toolbox → Reporting → Pie Chart** draws a slice per tag (**Tags (tag → slice color)**). **Value** is the tags'
+*Current value*, or their *Average*, *Minimum*, *Maximum* or *Last logged* value over the **Hours back**. **Donut**
+leaves a hole in the middle; **Show values on the slices** and **Decimal places** set the labels.
+
+### KPI Widget
+
+**Toolbox → Reporting → KPI Widget** shows a key figure. **Kind** chooses the look:
+
+| Kind | Shows |
+|---|---|
+| **Metric** | The tag's value, colored by the warning / critical limits |
+| **Trend** | The value and its change against **Compare with the value (minutes ago)**; green when it moved the good way (**Higher is better**) |
+| **Sparkline** | The value and a small line of the last **Sparkline span (minutes)** |
+| **Progress**, **Gauge** | The value between **Minimum** and **Maximum** |
+| **Bars**, **Donut**, **Breakdown**, **Status list** | The current values of the **Tags** list, each in its color |
+
+**Target**, **Warning below / above** and **Critical below / above** are optional. The colors are empty at first: the
+widget then follows the Light or Dark theme. Set a color to override it.
+
+### Tag list, Properties and Export at run time
+
+Every trend and chart has a tag list under it (**Show the tag list**): uncheck a tag to hide its line, slice or bars,
+check it to show it again. Right-click a trend or chart in Run mode for its menu:
+
+- **Properties...** changes its tags (add, remove, color, name, shown), time span or hours back, refresh, interval,
+  direction and value axis. The changes last until the screen is opened again; the saved diagram does not change.
+- **Export to CSV...** saves the data of the time range on screen as a CSV file. Choose the tags and the layout:
+  **Stacked** (one row per value: date / time, tag name, value) or **Unstacked** (one row per time with a column per
+  tag). A zoomed trend exports the zoomed range.
+- **Back to saved settings** (after a change) returns to the trend's own settings.
 
 ### Operating trends
 
 | Action | Result |
 |---|---|
-| <kbd>Ctrl</kbd>+drag across the trend | Zoom into that time range |
+| <kbd>Ctrl</kbd>+drag a box on the trend | Zoom into that time range and value range (a flat box: the time range only) |
 | <kbd>Ctrl</kbd>+click | Zoom in 2× around that point |
 | **Trend Up / Down** buttons | Move the value axis by a quarter of its range |
 | **Trend Left / Right** buttons | Move the time axis by a quarter of the window (Right stops at now) |

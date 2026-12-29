@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html" aria-current="page">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html" aria-current="page">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Operation</div>
 <article><h1 id="runtime-operation">Runtime operation</h1>
 <p>This topic is for operators and for those who set up operator stations. It describes what you see and do in Run mode.</p>
@@ -146,15 +146,20 @@ higher</em>, and nothing is written.</p>
   acknowledge it, or <strong>Acknowledge All</strong> to acknowledge every alarm the banner shows.</li>
 <li><strong>Filter</strong> narrows the list, for example to one class or to high priorities. <strong>Reset Filter</strong> goes back to the
   default.</li>
+<li><strong>Suppress</strong> hides alarms for a time (no row, no sound); <strong>Suppressed (n)</strong> lists them and ends a suppression early
+  when you uncheck it.</li>
 <li><strong>Alarm Up</strong> / <strong>Alarm Down</strong> buttons move the selection on touch screens.</li>
 <li>New alarms may be announced by speech or a sound. Click the page once after it opens, so the browser allows sound.</li>
 </ul>
 <h2 id="trends">Trends</h2>
 <ul>
-<li><kbd>Ctrl</kbd>+drag across a trend to zoom into that time range; <kbd>Ctrl</kbd>+click to zoom in 2×.</li>
+<li><kbd>Ctrl</kbd>+drag a box on a trend to zoom into that time range and value range; <kbd>Ctrl</kbd>+click to zoom in 2×.</li>
 <li>Trend buttons move the view up, down, left and right; <strong>Pause</strong> freezes the trend.</li>
 <li><strong>Reset</strong> returns to the normal moving view.</li>
 <li>In the trend's top bar, <em>Show last [n] [unit]</em> changes the time span for this screen.</li>
+<li>The check boxes under a trend or chart hide and show its tags.</li>
+<li>Right-click a trend or chart: <strong>Properties...</strong> changes its tags, colors and times for this screen, <strong>Export to
+  CSV...</strong> saves the data shown (stacked or unstacked).</li>
 </ul>
 <h2 id="recipes">Recipes</h2>
 <ol>

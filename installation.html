@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installing, upgrading and removing | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html" aria-current="page">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Introduction</div>
+<article><h1 id="installing-upgrading-and-removing">Installing, upgrading and removing</h1>
+<p><strong>MachineView.Installer</strong> installs MachineView on Windows and Linux, and later modifies, repairs, upgrades or
+removes it. It is a console program: it works on desktops, servers without a desktop (Windows Server Core, Linux
+servers) and over SSH or Remote Desktop.</p>
+<h2 id="what-you-need">What you need</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td>Windows 10 / 11, Windows Server 2016 or later, 64-bit</td>
+<td>A current 64-bit distribution with <strong>systemd</strong> (Ubuntu, Debian, RHEL, Rocky, Alma, Fedora, Raspberry Pi OS 64-bit ...)</td>
+</tr>
+<tr>
+<td>Rights</td>
+<td>An administrator (the installer asks for them)</td>
+<td>root (<code>sudo</code>)</td>
+</tr>
+<tr>
+<td>Also installed</td>
+<td>Nothing: the programs bring their own .NET runtime</td>
+<td><strong>OpenSSL</strong> (libssl) and, for local number and date formats, <strong>ICU</strong> (libicu); the installer warns when they are missing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-package">The package</h2>
+<p>A MachineView package is a folder (or a <code>.zip</code> for Windows, a <code>.tar.gz</code> for Linux) named
+<code>MachineView-&lt;version&gt;-&lt;platform&gt;</code>:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MachineView.Installer.exe</code> (Windows) / <code>MachineView.Installer</code> (Linux)</td>
+<td>The installer</td>
+</tr>
+<tr>
+<td><code>payload\</code></td>
+<td>The programs (Hub, Server, Alarms, Historical, AI), the help, the license agreement, the release notes and (optionally) AI model files</td>
+</tr>
+</tbody>
+</table>
+<p>Use the package for the computer's platform: <code>win-x64</code>, <code>linux-x64</code> or <code>linux-arm64</code>.</p>
+<h2 id="installing">Installing</h2>
+<p><strong>Windows</strong>: unzip the package, then double-click <code>MachineView.Installer.exe</code> (or run it from an administrator
+command prompt). <strong>Linux</strong>: <code>tar -xzf MachineView-&lt;version&gt;-linux-x64.tar.gz</code>, then
+<code>sudo ./MachineView-&lt;version&gt;-linux-x64/MachineView.Installer</code>.</p>
+<p>The installer asks, in order (press Enter to keep the value shown):</p>
+<ol>
+<li><strong>License agreement</strong>: read it, then type <strong>yes</strong> to accept it. Nothing is installed without it.</li>
+<li><strong>Components</strong>: Hub and Server are always installed; Alarms and Historical are on, AI is off. Type a number to
+   switch one on or off.</li>
+<li><strong>Folders</strong>: the program folder and the data folder.</li>
+<li><strong>Web server</strong>: the HTTPS port (443, or 58303 when 443 is in use) and the certificate: a new <strong>self-signed</strong>
+   one for this computer (add the other names users type, such as <code>scada.plant.local</code>), or your own <code>.pfx</code> file.</li>
+<li><strong>Firewall</strong>: whether other computers may connect.</li>
+</ol>
+<p>It shows a summary, checks the computer (rights, disk space, ports, the package's platform), then installs, starts
+the services and waits until the web server answers. Open the address it shows; the first time, MachineView asks
+for the first administrator's user name and password (see <a href="getting-started.html">Getting started</a>).</p>
+<p>If a step fails, the installer undoes what it did and says why; the details are in the installer log.</p>
+<h3 id="where-things-go">Where things go</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Windows</th>
+<th>Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programs</td>
+<td><code>C:\Program Files\MachineView</code></td>
+<td><code>/opt/machineview</code></td>
+</tr>
+<tr>
+<td>Data (projects, users, history, logs)</td>
+<td><code>C:\MachineView</code></td>
+<td><code>/var/lib/machineview</code></td>
+</tr>
+<tr>
+<td>Help (the package's <code>Documentation</code>)</td>
+<td><code>C:\MachineView\Documentation</code></td>
+<td><code>/var/lib/machineview/Documentation</code></td>
+</tr>
+<tr>
+<td>AI models (with the AI component)</td>
+<td><code>C:\MachineView\AI\Models</code></td>
+<td><code>/var/lib/machineview/AI/Models</code></td>
+</tr>
+<tr>
+<td>Site settings, certificate, installer log</td>
+<td><code>C:\ProgramData\MachineView</code></td>
+<td><code>/etc/machineview</code></td>
+</tr>
+<tr>
+<td>Installer (for Modify / Remove)</td>
+<td><code>&lt;programs&gt;\Installer</code> and <strong>Settings → Apps → MachineView</strong></td>
+<td><code>&lt;programs&gt;/Installer</code>, command <code>sudo machineview-installer</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="services">Services</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Windows service</th>
+<th>Linux unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MachineView Hub</td>
+<td><code>MachineView.Hub</code></td>
+<td><code>machineview-hub</code></td>
+</tr>
+<tr>
+<td>MachineView Server</td>
+<td><code>MachineView.Server</code></td>
+<td><code>machineview-server</code></td>
+</tr>
+<tr>
+<td>MachineView Alarms</td>
+<td><code>MachineView.Alarms</code></td>
+<td><code>machineview-alarms</code></td>
+</tr>
+<tr>
+<td>MachineView Historical</td>
+<td><code>MachineView.Historical</code></td>
+<td><code>machineview-historical</code></td>
+</tr>
+<tr>
+<td>MachineView AI (optional)</td>
+<td><code>MachineView.AI</code></td>
+<td><code>machineview-ai</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>They start with the computer, the Hub first (the others depend on it).</li>
+<li><strong>They restart by themselves when they stop unexpectedly</strong>: Windows after 5 s, 10 s, then every 30 s (the count
+  resets after a day); Linux 5 s after any stop it did not ask for.</li>
+<li><strong>Windows</strong>: each runs in its own low-privilege virtual account (<code>NT SERVICE\MachineView.Server</code> ...) with rights
+  only to the data folder; <code>--local-system</code> runs them as LocalSystem instead (for example to write backups to a
+  network share).</li>
+<li><strong>Linux</strong>: they run as the system user <code>machineview</code>, which is in the serial-port group (<code>dialout</code>) for serial
+  drivers. The web server and Hub may use ports below 1024 (443, 502).</li>
+<li>The site settings and the certificate can be read only by administrators (root) and the services.</li>
+</ul>
+<h3 id="firewall">Firewall</h3>
+<ul>
+<li><strong>Windows</strong>: allow rules for the Server and Hub programs, so the web server, the OPC UA server and the MQTT broker work
+  whatever port they are set to.</li>
+<li><strong>Linux</strong>: the HTTPS port, and on request OPC UA (4840) and MQTT (1883, 8883), with <strong>ufw</strong> or <strong>firewalld</strong>
+  when one is active. With another firewall, open them yourself (the installer says which). With SELinux enforcing,
+  a port may also need <code>semanage port</code>.</li>
+</ul>
+<p>The Hub's own address (<code>http://localhost:5100</code>) and the AI service stay reachable from this computer only.</p>
+<h2 id="modify-repair-upgrade-remove">Modify, Repair, Upgrade, Remove</h2>
+<p>Run the installer again (Windows: <strong>Settings → Apps → MachineView → Modify</strong>; Linux: <code>sudo machineview-installer</code>)
+and choose:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modify</strong></td>
+<td>Add or remove components (adding needs the package), change the HTTPS port, the certificate (keep, new self-signed, or a .pfx) or the firewall.</td>
+</tr>
+<tr>
+<td><strong>Repair</strong></td>
+<td>Sets up the services, permissions, certificate and firewall again; with the package also copies the program files again.</td>
+</tr>
+<tr>
+<td><strong>Upgrade</strong></td>
+<td>Shown when the package's version differs. Backs up the projects and settings (historical databases not included) to <code>&lt;data&gt;\Backups</code>, stops the services, keeps the old programs in <code>&lt;programs&gt;.previous</code>, installs the new ones, starts and checks them. If they do not start, the previous version is put back. A changed license agreement must be accepted again.</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>Removes the services, firewall rules, programs and site settings. The data folder is kept unless you choose to delete it (type DELETE; a backup is offered first, saved next to the data folder).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scripted-installs">Scripted installs</h2>
+<p>Every question has a command-line option, for installing many computers the same way:</p>
+<pre><code>MachineView.Installer --install --accept-license --yes --components Hub,Server,Alarms,Historical --port 443
+MachineView.Installer --install --accept-license --yes --pfx D:\certs\scada.pfx --pfx-password &quot;...&quot;
+MachineView.Installer --upgrade --yes
+MachineView.Installer --remove --yes            (keeps the data; add --delete-data to delete it)
+MachineView.Installer --install --dry-run       (shows every command and file; changes nothing)
+</code></pre>
+<p><code>--help</code> lists them all. Exit code 0 = done, 1 = failed, 2 = cancelled or not accepted, 77 = not an
+administrator.</p>
+<h2 id="building-a-package">Building a package</h2>
+<p>On the build computer (with the .NET 10 SDK), put the license agreement in <code>Distribution\Licensing\MachineView_EULA.html</code>
+(optional: release notes in <code>Distribution\Readme</code>, <code>.gguf</code> AI models in <code>Distribution\AI\Models</code>), set the version in <code>Directory.Build.props</code>, then run:</p>
+<pre><code>.\tools\publish\publish.ps1                         (Windows: win-x64 and linux-x64)
+.\tools\publish\publish.ps1 -Runtimes linux-arm64
+tools/publish/publish.sh linux-x64                  (Linux / macOS)
+</code></pre>
+<p>The packages are written to <code>dist\</code>.</p></article>
+<nav class="pager"><a class="prev" href="architecture.html"><span>Previous</span>System architecture and installation</a><a class="next" href="workspace.html"><span>Next</span>Designer workspace</a></nav>
+<footer><span>MachineView Help</span><a href="installation.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#what-you-need">What you need</a><a href="#the-package">The package</a><a href="#installing">Installing</a><a href="#modify-repair-upgrade-remove">Modify, Repair, Upgrade, Remove</a><a href="#scripted-installs">Scripted installs</a><a href="#building-a-package">Building a package</a></nav>
+</div></body></html>

@@ -72,6 +72,12 @@ tags, and it also applies to MQTT tags.
 For drivers that support it (Allen-Bradley Logix, Beckhoff TwinCAT ADS, Siemens S7 Plus), **Browse** next to
 **Address** connects to the controller and shows its tags as a tree with a search box.
 
+- **Checkboxes - only the tags you want**: check the tags to create. Checking a structure, array or group checks
+  every tag in it (check it again to clear them; a partly checked structure shows a dash). **Select all** at the top
+  checks or clears everything. With more than one tag checked, **Add *n* Tags** creates only those, after a
+  confirmation. **Make a tag folder for each structure, array and group** (on by default) puts them in folders like
+  the controller's tree; off puts them all in the current folder. One checked tag works like selecting it.
+
 - **A single value**: select it and select **OK**, or double-click it. The address and data type are filled in. A new
   tag is named by the whole path, with dots, brackets and array indexes turned into `_`:
   `Pump1.RunCommand` → `Pump1_RunCommand`, `Line.Motors[2].Speed` → `Line_Motors_2_Speed`. TwinCAT program names
@@ -107,6 +113,23 @@ field address.
 Organise tags in folders (right-click **Tags** → **New Folder...**, then drag tags in). Click a folder to show only its tags (and its sub folders') in the Tags list. Folders also give the
 [OPC UA server](opcua.html) its browse tree. See [Solution Explorer](solution-explorer.html#folders) for selecting,
 copying, moving and deleting many tags at once.
+
+### Copying and pasting tags and folders
+
+Copy tags, or whole tag folders with their sub folders and tags (select them, then <kbd>Ctrl</kbd>+<kbd>C</kbd> or
+right-click → **Copy** / **Copy Folder**). Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> or right-click a folder or
+**Tags** → **Paste...**. The **Paste Tags** window names the copies:
+
+| Option | Meaning |
+|---|---|
+| **Find** / **Replace with** | Replaced in every name (e.g. `Motor01` → `Motor02`) |
+| **Prefix** / **Suffix** | Added before / after each tag name (Suffix starts as `_Copy`; clear it when Find / Replace renames them) |
+| **Match case** | Find only the exact case |
+| **Replace in addresses** / **descriptions** / **folder names** | Also replace there, so `MAIN.Motor01.Speed` becomes `MAIN.Motor02.Speed` |
+| **When a name is taken** | Add a number (`_2`, `_3` ...), or do not paste that tag |
+
+The list below shows every new folder and tag with its new name, address and folder before you select **Paste**
+(changes in blue, tags that will not be pasted struck through).
 
 ## Tag values in texts
 

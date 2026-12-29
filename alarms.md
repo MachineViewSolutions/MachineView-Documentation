@@ -97,7 +97,22 @@ Every alarm is in one of four states:
 | **Show top bar (acknowledge, filter)** | Shows or hides the top bar |
 
 The **top bar** has, from left to right: **Acknowledge** (the selected alarm), **Acknowledge All**, **Reset Filter**,
-**Filter**, the filter text and the number of unacknowledged alarms. In Run mode, click a row to select it.
+**Filter**, **Suppress**, **Suppressed (n)**, the filter text and the number of unacknowledged alarms. In Run mode, click
+a row to select it.
+
+### Suppressing alarms
+
+**Suppress** hides alarms for a time, for example while a sensor is repaired. Check the alarms (the selected row is
+checked; **All alarms** lists every alarm of the project, not only those in the banner), choose **Suppress for** (15
+minutes to 24 hours, or *Other...* in minutes, at most a week) and an optional **Reason**.
+
+A suppressed alarm is left out of every alarm banner on every screen and client, Acknowledge All leaves it alone, and
+its alarm sound is not played. The alarm service still records its events in the alarm history. The suppressions are
+kept in the project's `Alarms\Suppressed.json`.
+
+**Suppressed (n)** lists the suppressed alarms with when the suppression ends, the time left, who set it and why.
+Uncheck an alarm (or **Uncheck all**) and select **Make n active** to end its suppression now. Otherwise it becomes
+active again by itself when its time runs out.
 
 In the designer the banner is empty (*Alarms are shown in Run mode*).
 

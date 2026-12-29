@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html" aria-current="page">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html" aria-current="page">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
 <article><h1 id="historical-data-and-trends">Historical data and trends</h1>
 <p>The historian records tag values over time. You choose which tags to log and how. The HistoricalService writes the
@@ -137,12 +137,12 @@ sensible deadband, and the longest interval that still shows what you need.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Tag</strong></td>
-<td>The tag to draw</td>
+<td><strong>Tags (tag → color)</strong></td>
+<td>One row per line: a check box (shown at first), the color, the tag and a name (empty = the tag's name). <strong>Add tag</strong> adds a row. <strong>Logged (Historical) tags only</strong> narrows the tag list to tags of the Historical section.</td>
 </tr>
 <tr>
-<td><strong>Series name</strong></td>
-<td>The name shown for the line</td>
+<td><strong>Show the tag list (check boxes)</strong></td>
+<td>The legend under the chart, with a check box per tag</td>
 </tr>
 <tr>
 <td><strong>Value axis minimum</strong> / <strong>maximum</strong></td>
@@ -167,9 +167,63 @@ plus the newest values, so log the tags you want to show over longer spans. A tr
 once.</p>
 <h3 id="historical-spline-column-and-stock-trends">Historical, Spline, Column and Stock trends</h3>
 <p><strong>Toolbox → Reporting</strong> has trends over logged history: <strong>Historical Trend</strong> (lines), <strong>Spline Trend</strong> (smooth lines),
-<strong>Column Trend</strong> (average per interval) and <strong>Stock Trend</strong> (open / high / low / close per interval). Set <strong>Hours
-back</strong> for the time range and <strong>Refresh every (seconds)</strong>; Column and Stock trends also have <strong>Interval per bar /
-candle (minutes)</strong>. These trends also print in <a href="reports.html">reports</a>.</p>
+<strong>Column Trend</strong> (average per interval) and <strong>Stock Trend</strong> (open / high / low / close per interval). Each has the same
+<strong>Tags (tag → color)</strong> list as the Live Trend; its tag list starts with only the logged tags, because these trends read
+the history database. Set <strong>Hours back</strong> for the time range and <strong>Refresh every (seconds)</strong>; Column and Stock trends
+also have <strong>Interval per bar / candle (minutes)</strong>. The Column Trend has a <strong>Direction</strong>: <em>Up</em> (columns from the
+bottom), <em>Down</em> (from the top), <em>Right</em> or <em>Left</em> (horizontal bars). Several tags are drawn side by side. These trends
+also print in <a href="reports.html">reports</a>, with every shown tag.</p>
+<p>Trends made before tags could be listed keep their single tag; it becomes the first row of the list the first time
+the list is changed.</p>
+<h3 id="pie-chart">Pie Chart</h3>
+<p><strong>Toolbox → Reporting → Pie Chart</strong> draws a slice per tag (<strong>Tags (tag → slice color)</strong>). <strong>Value</strong> is the tags'
+<em>Current value</em>, or their <em>Average</em>, <em>Minimum</em>, <em>Maximum</em> or <em>Last logged</em> value over the <strong>Hours back</strong>. <strong>Donut</strong>
+leaves a hole in the middle; <strong>Show values on the slices</strong> and <strong>Decimal places</strong> set the labels.</p>
+<h3 id="kpi-widget">KPI Widget</h3>
+<p><strong>Toolbox → Reporting → KPI Widget</strong> shows a key figure. <strong>Kind</strong> chooses the look:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>The tag's value, colored by the warning / critical limits</td>
+</tr>
+<tr>
+<td><strong>Trend</strong></td>
+<td>The value and its change against <strong>Compare with the value (minutes ago)</strong>; green when it moved the good way (<strong>Higher is better</strong>)</td>
+</tr>
+<tr>
+<td><strong>Sparkline</strong></td>
+<td>The value and a small line of the last <strong>Sparkline span (minutes)</strong></td>
+</tr>
+<tr>
+<td><strong>Progress</strong>, <strong>Gauge</strong></td>
+<td>The value between <strong>Minimum</strong> and <strong>Maximum</strong></td>
+</tr>
+<tr>
+<td><strong>Bars</strong>, <strong>Donut</strong>, <strong>Breakdown</strong>, <strong>Status list</strong></td>
+<td>The current values of the <strong>Tags</strong> list, each in its color</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Target</strong>, <strong>Warning below / above</strong> and <strong>Critical below / above</strong> are optional. The colors are empty at first: the
+widget then follows the Light or Dark theme. Set a color to override it.</p>
+<h3 id="tag-list-properties-and-export-at-run-time">Tag list, Properties and Export at run time</h3>
+<p>Every trend and chart has a tag list under it (<strong>Show the tag list</strong>): uncheck a tag to hide its line, slice or bars,
+check it to show it again. Right-click a trend or chart in Run mode for its menu:</p>
+<ul>
+<li><strong>Properties...</strong> changes its tags (add, remove, color, name, shown), time span or hours back, refresh, interval,
+  direction and value axis. The changes last until the screen is opened again; the saved diagram does not change.</li>
+<li><strong>Export to CSV...</strong> saves the data of the time range on screen as a CSV file. Choose the tags and the layout:
+  <strong>Stacked</strong> (one row per value: date / time, tag name, value) or <strong>Unstacked</strong> (one row per time with a column per
+  tag). A zoomed trend exports the zoomed range.</li>
+<li><strong>Back to saved settings</strong> (after a change) returns to the trend's own settings.</li>
+</ul>
 <h3 id="operating-trends">Operating trends</h3>
 <table>
 <thead>
@@ -180,8 +234,8 @@ candle (minutes)</strong>. These trends also print in <a href="reports.html">rep
 </thead>
 <tbody>
 <tr>
-<td><kbd>Ctrl</kbd>+drag across the trend</td>
-<td>Zoom into that time range</td>
+<td><kbd>Ctrl</kbd>+drag a box on the trend</td>
+<td>Zoom into that time range and value range (a flat box: the time range only)</td>
 </tr>
 <tr>
 <td><kbd>Ctrl</kbd>+click</td>

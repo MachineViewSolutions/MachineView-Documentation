@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html" aria-current="page">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html" aria-current="page">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Screens</div>
 <article><h1 id="display-objects-reference">Display objects reference</h1>
 <p>This is the reference for every group in the Toolbox. The groups are listed in alphabetical order, as in the
@@ -378,9 +378,18 @@ on the diagram), so one diagram can have several recipe areas. See <a href="reci
 <td><strong>Stock Trend</strong></td>
 <td>Open / high / low / close per interval (candlesticks)</td>
 </tr>
+<tr>
+<td><strong>Pie Chart</strong></td>
+<td>A slice per tag: current values, or average / minimum / maximum / last logged value over the hours back</td>
+</tr>
+<tr>
+<td><strong>KPI Widget</strong></td>
+<td>A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; follows the theme</td>
+</tr>
 </tbody>
 </table>
-<p>Without data, a sample curve marked <em>sample</em> is shown in the designer. See <a href="historical.html">Historical data and trends</a>.</p>
+<p>Each trend and chart lists its tags with a color per tag, and has a check box per tag in Run mode, a right-click
+<strong>Properties...</strong> (this screen only) and <strong>Export to CSV...</strong>. Without data, a sample curve marked <em>sample</em> is shown in the designer. See <a href="historical.html">Historical data and trends</a>.</p>
 <h2 id="sliders">Sliders</h2>
 <p><strong>Vertical Slider</strong> and <strong>Horizontal Slider</strong>: the tag is written when the thumb is released, and the readout follows
 while dragging. <strong>Min</strong>, <strong>Max</strong>, <strong>Step</strong>, <strong>Decimals</strong>, <strong>Title</strong>, <strong>Units</strong> and colors.</p>
@@ -449,7 +458,7 @@ and, on agitated tanks, <strong>Run Animation</strong>.</p>
 </tbody>
 </table>
 <p>Trend buttons are bound to a trend by its <strong>Trend</strong> property (empty = the first trend on the diagram). In Run mode,
-hold <kbd>Ctrl</kbd> and drag across any trend to zoom into that time range, or <kbd>Ctrl</kbd>+click to zoom in 2×. After a
+hold <kbd>Ctrl</kbd> and drag a box on any trend to zoom into that time range and value range, or <kbd>Ctrl</kbd>+click to zoom in 2×. After a
 zoom or move, the trend stops following and shows <strong>Reset</strong>.</p>
 <h2 id="alarms">Alarms</h2>
 <table>

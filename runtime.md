@@ -80,15 +80,20 @@ The **Alarm Banner** lists the alarms:
   acknowledge it, or **Acknowledge All** to acknowledge every alarm the banner shows.
 - **Filter** narrows the list, for example to one class or to high priorities. **Reset Filter** goes back to the
   default.
+- **Suppress** hides alarms for a time (no row, no sound); **Suppressed (n)** lists them and ends a suppression early
+  when you uncheck it.
 - **Alarm Up** / **Alarm Down** buttons move the selection on touch screens.
 - New alarms may be announced by speech or a sound. Click the page once after it opens, so the browser allows sound.
 
 ## Trends
 
-- <kbd>Ctrl</kbd>+drag across a trend to zoom into that time range; <kbd>Ctrl</kbd>+click to zoom in 2×.
+- <kbd>Ctrl</kbd>+drag a box on a trend to zoom into that time range and value range; <kbd>Ctrl</kbd>+click to zoom in 2×.
 - Trend buttons move the view up, down, left and right; **Pause** freezes the trend.
 - **Reset** returns to the normal moving view.
 - In the trend's top bar, *Show last [n] [unit]* changes the time span for this screen.
+- The check boxes under a trend or chart hide and show its tags.
+- Right-click a trend or chart: **Properties...** changes its tags, colors and times for this screen, **Export to
+  CSV...** saves the data shown (stacked or unstacked).
 
 ## Recipes
 

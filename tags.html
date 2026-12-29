@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html" aria-current="page">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html" aria-current="page">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
 <article><h1 id="data-tags">Data tags</h1>
 <p>A <em>tag</em> is a named value: a level, a speed, a run command, a batch name. Screens, alarms, logging, recipes,
@@ -171,10 +171,19 @@ PLC, or alarm limits, to deal with out-of-range values.</p>
 <p>For drivers that support it (Allen-Bradley Logix, Beckhoff TwinCAT ADS, Siemens S7 Plus), <strong>Browse</strong> next to
 <strong>Address</strong> connects to the controller and shows its tags as a tree with a search box.</p>
 <ul>
-<li><strong>A single value</strong>: select it and select <strong>OK</strong>, or double-click it. The address and data type are filled in. A new
+<li>
+<p><strong>Checkboxes - only the tags you want</strong>: check the tags to create. Checking a structure, array or group checks
+  every tag in it (check it again to clear them; a partly checked structure shows a dash). <strong>Select all</strong> at the top
+  checks or clears everything. With more than one tag checked, <strong>Add <em>n</em> Tags</strong> creates only those, after a
+  confirmation. <strong>Make a tag folder for each structure, array and group</strong> (on by default) puts them in folders like
+  the controller's tree; off puts them all in the current folder. One checked tag works like selecting it.</p>
+</li>
+<li>
+<p><strong>A single value</strong>: select it and select <strong>OK</strong>, or double-click it. The address and data type are filled in. A new
   tag is named by the whole path, with dots, brackets and array indexes turned into <code>_</code>:
   <code>Pump1.RunCommand</code> → <code>Pump1_RunCommand</code>, <code>Line.Motors[2].Speed</code> → <code>Line_Motors_2_Speed</code>. TwinCAT program names
-  (<code>MAIN</code>, <code>GVL</code> ...) are left out.</li>
+  (<code>MAIN</code>, <code>GVL</code> ...) are left out.</p>
+</li>
 <li>
 <p><strong>A structure (UDT), function block or array</strong>: select it and select <strong>OK</strong>. MachineView counts what it would
   create and asks you to confirm: the number of tags and sub folders, the members it will skip, and whether the
@@ -220,6 +229,42 @@ field address.</p>
 <p>Organise tags in folders (right-click <strong>Tags</strong> → <strong>New Folder...</strong>, then drag tags in). Click a folder to show only its tags (and its sub folders') in the Tags list. Folders also give the
 <a href="opcua.html">OPC UA server</a> its browse tree. See <a href="solution-explorer.html#folders">Solution Explorer</a> for selecting,
 copying, moving and deleting many tags at once.</p>
+<h3 id="copying-and-pasting-tags-and-folders">Copying and pasting tags and folders</h3>
+<p>Copy tags, or whole tag folders with their sub folders and tags (select them, then <kbd>Ctrl</kbd>+<kbd>C</kbd> or
+right-click → <strong>Copy</strong> / <strong>Copy Folder</strong>). Paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> or right-click a folder or
+<strong>Tags</strong> → <strong>Paste...</strong>. The <strong>Paste Tags</strong> window names the copies:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Find</strong> / <strong>Replace with</strong></td>
+<td>Replaced in every name (e.g. <code>Motor01</code> → <code>Motor02</code>)</td>
+</tr>
+<tr>
+<td><strong>Prefix</strong> / <strong>Suffix</strong></td>
+<td>Added before / after each tag name (Suffix starts as <code>_Copy</code>; clear it when Find / Replace renames them)</td>
+</tr>
+<tr>
+<td><strong>Match case</strong></td>
+<td>Find only the exact case</td>
+</tr>
+<tr>
+<td><strong>Replace in addresses</strong> / <strong>descriptions</strong> / <strong>folder names</strong></td>
+<td>Also replace there, so <code>MAIN.Motor01.Speed</code> becomes <code>MAIN.Motor02.Speed</code></td>
+</tr>
+<tr>
+<td><strong>When a name is taken</strong></td>
+<td>Add a number (<code>_2</code>, <code>_3</code> ...), or do not paste that tag</td>
+</tr>
+</tbody>
+</table>
+<p>The list below shows every new folder and tag with its new name, address and folder before you select <strong>Paste</strong>
+(changes in blue, tags that will not be pasted struck through).</p>
 <h2 id="tag-values-in-texts">Tag values in texts</h2>
 <p>Texts on screens can show live tag values. This works in a node's <em>Text</em> and <em>Title</em>, in Multistate Indicator state
 texts and in alarm messages.</p>
