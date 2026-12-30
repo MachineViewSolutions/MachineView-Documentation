@@ -32,6 +32,12 @@ working in the diagram designer. [Tag bindings and animation](animation.html) co
 To change these later, right-click the diagram → **Properties...**, or right-click empty diagram space →
 **Diagram Properties**.
 
+### Background color
+
+**Background color** in the diagram's Properties overrides the project's diagram color for this diagram. Empty (the
+reset button) uses the project's color, or the theme's when the project has none. See
+[Projects](projects.html#diagram-color).
+
 ### Choosing a size
 
 Design every full diagram at the resolution of your most common operator monitor, for example 1920 × 1080. In Run

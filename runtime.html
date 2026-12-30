@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html" aria-current="page">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html" aria-current="page">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Operation</div>
 <article><h1 id="runtime-operation">Runtime operation</h1>
 <p>This topic is for operators and for those who set up operator stations. It describes what you see and do in Run mode.</p>
@@ -22,6 +22,11 @@
 <li>From the designer, select <strong>Run</strong> (administrators).</li>
 </ul>
 <p>Bookmark the address you need, or set the browser to open it at startup (see <a href="#operator-stations">Operator stations</a>).</p>
+<p>While the browser Run client downloads and starts (mostly the first visit), a loading screen shows the progress, the
+step (<em>Initializing application</em>, <em>Starting MachineView Client</em>), how much was downloaded, the speed and the number of
+files. <strong>Show Details</strong> lists each file with its state (Loading, Loaded, Cached); <strong>Hide Details</strong> closes the list, and
+the choice is remembered. The designer and the server Run page show the same screen while their styles and scripts
+load and the connection to the server opens. It appears only when loading takes longer than a moment.</p>
 <h2 id="the-screen">The screen</h2>
 <table>
 <thead>
@@ -33,7 +38,7 @@
 <tbody>
 <tr>
 <td>Menu bar</td>
-<td><strong>MachineView</strong>, <strong>Navigation</strong>, <strong>Reports</strong> (when the project has reports), <strong>Theme</strong>, <strong>Pan</strong>, the project name, <strong>Design</strong> (administrators), the user, <strong>Login</strong> / <strong>Logout</strong>, <strong>Full screen</strong></td>
+<td><strong>MachineView</strong>, <strong>Navigation</strong>, <strong>Reports</strong> (when the project has reports), <strong>Theme</strong> (not when the project has its own diagram color), <strong>Pan</strong>, the project name, <strong>Design</strong> (administrators), the user, <strong>Login</strong> / <strong>Logout</strong>, <strong>Full screen</strong></td>
 </tr>
 <tr>
 <td>Screen</td>
@@ -197,7 +202,7 @@ your site's procedures; do not operate equipment on stale values.</p>
 <li>Turn on the diagrams' <strong>Virtual keyboard</strong> for touch panels without a keyboard.</li>
 <li>Give each operator their own user account, so that the event log shows who did what.</li>
 </ul></article>
-<nav class="pager"><a class="prev" href="opcua.html"><span>Previous</span>OPC UA server</a><a class="next" href="security.html"><span>Next</span>Users and security</a></nav>
+<nav class="pager"><a class="prev" href="certificates.html"><span>Previous</span>Certificates</a><a class="next" href="security.html"><span>Next</span>Users and security</a></nav>
 <footer><span>MachineView Help</span><a href="runtime.md">Markdown source</a></footer></main>
 <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#opening-the-runtime">Opening the runtime</a><a href="#the-screen">The screen</a><a href="#viewing-and-operating">Viewing and operating</a><a href="#navigation">Navigation</a><a href="#using-controls">Using controls</a><a href="#alarms">Alarms</a><a href="#trends">Trends</a><a href="#recipes">Recipes</a><a href="#reports">Reports</a><a href="#pan-zoom-and-full-screen">Pan, zoom and full screen</a><a href="#connection">Connection</a><a href="#operator-stations">Operator stations</a></nav>
 </div></body></html>

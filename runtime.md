@@ -11,11 +11,17 @@ This topic is for operators and for those who set up operator stations. It descr
 
 Bookmark the address you need, or set the browser to open it at startup (see [Operator stations](#operator-stations)).
 
+While the browser Run client downloads and starts (mostly the first visit), a loading screen shows the progress, the
+step (*Initializing application*, *Starting MachineView Client*), how much was downloaded, the speed and the number of
+files. **Show Details** lists each file with its state (Loading, Loaded, Cached); **Hide Details** closes the list, and
+the choice is remembered. The designer and the server Run page show the same screen while their styles and scripts
+load and the connection to the server opens. It appears only when loading takes longer than a moment.
+
 ## The screen
 
 | Area | Contents |
 |---|---|
-| Menu bar | **MachineView**, **Navigation**, **Reports** (when the project has reports), **Theme**, **Pan**, the project name, **Design** (administrators), the user, **Login** / **Logout**, **Full screen** |
+| Menu bar | **MachineView**, **Navigation**, **Reports** (when the project has reports), **Theme** (not when the project has its own diagram color), **Pan**, the project name, **Design** (administrators), the user, **Login** / **Logout**, **Full screen** |
 | Screen | The diagram, scaled to fill the window |
 | Overlay (top right) | **Home** (back to the Main screen), on screens other than the Main one |
 | Status bar | The server connection |

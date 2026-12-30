@@ -30,7 +30,9 @@ Use the package for the computer's platform: `win-x64`, `linux-x64` or `linux-ar
 command prompt). **Linux**: `tar -xzf MachineView-<version>-linux-x64.tar.gz`, then
 `sudo ./MachineView-<version>-linux-x64/MachineView.Installer`.
 
-The installer asks, in order (press Enter to keep the value shown):
+The installer starts with the MachineView logo and name drawn in characters (smaller in a narrow window, one plain
+line when its output goes to a file), then the system, the package and what is installed already. It asks, in order
+(press Enter to keep the value shown):
 
 1. **License agreement**: read it, then type **yes** to accept it. Nothing is installed without it.
 2. **Components**: Hub and Server are always installed; Alarms and Historical are on, AI is off. Type a number to

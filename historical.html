@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html" aria-current="page">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html" aria-current="page">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Process functions</div>
 <article><h1 id="historical-data-and-trends">Historical data and trends</h1>
 <p>The historian records tag values over time. You choose which tags to log and how. The HistoricalService writes the
@@ -195,24 +195,39 @@ leaves a hole in the middle; <strong>Show values on the slices</strong> and <str
 </tr>
 <tr>
 <td><strong>Trend</strong></td>
-<td>The value and its change against <strong>Compare with the value (minutes ago)</strong>; green when it moved the good way (<strong>Higher is better</strong>)</td>
+<td>The value and its change against the value <strong>minutes ago</strong></td>
 </tr>
 <tr>
 <td><strong>Sparkline</strong></td>
-<td>The value and a small line of the last <strong>Sparkline span (minutes)</strong></td>
+<td>The value and a small line of the last <strong>Sparkline span (minutes)</strong>, scaled to its own values</td>
 </tr>
 <tr>
 <td><strong>Progress</strong>, <strong>Gauge</strong></td>
-<td>The value between <strong>Minimum</strong> and <strong>Maximum</strong></td>
+<td>The value between <strong>Minimum</strong> and <strong>Maximum</strong> (numbers, or the <strong>Minimum tag</strong> / <strong>Maximum tag</strong>)</td>
 </tr>
 <tr>
-<td><strong>Bars</strong>, <strong>Donut</strong>, <strong>Breakdown</strong>, <strong>Status list</strong></td>
-<td>The current values of the <strong>Tags</strong> list, each in its color</td>
+<td><strong>Bars</strong></td>
+<td><strong>Bars show</strong> <em>Tags</em>: the current value of each tag of the <strong>Tags</strong> list. <em>Tag history</em>: the Tag's logged values per <strong>Interval (minutes)</strong>, <strong>Number of bars</strong> up to now, as the <em>Average</em>, <em>Maximum</em>, <em>Minimum</em>, <em>Last</em> or <em>Increase</em> (last minus first, for counters such as parts per hour) of each interval</td>
+</tr>
+<tr>
+<td><strong>Donut</strong></td>
+<td>The current values of the Tags; the middle shows their total (or the Tag's value when a Tag is set)</td>
+</tr>
+<tr>
+<td><strong>Breakdown</strong>, <strong>Status list</strong></td>
+<td>The current values of the Tags, each in its color</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Target</strong>, <strong>Warning below / above</strong> and <strong>Critical below / above</strong> are optional. The colors are empty at first: the
-widget then follows the Light or Dark theme. Set a color to override it.</p>
+<p><strong>Compare with</strong> shows the change under the value (<em>↑ 76 pcs vs. previous</em>): <em>Auto</em> (Trend compares with the value
+minutes ago, the others not), <em>None</em>, <em>Value minutes ago</em> (the logged value <strong>Value ... minutes ago</strong>; without a log, the
+oldest value received since), or <em>Tag</em> (another tag's value, for example the last shift's count, or a fixed
+<strong>Comparison value</strong>). <strong>Change text</strong> is the text after it. The change is green when the value moved the good way:
+up, or down when <strong>Higher is better</strong> is off (a reject rate).</p>
+<p><strong>Target</strong> is a number or a <strong>Target tag</strong>. <strong>Warning below / above</strong> and <strong>Critical below / above</strong> color the value.
+<strong>Footer text</strong> can show tag values (for example <em>Shift target: {tag}</em>). In Run mode the widget shows the tag's live
+value; before the first one arrives, its newest logged value (else —). The colors are empty at first: the widget then
+follows the Light or Dark theme. Set a color to override it.</p>
 <h3 id="tag-list-properties-and-export-at-run-time">Tag list, Properties and Export at run time</h3>
 <p>Every trend and chart has a tag list under it (<strong>Show the tag list</strong>): uncheck a tag to hide its line, slice or bars,
 check it to show it again. Right-click a trend or chart in Run mode for its menu:</p>

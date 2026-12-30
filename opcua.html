@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html" aria-current="page">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html" aria-current="page">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
 <article><h1 id="opc-ua-server">OPC UA server</h1>
 <p>Each project can run an <strong>OPC UA server</strong> inside the hub. It makes the project's tags available to other systems:
@@ -64,11 +64,37 @@ driver with the <strong>OPC UA Client</strong> protocol. See <a href="drivers.ht
 <p>Select <strong>Save</strong>. The status at the top of the panel shows the <strong>endpoint URL</strong>, for example
 <code>opc.tcp://mv-server:4840</code>, with a copy button.</p>
 <h2 id="security">Security</h2>
+<p>Under <strong>Security</strong> in the server's settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Endpoints</strong></td>
+<td><em>None</em>, <em>Basic256Sha256</em>, <em>Aes128_Sha256_RsaOaep</em>, <em>Aes256_Sha256_RsaPss</em> (each with <em>Sign</em> and <em>Sign &amp; Encrypt</em>), and optionally the deprecated <em>Basic256</em> and <em>Basic128Rsa15</em> for older clients. Default: all but the deprecated ones. Prefer Sign &amp; Encrypt.</td>
+</tr>
+<tr>
+<td><strong>Client Application Certificates</strong></td>
+<td><em>AcceptAny</em> (default): any client certificate opens a secured channel. <em>TrustList</em>: only clients whose certificate is in <a href="certificates.html">Certificates</a> → Trusted (or issued by a CA there); refused clients get <em>BadCertificateUntrusted</em> and their certificate is saved in Certificates → Rejected, ready to be trusted.</td>
+</tr>
+<tr>
+<td><strong>Allow users to log in with a user certificate</strong></td>
+<td>Adds the X.509 user token: the client proves it holds the user certificate's key, and the certificate must be trusted. Not mapped to a user.</td>
+</tr>
+<tr>
+<td><strong>Server Application Certificate</strong></td>
+<td>Blank = the project's own self-signed certificate, made on first start (<code>OpcUaServer\Certificate.pfx</code>). Or choose an OPC UA application certificate from Certificates → Own; its application URI becomes the server's.</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Endpoints</strong>: <em>None</em>, and <em>Basic256Sha256</em> with <em>Sign</em> or <em>Sign &amp; Encrypt</em>. Prefer Sign &amp; Encrypt.</li>
-<li><strong>Certificate</strong>: the server creates a self-signed certificate on its first start
-  (<code>OpcUaServer\Certificate.pfx</code> in the project folder). Client certificates are accepted.</li>
-<li><strong>Users</strong>: turn <strong>Allow anonymous clients</strong> off and give each client system its own user.</li>
+<li>User name passwords are encrypted with the server's certificate, as the endpoint's policy requires.</li>
+<li><strong>Users</strong>: turn <strong>Allow anonymous clients</strong> off and give each client system its own user (or user certificate).</li>
+<li>Clients that check the server need its certificate in their trust list.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -131,7 +157,7 @@ handle together with the screens and the rest of the system.</p>
 <li>Browse to <strong>Objects → {Project}</strong> and subscribe to the tags you need.</li>
 </ol>
 <p>The hub also has a status page on the server computer: <code>http://localhost:5100/opcua/{project}</code>.</p></article>
-<nav class="pager"><a class="prev" href="mqtt.html"><span>Previous</span>MQTT broker</a><a class="next" href="runtime.html"><span>Next</span>Runtime operation</a></nav>
+<nav class="pager"><a class="prev" href="mqtt.html"><span>Previous</span>MQTT broker</a><a class="next" href="certificates.html"><span>Next</span>Certificates</a></nav>
 <footer><span>MachineView Help</span><a href="opcua.md">Markdown source</a></footer></main>
 <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#turning-the-server-on">Turning the server on</a><a href="#security">Security</a><a href="#address-space">Address space</a><a href="#services">Services</a><a href="#connecting-a-client">Connecting a client</a></nav>
 </div></body></html>

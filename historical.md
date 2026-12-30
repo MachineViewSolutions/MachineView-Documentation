@@ -112,13 +112,23 @@ leaves a hole in the middle; **Show values on the slices** and **Decimal places*
 | Kind | Shows |
 |---|---|
 | **Metric** | The tag's value, colored by the warning / critical limits |
-| **Trend** | The value and its change against **Compare with the value (minutes ago)**; green when it moved the good way (**Higher is better**) |
-| **Sparkline** | The value and a small line of the last **Sparkline span (minutes)** |
-| **Progress**, **Gauge** | The value between **Minimum** and **Maximum** |
-| **Bars**, **Donut**, **Breakdown**, **Status list** | The current values of the **Tags** list, each in its color |
+| **Trend** | The value and its change against the value **minutes ago** |
+| **Sparkline** | The value and a small line of the last **Sparkline span (minutes)**, scaled to its own values |
+| **Progress**, **Gauge** | The value between **Minimum** and **Maximum** (numbers, or the **Minimum tag** / **Maximum tag**) |
+| **Bars** | **Bars show** *Tags*: the current value of each tag of the **Tags** list. *Tag history*: the Tag's logged values per **Interval (minutes)**, **Number of bars** up to now, as the *Average*, *Maximum*, *Minimum*, *Last* or *Increase* (last minus first, for counters such as parts per hour) of each interval |
+| **Donut** | The current values of the Tags; the middle shows their total (or the Tag's value when a Tag is set) |
+| **Breakdown**, **Status list** | The current values of the Tags, each in its color |
 
-**Target**, **Warning below / above** and **Critical below / above** are optional. The colors are empty at first: the
-widget then follows the Light or Dark theme. Set a color to override it.
+**Compare with** shows the change under the value (*↑ 76 pcs vs. previous*): *Auto* (Trend compares with the value
+minutes ago, the others not), *None*, *Value minutes ago* (the logged value **Value ... minutes ago**; without a log, the
+oldest value received since), or *Tag* (another tag's value, for example the last shift's count, or a fixed
+**Comparison value**). **Change text** is the text after it. The change is green when the value moved the good way:
+up, or down when **Higher is better** is off (a reject rate).
+
+**Target** is a number or a **Target tag**. **Warning below / above** and **Critical below / above** color the value.
+**Footer text** can show tag values (for example *Shift target: {tag}*). In Run mode the widget shows the tag's live
+value; before the first one arrives, its newest logged value (else —). The colors are empty at first: the widget then
+follows the Light or Dark theme. Set a color to override it.
 
 ### Tag list, Properties and Export at run time
 

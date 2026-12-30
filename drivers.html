@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html" aria-current="page">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html" aria-current="page">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
 <article><h1 id="communication-drivers">Communication drivers</h1>
 <p>A <em>driver</em> is a connection from MachineView to one PLC or device. Each device tag names the driver it is read through.
@@ -251,14 +251,61 @@ its tags first.</p>
 </tr>
 <tr>
 <td>Endpoint, security</td>
-<td>OPC UA: server address, endpoint path, user name and password</td>
+<td>OPC UA: server address, endpoint path, security mode and policy, client certificate, server certificate check, user (anonymous, user name and password, or user certificate) - see below</td>
 </tr>
 <tr>
 <td>Broker, client id, topics</td>
-<td>MQTT and Sparkplug: the broker's address and credentials, group / node / device ids</td>
+<td>MQTT and Sparkplug: the broker's address and credentials, TLS, client certificate, broker certificate check, group / node / device ids</td>
 </tr>
 </tbody>
 </table>
+<h3 id="certificates-and-security-opc-ua-and-mqtt">Certificates and security (OPC UA and MQTT)</h3>
+<p>All of these are optional; the defaults keep a plain connection. Certificates come from
+<a href="certificates.html">Certificates</a> → Own; the certificate button beside each field opens the store.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security Mode</strong> (OPC UA)</td>
+<td><em>None</em>, <em>Sign</em> or <em>SignAndEncrypt</em>, as the server's endpoint offers</td>
+</tr>
+<tr>
+<td><strong>Security Policy</strong> (OPC UA)</td>
+<td><em>Basic256Sha256</em>, <em>Aes128_Sha256_RsaOaep</em>, <em>Aes256_Sha256_RsaPss</em> (or deprecated <em>Basic256</em>, <em>Basic128Rsa15</em>)</td>
+</tr>
+<tr>
+<td><strong>Client Certificate</strong> (OPC UA)</td>
+<td>The application certificate. Blank = <em>MachineView OPC UA Client</em>, created automatically. The server must trust it.</td>
+</tr>
+<tr>
+<td><strong>Server Certificate Check</strong> (OPC UA)</td>
+<td><em>TrustOnFirstUse</em> (default), <em>TrustList</em>, <em>SystemOrTrustList</em> or <em>AcceptAny</em></td>
+</tr>
+<tr>
+<td><strong>User Identity</strong> (OPC UA)</td>
+<td><em>Anonymous</em>, <em>UserName</em> (User Name, Password) or <em>Certificate</em> (User Certificate)</td>
+</tr>
+<tr>
+<td><strong>Use SSL/TLS</strong> (MQTT, Sparkplug B)</td>
+<td>Connect over TLS (usually port 8883)</td>
+</tr>
+<tr>
+<td><strong>Client Certificate</strong> (MQTT, Sparkplug B)</td>
+<td>Sent when the broker asks for one (mutual TLS). Blank = none.</td>
+</tr>
+<tr>
+<td><strong>Broker Certificate Check</strong> (MQTT, Sparkplug B)</td>
+<td><em>AcceptAny</em> (default, encrypts without checking - as before), <em>TrustOnFirstUse</em>, <em>TrustList</em> or <em>SystemOrTrustList</em> (public CAs too; the host name must match)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test Connection</strong> reports refused certificates in plain words. A server or broker certificate MachineView refused is
+saved in Certificates → Rejected, where <strong>Trust</strong> accepts it.</p>
 <h2 id="browsing-plc-tags">Browsing PLC tags</h2>
 <p>For <strong>Allen-Bradley Logix (CIP)</strong>, <strong>Beckhoff TwinCAT ADS</strong> and <strong>Siemens S7 Plus</strong> drivers, the tag dialog has a
 <strong>Browse</strong> button next to <strong>Address</strong>. It connects to the controller and reads its tag tree:</p>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificates | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html" aria-current="page">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
+<article><h1 id="certificates">Certificates</h1>
+<p>MachineView uses X.509 certificates for TLS (MQTT over TLS) and for OPC UA security. Certificates are optional
+everywhere: without them, drivers, the MQTT broker and the OPC UA server work as before (user name and password, or
+no security).</p>
+<p>All certificates are kept in one store, <code>C:\MachineView\Certificates</code>, shared by the designer, the hub service and
+the drivers. Open it with <strong>Tools → Certificates...</strong>, or with the certificate button next to any certificate field.</p>
+<h2 id="the-four-folders">The four folders</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Holds</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Own</strong> (<code>own\*.pfx</code>)</td>
+<td>MachineView's certificates, with their private keys</td>
+<td>The MQTT client certificate of a driver, the broker's TLS certificate, the OPC UA client and server application certificates, OPC UA user certificates</td>
+</tr>
+<tr>
+<td><strong>Trusted</strong> (<code>trusted\*.der</code>)</td>
+<td>Other devices' certificates, or the CAs that issued them</td>
+<td>Brokers, servers, clients and users that are accepted</td>
+</tr>
+<tr>
+<td><strong>Issuers</strong> (<code>issuers\*.der</code>)</td>
+<td>Intermediate and CA certificates</td>
+<td>Completing chains; they are not trusted on their own</td>
+</tr>
+<tr>
+<td><strong>Rejected</strong> (<code>rejected\*.der</code>)</td>
+<td>Certificates that were presented and refused</td>
+<td>Select <strong>Trust</strong> to accept that device from now on</td>
+</tr>
+</tbody>
+</table>
+<p>A certificate is accepted when it is in <strong>Trusted</strong> itself, or when it was issued (directly or through <strong>Issuers</strong>) by
+a CA in <strong>Trusted</strong>. Revocation lists are not checked.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The private keys in <strong>Own</strong> are stored without a password. Protect the <code>Certificates</code> folder: on Linux the key
+files are readable by MachineView's account only; on Windows they inherit the folder's permissions.</p>
+</div>
+<h2 id="creating-a-self-signed-certificate">Creating a self-signed certificate</h2>
+<p>In <strong>Own</strong>, select <strong>Create Self-Signed...</strong> and choose the purpose:</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TlsClient</strong></td>
+<td>An MQTT driver's client certificate (mutual TLS)</td>
+</tr>
+<tr>
+<td><strong>TlsServer</strong></td>
+<td>The MQTT broker's certificate. Enter the host names and IP addresses clients connect to.</td>
+</tr>
+<tr>
+<td><strong>OpcUaApplication</strong></td>
+<td>An OPC UA client or server application certificate. The <strong>Application URI</strong> is written into the certificate (blank = <code>urn:&lt;host&gt;:MachineView:&lt;name&gt;</code>).</td>
+</tr>
+<tr>
+<td><strong>OpcUaUser</strong></td>
+<td>An OPC UA user certificate (X.509 user token)</td>
+</tr>
+</tbody>
+</table>
+<p>Key sizes 2048, 3072 and 4096 bits (RSA, SHA-256) are offered, valid 1 to 30 years.</p>
+<p>MachineView also creates two certificates by itself, the first time they are needed:
+<strong>MachineView OPC UA Client</strong> (OPC UA client drivers on secured endpoints) and <strong>MachineView MQTT Broker</strong> (the broker's
+TLS listener). Each OPC UA server project keeps its own certificate in <code>OpcUaServer\Certificate.pfx</code> unless another
+one is chosen.</p>
+<h2 id="importing">Importing</h2>
+<p>Select <strong>Import...</strong> in a folder and choose the files:</p>
+<ul>
+<li><strong>Own</strong>: a <code>.pfx</code> / <code>.p12</code> (type its password in the box first), or a PEM certificate (<code>.crt</code> / <code>.pem</code>) together
+  with its <code>.key</code> file (choose both), or one PEM file with both. Only RSA keys are supported.</li>
+<li><strong>Trusted / Issuers / Rejected</strong>: <code>.der</code>, <code>.cer</code>, <code>.crt</code> or <code>.pem</code>. A bundle with several certificates adds each.</li>
+</ul>
+<h2 id="giving-machineviews-certificate-to-the-other-side">Giving MachineView's certificate to the other side</h2>
+<p>Select the download button (<code>.der</code>) or <strong>PEM</strong> (<code>.crt</code>) next to a certificate. Only the public certificate is
+exported, never the private key. Add it to the trust list of the broker, server or client that must accept
+MachineView.</p>
+<p>In <strong>Own</strong>, the shield button also copies a certificate to <strong>Trusted</strong>, for example so that this MachineView's OPC UA
+server accepts its own OPC UA client.</p>
+<h2 id="when-a-connection-is-refused">When a connection is refused</h2>
+<ul>
+<li><strong>Refused by MachineView</strong>: the other side's certificate is saved in <strong>Rejected</strong> and the reason is logged (Output
+  window, hub log). Check the certificate details, then select <strong>Trust</strong>.</li>
+<li><strong>Refused by the other side</strong>: the driver's error says so (for example <em>BadCertificateUntrusted</em>, or <em>the broker may
+  require a client certificate</em>). Export MachineView's certificate and trust it on that broker or server; many OPC UA
+  servers list it under their own rejected certificates, ready to be trusted.</li>
+</ul>
+<h2 id="trust-on-first-use">Trust on first use</h2>
+<p>OPC UA and MQTT client drivers can check the server's certificate with <strong>TrustOnFirstUse</strong>: the first certificate a
+server presents is saved in <strong>Trusted</strong>; a different certificate with the same subject later is refused (and saved in
+<strong>Rejected</strong>) until you trust it. This is convenient for self-signed servers, but confirm the first connection is made
+on a trusted network. <strong>TrustList</strong> is stricter: the certificate must already be trusted.</p>
+<p>Because the store is shared, a certificate in <strong>Trusted</strong> is accepted by every MachineView component that checks
+against the trust list.</p></article>
+<nav class="pager"><a class="prev" href="opcua.html"><span>Previous</span>OPC UA server</a><a class="next" href="runtime.html"><span>Next</span>Runtime operation</a></nav>
+<footer><span>MachineView Help</span><a href="certificates.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-four-folders">The four folders</a><a href="#creating-a-self-signed-certificate">Creating a self-signed certificate</a><a href="#importing">Importing</a><a href="#giving-machineviews-certificate-to-the-other-side">Giving MachineView&#x27;s certificate to the other side</a><a href="#when-a-connection-is-refused">When a connection is refused</a><a href="#trust-on-first-use">Trust on first use</a></nav>
+</div></body></html>

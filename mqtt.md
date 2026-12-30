@@ -24,6 +24,25 @@ Open **MQTT Broker** in the Solution Explorer and go to **Settings**:
 
 Select **Save**. The broker starts or restarts within a moment. User changes apply to the next connection.
 
+## TLS and client certificates
+
+Under **TLS (encryption and certificates)** (all optional):
+
+| Setting | Description |
+|---|---|
+| **Accept MQTT over TLS (MQTTS)** | Adds an encrypted listener (TLS 1.2 / 1.3) |
+| **TLS Port** | Default 8883 |
+| **Broker Certificate** | One of the certificates in [Certificates](certificates.html) → Own. Blank = *MachineView MQTT Broker*, created automatically (self-signed, for this PC's names and addresses). |
+| **Client Certificates** | *None*: not asked for. *Optional*: a certificate a client sends must be trusted. *Required*: only clients with a trusted certificate connect (mutual TLS). |
+| **Also accept unencrypted clients on the port above** | Off = TLS only |
+
+Client certificates are checked against Certificates → Trusted (the certificate itself, or the CA that issued it).
+Refused certificates are saved in Certificates → Rejected and logged. User names and passwords are still checked,
+so a client may need both. Client certificates are not mapped to users.
+
+Devices that check the broker need its certificate, or the CA that issued it, in their trust list: export it from
+Certificates (**PEM** gives a `.crt` most devices accept). MQTT 3.1.1, 5.0 and Sparkplug B clients all work over TLS.
+
 !!! warning
     On a production network, turn **Allow clients without a user name** off, and give each device its own user.
     Allow network access only where it is needed, and open the port only in the firewall of the networks that need it.
@@ -79,7 +98,9 @@ Configure the device's MQTT client with:
 | Device setting | Value |
 |---|---|
 | Broker / host | The MachineView server's name or IP address |
-| Port | The broker's port (default 1883) |
+| Port | The broker's port (default 1883), or the TLS port (default 8883) with TLS on |
+| CA / server certificate | With TLS: the broker's certificate exported from Certificates (or its CA) |
+| Client certificate and key | With **Client Certificates** Optional or Required: a certificate trusted in Certificates |
 | User name / password | A user from the broker's **Users** list |
 | Client id | Unique per device |
 | Topic | Your choice, for example `plant/line1/tank1/level`. Use a clear hierarchy. |

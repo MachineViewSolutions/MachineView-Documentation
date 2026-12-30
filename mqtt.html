@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html" aria-current="page">MQTT broker</a><a href="opcua.html">OPC UA server</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html" aria-current="page">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
 <article><h1 id="mqtt-broker">MQTT broker</h1>
 <p>Each project can run its own <strong>MQTT broker</strong> inside the hub. Smart sensors, IoT gateways, edge devices and other
@@ -56,6 +56,43 @@ HiveMQ or AWS IoT), create a driver with the <strong>MQTT Client</strong> or <st
 </tbody>
 </table>
 <p>Select <strong>Save</strong>. The broker starts or restarts within a moment. User changes apply to the next connection.</p>
+<h2 id="tls-and-client-certificates">TLS and client certificates</h2>
+<p>Under <strong>TLS (encryption and certificates)</strong> (all optional):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accept MQTT over TLS (MQTTS)</strong></td>
+<td>Adds an encrypted listener (TLS 1.2 / 1.3)</td>
+</tr>
+<tr>
+<td><strong>TLS Port</strong></td>
+<td>Default 8883</td>
+</tr>
+<tr>
+<td><strong>Broker Certificate</strong></td>
+<td>One of the certificates in <a href="certificates.html">Certificates</a> → Own. Blank = <em>MachineView MQTT Broker</em>, created automatically (self-signed, for this PC's names and addresses).</td>
+</tr>
+<tr>
+<td><strong>Client Certificates</strong></td>
+<td><em>None</em>: not asked for. <em>Optional</em>: a certificate a client sends must be trusted. <em>Required</em>: only clients with a trusted certificate connect (mutual TLS).</td>
+</tr>
+<tr>
+<td><strong>Also accept unencrypted clients on the port above</strong></td>
+<td>Off = TLS only</td>
+</tr>
+</tbody>
+</table>
+<p>Client certificates are checked against Certificates → Trusted (the certificate itself, or the CA that issued it).
+Refused certificates are saved in Certificates → Rejected and logged. User names and passwords are still checked,
+so a client may need both. Client certificates are not mapped to users.</p>
+<p>Devices that check the broker need its certificate, or the CA that issued it, in their trust list: export it from
+Certificates (<strong>PEM</strong> gives a <code>.crt</code> most devices accept). MQTT 3.1.1, 5.0 and Sparkplug B clients all work over TLS.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>On a production network, turn <strong>Allow clients without a user name</strong> off, and give each device its own user.
@@ -164,7 +201,15 @@ the MQTT 5 topic aliases each client used, so clients that reuse aliases after r
 </tr>
 <tr>
 <td>Port</td>
-<td>The broker's port (default 1883)</td>
+<td>The broker's port (default 1883), or the TLS port (default 8883) with TLS on</td>
+</tr>
+<tr>
+<td>CA / server certificate</td>
+<td>With TLS: the broker's certificate exported from Certificates (or its CA)</td>
+</tr>
+<tr>
+<td>Client certificate and key</td>
+<td>With <strong>Client Certificates</strong> Optional or Required: a certificate trusted in Certificates</td>
 </tr>
 <tr>
 <td>User name / password</td>
@@ -186,5 +231,5 @@ the MQTT 5 topic aliases each client used, so clients that reuse aliases after r
 HubService log (<strong>Diagnostics → Service Logs</strong>).</p></article>
 <nav class="pager"><a class="prev" href="email-alerts.html"><span>Previous</span>Email alerts</a><a class="next" href="opcua.html"><span>Next</span>OPC UA server</a></nav>
 <footer><span>MachineView Help</span><a href="mqtt.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#turning-the-broker-on">Turning the broker on</a><a href="#the-mqtt-broker-panel">The MQTT Broker panel</a><a href="#mqtt-tags">MQTT tags</a><a href="#persistence">Persistence</a><a href="#connecting-a-device">Connecting a device</a><a href="#diagnostics">Diagnostics</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#turning-the-broker-on">Turning the broker on</a><a href="#tls-and-client-certificates">TLS and client certificates</a><a href="#the-mqtt-broker-panel">The MQTT Broker panel</a><a href="#mqtt-tags">MQTT tags</a><a href="#persistence">Persistence</a><a href="#connecting-a-device">Connecting a device</a><a href="#diagnostics">Diagnostics</a></nav>
 </div></body></html>

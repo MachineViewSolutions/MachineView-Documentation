@@ -27,10 +27,18 @@ Select **Save**. The status at the top of the panel shows the **endpoint URL**, 
 
 ## Security
 
-- **Endpoints**: *None*, and *Basic256Sha256* with *Sign* or *Sign & Encrypt*. Prefer Sign & Encrypt.
-- **Certificate**: the server creates a self-signed certificate on its first start
-  (`OpcUaServer\Certificate.pfx` in the project folder). Client certificates are accepted.
-- **Users**: turn **Allow anonymous clients** off and give each client system its own user.
+Under **Security** in the server's settings:
+
+| Setting | Description |
+|---|---|
+| **Endpoints** | *None*, *Basic256Sha256*, *Aes128_Sha256_RsaOaep*, *Aes256_Sha256_RsaPss* (each with *Sign* and *Sign & Encrypt*), and optionally the deprecated *Basic256* and *Basic128Rsa15* for older clients. Default: all but the deprecated ones. Prefer Sign & Encrypt. |
+| **Client Application Certificates** | *AcceptAny* (default): any client certificate opens a secured channel. *TrustList*: only clients whose certificate is in [Certificates](certificates.html) → Trusted (or issued by a CA there); refused clients get *BadCertificateUntrusted* and their certificate is saved in Certificates → Rejected, ready to be trusted. |
+| **Allow users to log in with a user certificate** | Adds the X.509 user token: the client proves it holds the user certificate's key, and the certificate must be trusted. Not mapped to a user. |
+| **Server Application Certificate** | Blank = the project's own self-signed certificate, made on first start (`OpcUaServer\Certificate.pfx`). Or choose an OPC UA application certificate from Certificates → Own; its application URI becomes the server's. |
+
+- User name passwords are encrypted with the server's certificate, as the endpoint's policy requires.
+- **Users**: turn **Allow anonymous clients** off and give each client system its own user (or user certificate).
+- Clients that check the server need its certificate in their trust list.
 
 !!! warning
     **Allow clients to write tags** lets any connected client write numeric and Boolean tags, and the writes go to the

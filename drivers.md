@@ -71,8 +71,27 @@ its tags first.
 | Rack / slot, PLC model | Siemens S7: rack and slot of the CPU, and the CPU family |
 | Station / unit id | Modbus unit id; network and station numbers for Melsec, FINS and others |
 | AMS Net Id | TwinCAT: the target's AMS Net Id (for example `5.12.34.56.1.1`) and port (851 for the first PLC runtime) |
-| Endpoint, security | OPC UA: server address, endpoint path, user name and password |
-| Broker, client id, topics | MQTT and Sparkplug: the broker's address and credentials, group / node / device ids |
+| Endpoint, security | OPC UA: server address, endpoint path, security mode and policy, client certificate, server certificate check, user (anonymous, user name and password, or user certificate) - see below |
+| Broker, client id, topics | MQTT and Sparkplug: the broker's address and credentials, TLS, client certificate, broker certificate check, group / node / device ids |
+
+### Certificates and security (OPC UA and MQTT)
+
+All of these are optional; the defaults keep a plain connection. Certificates come from
+[Certificates](certificates.html) → Own; the certificate button beside each field opens the store.
+
+| Field | Description |
+|---|---|
+| **Security Mode** (OPC UA) | *None*, *Sign* or *SignAndEncrypt*, as the server's endpoint offers |
+| **Security Policy** (OPC UA) | *Basic256Sha256*, *Aes128_Sha256_RsaOaep*, *Aes256_Sha256_RsaPss* (or deprecated *Basic256*, *Basic128Rsa15*) |
+| **Client Certificate** (OPC UA) | The application certificate. Blank = *MachineView OPC UA Client*, created automatically. The server must trust it. |
+| **Server Certificate Check** (OPC UA) | *TrustOnFirstUse* (default), *TrustList*, *SystemOrTrustList* or *AcceptAny* |
+| **User Identity** (OPC UA) | *Anonymous*, *UserName* (User Name, Password) or *Certificate* (User Certificate) |
+| **Use SSL/TLS** (MQTT, Sparkplug B) | Connect over TLS (usually port 8883) |
+| **Client Certificate** (MQTT, Sparkplug B) | Sent when the broker asks for one (mutual TLS). Blank = none. |
+| **Broker Certificate Check** (MQTT, Sparkplug B) | *AcceptAny* (default, encrypts without checking - as before), *TrustOnFirstUse*, *TrustList* or *SystemOrTrustList* (public CAs too; the host name must match) |
+
+**Test Connection** reports refused certificates in plain words. A server or broker certificate MachineView refused is
+saved in Certificates → Rejected, where **Trust** accepts it.
 
 ## Browsing PLC tags
 

@@ -55,6 +55,17 @@ project's page (right-click the project → **Open**; also in the project's **Pr
 **Set as Main**. The Main diagram is marked with a house in the Solution Explorer. It must be a full diagram (not a
 popup) and cannot be deleted. Renaming it keeps it Main.
 
+## Diagram color
+
+**Diagram color** on the project's page sets the background of all the project's diagrams, in the designer and in Run
+mode (for example a dark blue control-room color). Type `#rrggbb` or pick it with the swatch; the reset button
+(**Use the default color**) clears it, and the diagrams follow the Light or Dark theme again. A diagram can have its own
+**Background color** (diagram **Properties**), which overrides the project's; its reset button returns it to the
+project's color. Reports always stay white.
+
+While the project has a diagram color, Run mode does not show the **Theme** menu, because changing the theme would no
+longer change the screens.
+
 ## Backup and restore
 
 A backup is one `.zip` file of the whole project folder: Project.json, diagrams, reports, images, drivers, tags,
