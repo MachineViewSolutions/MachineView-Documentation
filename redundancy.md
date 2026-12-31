@@ -38,7 +38,7 @@ same certificate.
 
 | Copied | Kept on the secondary (never overwritten) |
 |---|---|
-| Project.json, diagrams, reports, images, drivers, tags, alarm definitions and conditions, logged-tag settings, recipes, expressions, e-mail alerts, MQTT broker and OPC UA settings, **all users and access levels** | Logged values (`Historical\History_*.db`), alarm history (alarm events), generated report PDFs (`Reports\Output`) |
+| Project.json, diagrams, reports, images, drivers, tags, alarm definitions and conditions, logged-tag settings, recipes, expressions, e-mail alerts, MQTT broker and OPC UA settings, **all users and access levels** | Logged values (`Historical\History_*.db`), alarm history (`AlarmHistory.db`), where each server stores them (`DataLocation.json`), generated report PDFs (`Reports\Output`) |
 
 Changed files are replaced one by one, and database tables are replaced inside a transaction, so the secondary's
 services keep running and just reload. Files deleted on the primary are deleted on the secondary.

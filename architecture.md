@@ -71,6 +71,7 @@ All configuration and data live in one folder, by default **`C:\MachineView`**:
 | `Logs\` | Daily diagnostic logs of each program, kept 30 days |
 | `AI\` | The Diagnostic Assistant's settings (`AiSettings.json`) and its offline model files (`Models\*.gguf`) |
 | `Backups\` | Project backups (.zip) |
+| `Certificates\` | The certificate store (`own`, `trusted`, `issuers`, `rejected`), the HTTPS server certificate choice (`Server.json`) and the MachineView certificate authority (`authority\`, keep private) - see [Certificates](certificates.html) |
 | `Documentation\` | This help |
 | `Git.json`, `Git\` | The GitHub account, and each project's Git working copy (see [Git and GitHub](git.html)) |
 | `Licensing\` | The license agreement, `MachineView_EULA.html` (Help → License Agreement, at `/licensing`) |
@@ -130,6 +131,8 @@ certificate (`MachineView:Server:Kestrel`). It wins over `appsettings.json`, so 
 | `/run-server/{project}[/{diagram}]` | The server runtime (fallback) |
 | `/login`, `/reset`, `/setup` | Sign in; reset a password with the recovery PIN; create the first administrator |
 | `/help` | This documentation |
+| `/trust` | How a device trusts the server's HTTPS certificate (download, fingerprint, steps); see [Certificates](certificates.html#trusting-the-server-on-a-device) |
+| `/run/manifest.webmanifest`, `/run/service-worker.js` | The installable runtime app (see [Runtime app (PWA)](pwa.html)) |
 | `/licensing` | The license agreement |
 | `http://localhost:5100/` | Hub status (connected programs), on the server computer only |
 | `http://localhost:5100/runtime` | Driver and scan status, on the server computer only |

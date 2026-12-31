@@ -45,6 +45,19 @@ When you are not signed in, a write shows *Sign in to operate*, and the control 
 access level then decides which screens and controls you may use (see [Users and security](security.html)). An
 administrator can switch view-only access off, so that the runtime needs a sign-in for everything.
 
+**Login** opens a sign-in window over the screen, and **Logout** signs out on the spot: the runtime is not loaded
+again, and the screen you are on stays open, now with the new user's rights. With view-only access off, the runtime
+asks for a sign-in when it opens, and again after **Logout** or when a sign-in expires. Too many wrong passwords
+lock the account for 15 minutes, as on the designer's sign-in page. **Forgot password?** opens the password reset
+page.
+
+## Installing the runtime as an app
+
+The runtime can be installed as an app with its own window and icon: **Install** next to the user (Google Chrome and
+Microsoft Edge are preferred; Safari on iPhone and iPad: **Share → Add to Home Screen**). Browsers install it only
+from a server whose certificate they trust; until the device trusts it, **Trust this server** is shown instead. See
+[Runtime app (PWA)](pwa.html).
+
 ## Navigation
 
 - **Navigation** menu: every screen marked as a navigation diagram, in folders. The current screen is checked.

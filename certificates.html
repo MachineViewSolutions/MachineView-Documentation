@@ -10,14 +10,82 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html" aria-current="page">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html" aria-current="page">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Connectivity</div>
 <article><h1 id="certificates">Certificates</h1>
-<p>MachineView uses X.509 certificates for TLS (MQTT over TLS) and for OPC UA security. Certificates are optional
+<p>MachineView uses X.509 certificates for its web server (HTTPS), for TLS (MQTT over TLS) and for OPC UA security. Certificates are optional
 everywhere: without them, drivers, the MQTT broker and the OPC UA server work as before (user name and password, or
 no security).</p>
 <p>All certificates are kept in one store, <code>C:\MachineView\Certificates</code>, shared by the designer, the hub service and
 the drivers. Open it with <strong>Tools → Certificates...</strong>, or with the certificate button next to any certificate field.</p>
+<h2 id="https-server-certificate">HTTPS server certificate</h2>
+<p>Browsers trust MachineView - no certificate warning, and the runtime can be
+<a href="pwa.html">installed as an app</a> - when the web server's certificate comes from a
+certificate authority the device trusts. Choose where it comes from in <strong>Tools → Certificates → HTTPS Server</strong>
+(administrators). The change applies to new connections at once; no restart.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Use it when</th>
+<th>Devices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The installer's certificate</strong> (default)</td>
+<td>Self-signed, or the .pfx chosen at installation</td>
+<td>Browsers warn until the device trusts it (see <a href="#trusting-the-server-on-a-device">/trust</a>)</td>
+</tr>
+<tr>
+<td><strong>A certificate from IT or a public certificate authority</strong></td>
+<td>You have a .pfx (or PEM certificate and key) for the server: import it in <strong>Own</strong>, then choose it</td>
+<td>Trust it where its authority is trusted: every device for a public one; domain PCs for a company authority</td>
+</tr>
+<tr>
+<td><strong>A certificate file renewed automatically (Let's Encrypt)</strong></td>
+<td>The server has a domain name (for example <code>mv.plant.example.com</code>) and an ACME client renews a Let's Encrypt certificate into a file</td>
+<td>Trusted everywhere, nothing to install</td>
+</tr>
+<tr>
+<td><strong>MachineView certificate authority</strong></td>
+<td>No domain name, no company authority, IP addresses, no internet</td>
+<td>Each device trusts MachineView's root once</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-public-certificate-from-lets-encrypt">A public certificate from Let's Encrypt</h3>
+<ol>
+<li>Give the server a name in DNS, for example <code>mv.plant.example.com</code> pointing to its IP address. The name can point to
+   a private address; the server needs no access from the internet.</li>
+<li>Install an ACME client that uses the <strong>DNS challenge</strong> - for example <strong>win-acme</strong> on Windows or <strong>certbot</strong> on
+   Linux, with your DNS provider's plug-in - and let it renew the certificate into a file: a <code>.pfx</code>, or <code>fullchain.pem</code>
+   and <code>privkey.pem</code>.</li>
+<li>In <strong>HTTPS Server</strong>, choose <strong>A certificate file renewed automatically</strong>, enter the file (and the PFX password, or the
+   key file if it is not <code>privkey.pem</code> next to it), <strong>Save</strong>.</li>
+</ol>
+<p>MachineView checks the file every 5 minutes and serves a renewed certificate at once. Public certificates last at most
+200 days now and get shorter (100 days from March 2027, 47 days from March 2029), so the renewal must be automatic.
+Users open the server by its name (<code>https://mv.plant.example.com</code>), not by IP address. MachineView does not run the
+ACME client itself.</p>
+<h3 id="the-machineview-certificate-authority">The MachineView certificate authority</h3>
+<p>MachineView creates a root certificate once (valid 20 years, kept in <code>Certificates\authority</code>) and issues the server a
+certificate for every name and IPv4 address of the PC, plus <strong>More names / IPs</strong>. The server certificate is valid one
+year (Apple devices refuse longer ones) and is issued again by itself 30 days before it ends, or when the PC's names or
+addresses change; <strong>Issue Again</strong> does it now. Devices that trust the root keep trusting every renewed certificate.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>Certificates\authority\root.pfx</code> holds the root's private key: whoever has it can make certificates every device
+that trusts the root accepts. Keep the folder readable only by administrators and the MachineView services, and
+keep it in your backups (a new root means every device must trust it again).</p>
+</div>
+<h3 id="trusting-the-server-on-a-device">Trusting the server on a device</h3>
+<p>Open <code>https://&lt;server&gt;/trust</code> on the device (the runtime's <strong>Trust this server</strong> button opens it). The page shows the
+certificate in use and, when the device needs one, the certificate to trust - the MachineView root, or the
+self-signed installer certificate - with its <strong>SHA-256 fingerprint</strong> and the steps for Windows, macOS, iPhone and iPad,
+Android, Linux / ChromeOS and Firefox. Compare the fingerprint with the one in <strong>HTTPS Server</strong> before trusting it.
+Before the device trusts the server, the browser shows a certificate warning once on the way to this page.</p>
+<p>For many Windows PCs, push the root certificate with Group Policy (Trusted Root Certification Authorities) instead.</p>
 <h2 id="the-four-folders">The four folders</h2>
 <table>
 <thead>
@@ -120,5 +188,5 @@ on a trusted network. <strong>TrustList</strong> is stricter: the certificate mu
 against the trust list.</p></article>
 <nav class="pager"><a class="prev" href="opcua.html"><span>Previous</span>OPC UA server</a><a class="next" href="runtime.html"><span>Next</span>Runtime operation</a></nav>
 <footer><span>MachineView Help</span><a href="certificates.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-four-folders">The four folders</a><a href="#creating-a-self-signed-certificate">Creating a self-signed certificate</a><a href="#importing">Importing</a><a href="#giving-machineviews-certificate-to-the-other-side">Giving MachineView&#x27;s certificate to the other side</a><a href="#when-a-connection-is-refused">When a connection is refused</a><a href="#trust-on-first-use">Trust on first use</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#https-server-certificate">HTTPS server certificate</a><a href="#the-four-folders">The four folders</a><a href="#creating-a-self-signed-certificate">Creating a self-signed certificate</a><a href="#importing">Importing</a><a href="#giving-machineviews-certificate-to-the-other-side">Giving MachineView&#x27;s certificate to the other side</a><a href="#when-a-connection-is-refused">When a connection is refused</a><a href="#trust-on-first-use">Trust on first use</a></nav>
 </div></body></html>

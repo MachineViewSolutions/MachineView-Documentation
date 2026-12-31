@@ -20,6 +20,10 @@ C:\MachineView
 ├─ Keys\                      encryption keys for stored passwords (this computer only)
 ├─ Logs\                      MachineView-, HubService-, AlarmService-, HistoricalService-yyyyMMdd.log (30 days)
 ├─ Backups\                   project backups: {Project}_{date_time}.zip, {Project}_auto_{date_time}.zip
+├─ Certificates\              certificate store (see Certificates)
+│  ├─ own\ trusted\ issuers\ rejected\   MachineView's certificates (.pfx, with keys) and others' (.der)
+│  ├─ Server.json             the HTTPS server certificate choice
+│  └─ authority\              MachineView certificate authority: root.pfx (root key - keep private), server.pfx
 ├─ Documentation\             this help (index.html ...)
 ├─ Licensing\                 MachineView_EULA.html (Help → License Agreement)
 ├─ Git.json                   the server's GitHub account (token encrypted)
@@ -43,14 +47,16 @@ Projects\{Project}
 │  └─ Output\                 saved report PDFs
 ├─ Images\                    image files
 ├─ Drivers\{Name}.json        one file per driver
+├─ DataLocation.json          only when data is stored on another disk: its folders (see Projects → Data storage)
 ├─ Tags\Tags.db               tags - SQLite
 ├─ Alarms\
-│  ├─ Alarms.db               alarm definitions, conditions and alarm history - SQLite
+│  ├─ Alarms.db               alarm definitions and conditions - SQLite
+│  ├─ AlarmHistory.db         alarm history (events) - SQLite; can be on another disk (Data storage)
 │  ├─ Sounds.json             alarm sound settings
 │  └─ Sounds\                 uploaded WAV files
 ├─ Historical\
 │  ├─ HistoryConfig.db        logged tags and their settings - SQLite
-│  └─ History_yyyy-MM.db      logged values, one file per month - SQLite
+│  └─ History_yyyy-MM.db      logged values, one file per month - SQLite; can be on another disk (Data storage)
 ├─ Recipes\{Name}.json        one file per recipe
 ├─ Expressions\{Name}.json    one file per expression
 ├─ EmailAlerts\
@@ -82,6 +88,8 @@ the alarm history) to read them, not an SQLite tool.
   them off the server regularly.
 - **Users**: `Users.json` (it is also replicated to a redundant secondary).
 - **Settings**: the `appsettings.json` files of the programs, if you changed them.
+- **Certificates**: the `Certificates\` folder, above all `authority\root.pfx` when the MachineView certificate authority
+  is used: with a new root every device must trust the server again.
 
 `Keys\` belongs to the computer. Passwords encrypted with it (SMTP) must be entered again on another computer.
 

@@ -33,6 +33,7 @@ it read-only.
 | **Open runtime display** | Opens the project's runtime. |
 | Section buttons | Open each section (Diagrams, Tags, Alarms ...), with item counts. |
 | **Automatic backup** | Daily backup settings, **Back Up Now...**, and the latest three backups. |
+| **Data storage** | Where the historical data and the alarm history are stored: the project folder, or another local disk (see below). |
 | **Redundancy** | Primary / secondary settings and state, **Compare with Secondary**, **Replicate to Secondary**, **Make Primary Active**. See [Redundancy](redundancy.html). |
 | **Delete project** | Deletes the project (see below). |
 
@@ -66,10 +67,47 @@ project's color. Reports always stay white.
 While the project has a diagram color, Run mode does not show the **Theme** menu, because changing the theme would no
 longer change the screens.
 
+## Data storage
+
+The historical data (the logged values) and the alarm history are stored in the project folder by default. For more
+space, or to keep them on a separate disk, an administrator can move either one to a folder on **another local disk**
+(a second internal disk, a larger SSD, or a SAN / iSCSI disk that the server sees as a local disk):
+
+1. On the project page, under **Data storage**, select **Change...** next to *Historical data* or *Alarm history*.
+2. Choose **A folder on another local or SAN disk** and enter a folder, for example `D:\MachineViewData`, or click
+   one of the listed disks. The data goes into `{folder}\{Project}\Historical` or `{folder}\{Project}\Alarms`.
+3. Select **Move** and confirm.
+
+The data is **moved, not copied**. MachineView copies the files while logging goes on, then pauses logging for a few
+seconds, copies the last changes, switches to the new folder and deletes the old files. Samples and alarm events of
+those seconds are kept and written afterwards, so nothing is lost. To bring the data back, select **Change...** →
+**Project folder** → **Move**: it is moved back the same way.
+
+| What | Moved | Stays in the project folder |
+|---|---|---|
+| Historical data | `History_yyyy-MM.db` (one per month) | `Historical\HistoryConfig.db` (which tags are logged) |
+| Alarm history | `AlarmHistory.db` | `Alarms\Alarms.db` (the alarm definitions) |
+
+The choice is kept in `DataLocation.json` in the project folder.
+
+!!! warning
+    **Network drives are not allowed** (mapped drives, `\\server\share`, NFS / SMB mounts), nor removable disks.
+    MachineView's databases use SQLite with WAL journaling, which does not work safely over a network: the files could
+    be damaged. The MachineView services' account must be able to write to the folder.
+
+- **Backups and Git**: data on another disk is outside the project folder, so it is not in project backups or Git.
+  Include that disk in your normal server backups. A restore that replaces the project keeps its storage choice and
+  the data on the other disk; to restore a project under a new name, its data comes back in the project folder.
+- **Redundancy**: each server keeps its own storage choice and its own history (they are never replicated).
+- **The disk is missing**: logging cannot write; the historical service keeps up to 100,000 samples in memory and
+  writes them once the disk is back, and the error is in the service log.
+- **Deleting the project** deletes its data on the other disk too.
+
 ## Backup and restore
 
 A backup is one `.zip` file of the whole project folder: Project.json, diagrams, reports, images, drivers, tags,
-alarms and their history, logged-tag settings and historical data, recipes, expressions, e-mail alerts, MQTT and OPC
+alarms and their history, logged-tag settings and historical data (when they are in the project folder, see
+[Data storage](#data-storage)), recipes, expressions, e-mail alerts, MQTT and OPC
 UA settings, and empty folders. The zip also holds a `MachineViewBackup.json` that describes the backup. Databases
 are copied with SQLite's online backup, so a backup is consistent even while the services are writing.
 
@@ -124,7 +162,8 @@ under another name, or stop those services for a moment.
 ## Deleting a project
 
 Right-click the project → **Delete Project...**, or **Delete project** on the project page. You are asked to confirm.
-The project folder and everything in it, including historical data and alarm history, is deleted. Backups in
+The project folder and everything in it, including historical data and alarm history (also when they are stored on
+another disk), is deleted. Backups in
 `C:\MachineView\Backups` are kept.
 
 !!! danger

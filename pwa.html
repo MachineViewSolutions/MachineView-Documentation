@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runtime app (PWA) | MachineView Help</title>
+<link rel="icon" href="images/machineview-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="help.css"><script defer src="search-index.js"></script><script defer src="help.js"></script></head>
+<body>
+<header class="top"><button class="menu-toggle" aria-label="Topics" aria-expanded="false">&#9776;</button>
+<a class="brand" href="index.html"><img src="images/machineview-logo.svg" alt="" width="34" height="34"><span class="brand-name">MachineView</span><span class="brand-sub">Documentation</span></a>
+<span class="spacer"></span><a class="app-link" href="/design">Designer</a><a class="app-link" href="/run">Run</a></header>
+<div class="layout">
+<aside class="side"><label for="search">Search the documentation</label>
+<input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html" aria-current="page">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Operation</div>
+<article><h1 id="runtime-app-pwa">Runtime app (PWA)</h1>
+<p>The browser runtime can be installed on a PC, tablet or phone as an app (a <em>progressive web app</em>, PWA). The app is
+the same runtime as <code>/run</code>, in its own window:</p>
+<ul>
+<li>No address bar or browser tabs: the screens use the whole window, and operators cannot wander off to other sites.</li>
+<li>Its own icon on the desktop, in the Start menu or taskbar, or on the home screen.</li>
+<li>A quick start: the browser keeps the runtime's program files, so they are not downloaded again on every start.</li>
+<li>Opens the startup project, signs in and out without reloading (<strong>Login</strong> / <strong>Logout</strong>), and updates the screens when a
+  diagram, tag, image, recipe or alarm is changed on the server, like the browser runtime.</li>
+</ul>
+<p><strong>Design</strong>, sign-in and Help open inside the same app window as well (for users allowed to design).</p>
+<p>It still needs the server for every value. If the server cannot be reached when the app opens (or a page is loaded),
+the app shows its own <strong>Cannot reach the MachineView server</strong> page instead of the browser's error, with the server's
+address. It tries again by itself (every 5 to 30 seconds, or at once with <strong>Try now</strong>) and opens the page as soon as
+the server answers - useful for panel PCs that start before the server. While a runtime screen is open, a lost
+connection shows <strong>Server not connected</strong> on the screen and reconnects by itself.</p>
+<h2 id="browsers">Browsers</h2>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Chrome</strong>, <strong>Microsoft Edge</strong> (Windows, macOS, Linux, ChromeOS, Android)</td>
+<td><strong>Preferred.</strong> <strong>Install</strong> next to the user, or the browser's own install icon in the address bar</td>
+</tr>
+<tr>
+<td><strong>Safari</strong> on iPhone and iPad</td>
+<td><strong>Share → Add to Home Screen</strong> (the runtime's <strong>Install</strong> button shows these steps)</td>
+</tr>
+<tr>
+<td><strong>Mozilla Firefox</strong> (desktop)</td>
+<td>Firefox does not install web apps by itself. Install the add-on <a href="https://addons.mozilla.org/en-US/firefox/addon/pwas-for-firefox/">PWAs for Firefox</a> and the small native program it asks for, then install MachineView from the add-on's toolbar button</td>
+</tr>
+<tr>
+<td>Other browsers</td>
+<td>Use the runtime in the browser, or install Chrome or Edge</td>
+</tr>
+</tbody>
+</table>
+<p>Google Chrome and Microsoft Edge are the preferred browsers for the runtime app: they install it directly, keep it up
+to date, and are the browsers MachineView is tested with. <em>PWAs for Firefox</em> is a third-party add-on, not part of
+MachineView; on Linux it does not work with the Flatpak version of Firefox.</p>
+<h2 id="the-certificate-comes-first">The certificate comes first</h2>
+<p>Browsers install apps only from a server whose <strong>HTTPS certificate they trust</strong>. Clicking through the certificate
+warning ("Advanced → Proceed") is not enough: the browser then refuses the app's background worker, and offers no
+install. So before installing, the device must trust the server's certificate. Which steps that takes depends on
+where the certificate comes from (<strong>Tools → Certificates → HTTPS Server</strong>, see
+<a href="certificates.html#https-server-certificate">Certificates</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Server certificate</th>
+<th>What the device needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <strong>public</strong> certificate (for example Let's Encrypt, renewed into a file by an ACME client)</td>
+<td>Nothing. Open the server by its name, for example <code>https://mv.plant.example.com</code>.</td>
+</tr>
+<tr>
+<td>A certificate from your <strong>company's certificate authority</strong></td>
+<td>Nothing on PCs that already trust it (domain-joined PCs, through Group Policy). Other devices: your IT department's root certificate.</td>
+</tr>
+<tr>
+<td>The <strong>MachineView certificate authority</strong></td>
+<td>Trust MachineView's root certificate <strong>once</strong>, from the trust page. Every renewal of the server's certificate is then trusted too.</td>
+</tr>
+<tr>
+<td>The installer's <strong>self-signed</strong> certificate</td>
+<td>Trust that certificate from the trust page. Better: switch to the MachineView certificate authority, which is renewed by itself and covers every name and address of the server.</td>
+</tr>
+</tbody>
+</table>
+<p>When the device does not trust the certificate, the runtime shows <strong>Trust this server</strong> instead of <strong>Install</strong>. It opens
+the trust page, <code>https://&lt;server&gt;/trust</code>: the certificate to trust, its SHA-256 fingerprint, and the steps for Windows,
+macOS, iPhone and iPad, Android, Linux / ChromeOS and Firefox. Compare the fingerprint with the one in <strong>Tools →
+Certificates → HTTPS Server</strong> (or ask your administrator) before trusting it. On the way to the trust page the browser
+shows its certificate warning once.</p>
+<div class="admonition warning">
+<p class="admonition-title">Browsers that clear site data on close</p>
+<p>The app keeps a small background script in the browser (it shows the <em>Cannot reach the MachineView server</em> page
+and starts the app quickly). Edge or Chrome set to <strong>clear cookies and site data when the browser closes</strong> - a
+setting, or a company policy - delete it every time the app is closed: the app then shows the browser's own
+<em>can't reach this page</em> error instead, and may sign users out. Add an exception for the MachineView server:</p>
+<ul>
+<li><strong>Edge</strong>: <code>edge://settings/content/cookies</code> → <strong>Allow</strong> → <strong>Add</strong> <code>[*.]scada01</code> (the server's name or IP address,
+  for example <code>[*.]localhost</code> on the server itself). Check <code>edge://settings/clearBrowsingDataOnClose</code> too.</li>
+<li><strong>Chrome</strong>: <code>chrome://settings/cookies</code> → <strong>Sites that can always use cookies</strong> → <strong>Add</strong>, with
+  <strong>Including third-party cookies on this site</strong> off.</li>
+<li><strong>Company PCs</strong>: ask IT to add the server to the <code>CookiesAllowedForUrls</code> policy (Edge and Chrome), so
+  <code>ClearBrowsingDataOnExit</code> / <code>DefaultCookiesSetting</code> do not apply to it.</li>
+</ul>
+<p>To check: with the server stopped, open <code>edge://serviceworker-internals</code> (or <code>chrome://serviceworker-internals</code>)
+after closing and reopening the browser; the MachineView server's address must still be listed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The certificate must also cover the address the device uses. The MachineView certificate authority covers every
+name and IPv4 address of the server, plus the names added in <strong>More names / IPs</strong>. A public certificate covers
+only its domain name, so devices must use that name, not the IP address.</p>
+</div>
+<p>On the server PC itself, a runtime opened as <code>https://localhost</code> while developing usually needs nothing: Visual
+Studio's development certificate is already trusted there.</p>
+<h2 id="installing">Installing</h2>
+<ol>
+<li>Open the runtime in Chrome or Edge: <code>https://&lt;server&gt;/run</code>.</li>
+<li>If <strong>Trust this server</strong> is shown, follow the trust page, then reload the runtime.</li>
+<li>Select <strong>Install</strong> (next to the user) and confirm the browser's prompt.</li>
+</ol>
+<p>The app appears as <strong>MachineView - <server name></strong> (for example <em>MachineView - SCADA01</em>; <strong>MachineView</strong> under home-screen icons) with the MachineView icon. Windows: in the Start menu and, if chosen, on the desktop
+and taskbar. Android: on the home screen and in the app drawer. To start it with Windows, Edge offers <em>Start
+automatically on device login</em> in the app's settings (<code>edge://apps</code>).</p>
+<p>For many PCs, push the root certificate with Group Policy, and install the app with the browser's policies
+(Chrome / Edge <code>WebAppInstallForceList</code>) so operators do not have to.</p>
+<h2 id="updates-and-removal">Updates and removal</h2>
+<ul>
+<li><strong>Updates</strong>: when the server is upgraded, the app loads the new version by itself the next time it starts (or reloads
+  once if it is open). There is nothing to install on the devices.</li>
+<li><strong>Several servers</strong>: each server is a separate app; install the runtime from each.</li>
+<li><strong>Remove</strong>: in the app's window menu (⋮) select <strong>Uninstall MachineView</strong>, or remove it like any app (Windows
+  Settings → Apps; Android: long-press the icon). Chrome: <code>chrome://apps</code>, Edge: <code>edge://apps</code>.</li>
+</ul>
+<h2 id="no-install-button">No Install button?</h2>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trust this server</strong> is shown</td>
+<td>The device does not trust the certificate: follow the trust page</td>
+</tr>
+<tr>
+<td>The page opened with <code>http://</code></td>
+<td>Use <code>https://</code></td>
+</tr>
+<tr>
+<td>Already installed</td>
+<td>Open it from its icon; the browser's menu shows <strong>Open in MachineView</strong></td>
+</tr>
+<tr>
+<td>Firefox without the add-on, or another browser</td>
+<td>Use Chrome or Edge (or the Firefox add-on above)</td>
+</tr>
+<tr>
+<td>iPhone / iPad</td>
+<td>Use Safari's <strong>Share → Add to Home Screen</strong></td>
+</tr>
+<tr>
+<td>The browser recently declined the prompt</td>
+<td>Use the install icon in the address bar, or the browser menu → <strong>Install MachineView</strong></td>
+</tr>
+<tr>
+<td>The server runs the server runtime (<code>/run-server</code>)</td>
+<td>Only the browser runtime (<code>/run</code>, the default) can be installed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-app-shows-the-browsers-error-instead-of-its-own-page">The app shows the browser's error instead of its own page</h2>
+<p>When the server cannot be reached, the app should show <strong>Cannot reach the MachineView server</strong>. If it shows the
+browser's <em>can't reach this page</em> (<code>ERR_CONNECTION_REFUSED</code>) instead, the browser lost the app's background script:</p>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The browser clears cookies and site data when it closes (setting or company policy)</td>
+<td>Add the exception described under <a href="#the-certificate-comes-first">The certificate comes first</a></td>
+</tr>
+<tr>
+<td>The app was installed from the browser Visual Studio opens for debugging</td>
+<td>That browser has its own temporary profile. Install the app from a normal browser window, or turn off <em>Enable JavaScript debugging for ASP.NET</em> in Visual Studio</td>
+</tr>
+<tr>
+<td>The app was not opened since the server was upgraded</td>
+<td>Open it once while the server runs</td>
+</tr>
+</tbody>
+</table></article>
+<nav class="pager"><a class="prev" href="runtime.html"><span>Previous</span>Runtime operation</a><a class="next" href="security.html"><span>Next</span>Users and security</a></nav>
+<footer><span>MachineView Help</span><a href="pwa.md">Markdown source</a></footer></main>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#browsers">Browsers</a><a href="#the-certificate-comes-first">The certificate comes first</a><a href="#installing">Installing</a><a href="#updates-and-removal">Updates and removal</a><a href="#no-install-button">No Install button?</a><a href="#the-app-shows-the-browsers-error-instead-of-its-own-page">The app shows the browser&#x27;s error instead of its own page</a></nav>
+</div></body></html>

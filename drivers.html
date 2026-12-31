@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html" aria-current="page">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html" aria-current="page">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Data</div>
 <article><h1 id="communication-drivers">Communication drivers</h1>
 <p>A <em>driver</em> is a connection from MachineView to one PLC or device. Each device tag names the driver it is read through.
@@ -60,7 +60,7 @@ PLC.</p>
 <tr>
 <td>Siemens S7 Plus (S7-1200 / 1500)</td>
 <td>Siemens</td>
-<td>Symbolic, picked with Browse</td>
+<td>Symbolic, picked with Browse (<code>8A0E0005.A.3&#124;Tank_DB.Level</code>), or typed: <code>"Tank_DB".Level</code>, <code>"Motor_On"</code></td>
 <td>Yes</td>
 </tr>
 <tr>
@@ -318,6 +318,59 @@ saved in Certificates → Rejected, where <strong>Trust</strong> accepts it.</p>
   time.</li>
 </ul>
 <p>See <a href="tags.html#browsing-and-structures">Data tags</a>.</p>
+<h2 id="siemens-s7-plus-symbolic-addresses-after-program-changes">Siemens S7 Plus: symbolic addresses after program changes</h2>
+<p>S7-1200 and S7-1500 controllers address a variable by an internal <em>access path</em> (the block and member numbers, for
+example <code>8A0E0005.A.3</code>), not by its name. When the PLC program changes and is downloaded - members inserted, deleted
+or retyped in an <strong>optimized data block</strong>, a data block renumbered - an access path can point at another variable or
+at nothing. So MachineView keeps the <strong>symbol</strong> in the tag address and checks it against the PLC program:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8A0E0005.A.3&#124;Tank_DB.Level</code></td>
+<td>Written by <strong>Browse</strong>: the access path and the symbol. The driver follows the symbol.</td>
+</tr>
+<tr>
+<td><code>"Tank_DB".Level</code>, <code>"Motor_On"</code></td>
+<td>Typed by hand, as in TIA Portal: the driver finds the access path. Write names in quotes when they could look like numbers (<code>"Feed"</code>).</td>
+</tr>
+<tr>
+<td><code>8A0E0005.A.3</code></td>
+<td>The access path only (tags made before this version): used as it is, not revalidated. Use <strong>Update Tag Addresses</strong> (below).</td>
+</tr>
+</tbody>
+</table>
+<p>The driver reads the PLC program's symbols (names, access paths, types) when it connects - a download in STOP drops
+the connection - and checks them again:</p>
+<ul>
+<li>every <strong>SymbolRevalidationSeconds</strong> (advanced setting of the driver, default 300; 0 = only when connecting and when
+  reads fail), for downloads in RUN;</li>
+<li>soon after reads start failing.</li>
+</ul>
+<p>What happens after a program change:</p>
+<ul>
+<li><strong>A symbol moved</strong> (new access path): the tag follows it at once and keeps reading the right variable.</li>
+<li><strong>A symbol is gone</strong> (deleted or renamed): the tag gets bad quality - it is never read from whatever now has its old
+  access path.</li>
+<li><strong>A symbol changed its kind of type</strong> (for example Bool → Int, or a number → String): the tag gets bad quality
+  until its data type is corrected.</li>
+<li>Each change is written once to the HubService log (<strong>Diagnostics → Service Logs</strong>), for example <em>symbol Tank_DB.Level
+  moved in the PLC program (access path 8A0E0005.A.3 → 8A0E0005.C.3)</em>.</li>
+</ul>
+<p><strong>Test Connection</strong> shows how many symbols the PLC program has. In the driver's dialog, <strong>Update Tag Addresses</strong>
+reads the PLC program and stores the results in the tags: it adds the symbol to access-path-only addresses (older
+tags) and the current access path to symbols that moved. You are shown how many addresses change before anything is
+saved.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Arrays are read as a whole value and are not revalidated element by element. Keep <strong>optimized block access</strong> on;
+absolute addresses (<code>DB1.DBW0</code>) belong to the classic Siemens S7 driver and are not protected by this.</p>
+</div>
 <h2 id="how-tags-are-read">How tags are read</h2>
 <ul>
 <li>The hub reads only the tags that something needs right now: open screens, alarms, logging, expressions, e-mail
@@ -389,5 +442,5 @@ protect important controls with <a href="security.html#control-security">node se
 <p>See also <a href="troubleshooting.html">Troubleshooting</a>.</p></article>
 <nav class="pager"><a class="prev" href="git.html"><span>Previous</span>Git and GitHub</a><a class="next" href="tags.html"><span>Next</span>Data tags</a></nav>
 <footer><span>MachineView Help</span><a href="drivers.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#supported-protocols">Supported protocols</a><a href="#adding-a-driver">Adding a driver</a><a href="#browsing-plc-tags">Browsing PLC tags</a><a href="#how-tags-are-read">How tags are read</a><a href="#writing">Writing</a><a href="#commissioning-a-driver">Commissioning a driver</a><a href="#troubleshooting">Troubleshooting</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#supported-protocols">Supported protocols</a><a href="#adding-a-driver">Adding a driver</a><a href="#browsing-plc-tags">Browsing PLC tags</a><a href="#siemens-s7-plus-symbolic-addresses-after-program-changes">Siemens S7 Plus: symbolic addresses after program changes</a><a href="#how-tags-are-read">How tags are read</a><a href="#writing">Writing</a><a href="#commissioning-a-driver">Commissioning a driver</a><a href="#troubleshooting">Troubleshooting</a></nav>
 </div></body></html>

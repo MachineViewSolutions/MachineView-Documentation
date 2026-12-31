@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html" aria-current="page">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html" aria-current="page">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
 <article><h1 id="files-and-folders-reference">Files and folders reference</h1>
 <p>Everything MachineView stores is in the data folder, by default <code>C:\MachineView</code>. This reference helps with
@@ -31,6 +31,10 @@ MachineView programs before you copy or replace database files by hand.</p>
 ├─ Keys\                      encryption keys for stored passwords (this computer only)
 ├─ Logs\                      MachineView-, HubService-, AlarmService-, HistoricalService-yyyyMMdd.log (30 days)
 ├─ Backups\                   project backups: {Project}_{date_time}.zip, {Project}_auto_{date_time}.zip
+├─ Certificates\              certificate store (see Certificates)
+│  ├─ own\ trusted\ issuers\ rejected\   MachineView's certificates (.pfx, with keys) and others' (.der)
+│  ├─ Server.json             the HTTPS server certificate choice
+│  └─ authority\              MachineView certificate authority: root.pfx (root key - keep private), server.pfx
 ├─ Documentation\             this help (index.html ...)
 ├─ Licensing\                 MachineView_EULA.html (Help → License Agreement)
 ├─ Git.json                   the server's GitHub account (token encrypted)
@@ -51,14 +55,16 @@ MachineView programs before you copy or replace database files by hand.</p>
 │  └─ Output\                 saved report PDFs
 ├─ Images\                    image files
 ├─ Drivers\{Name}.json        one file per driver
+├─ DataLocation.json          only when data is stored on another disk: its folders (see Projects → Data storage)
 ├─ Tags\Tags.db               tags - SQLite
 ├─ Alarms\
-│  ├─ Alarms.db               alarm definitions, conditions and alarm history - SQLite
+│  ├─ Alarms.db               alarm definitions and conditions - SQLite
+│  ├─ AlarmHistory.db         alarm history (events) - SQLite; can be on another disk (Data storage)
 │  ├─ Sounds.json             alarm sound settings
 │  └─ Sounds\                 uploaded WAV files
 ├─ Historical\
 │  ├─ HistoryConfig.db        logged tags and their settings - SQLite
-│  └─ History_yyyy-MM.db      logged values, one file per month - SQLite
+│  └─ History_yyyy-MM.db      logged values, one file per month - SQLite; can be on another disk (Data storage)
 ├─ Recipes\{Name}.json        one file per recipe
 ├─ Expressions\{Name}.json    one file per expression
 ├─ EmailAlerts\
@@ -85,6 +91,8 @@ the alarm history) to read them, not an SQLite tool.</p>
   them off the server regularly.</li>
 <li><strong>Users</strong>: <code>Users.json</code> (it is also replicated to a redundant secondary).</li>
 <li><strong>Settings</strong>: the <code>appsettings.json</code> files of the programs, if you changed them.</li>
+<li><strong>Certificates</strong>: the <code>Certificates\</code> folder, above all <code>authority\root.pfx</code> when the MachineView certificate authority
+  is used: with a new root every device must trust the server again.</li>
 </ul>
 <p><code>Keys\</code> belongs to the computer. Passwords encrypted with it (SMTP) must be entered again on another computer.</p>
 <h2 id="the-program-folders">The program folders</h2>

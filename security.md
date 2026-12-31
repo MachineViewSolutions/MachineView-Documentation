@@ -92,7 +92,8 @@ replications and redundancy changes. View it in **Diagnostics → Event Log**. S
 
 ## Network security
 
-- Serve MachineView over **HTTPS** with a certificate your browsers trust.
+- Serve MachineView over **HTTPS** with a certificate your browsers trust: from IT, Let's Encrypt, or the MachineView
+  certificate authority (see [Certificates](certificates.html#https-server-certificate)).
 - Keep the server on the control network, and allow access from other networks only through your firewall.
 - Protect the **MQTT broker** and **OPC UA server** with users, and allow network access only where needed.
 - Keep `C:\MachineView` readable only by administrators and the account the services run under. It holds the user

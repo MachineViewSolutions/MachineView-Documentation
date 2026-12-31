@@ -55,8 +55,9 @@ MachineView keeps the historian small without any maintenance:
   space after compression. Reading is the same before and after compression.
 - **Retention.** Once an hour, each tag's data older than its **Keep data for** limit is deleted, and month files that
   are left empty are removed.
-- **Files.** Each month is a separate file, `Historical\History_yyyy-MM.db`, in the project folder. A finished month's
-  file shrinks when it is fully compressed.
+- **Files.** Each month is a separate file, `Historical\History_yyyy-MM.db`, in the project folder - or in a folder on
+  another local disk chosen on the project page ([Data storage](projects.html#data-storage)). A finished month's file
+  shrinks when it is fully compressed.
 
 The compression age can be changed with `Historical:KeepUncompressedHours` in the HistoricalService's settings (see
 [System architecture](architecture.html#settings-appsettingsjson)).

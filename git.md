@@ -14,7 +14,8 @@ restoring work offline.
   drivers, tags, alarm definitions, logged-tag settings, recipes, expressions, e-mail alerts, alarm sounds, MQTT broker
   and OPC UA server settings, the changelog and the folder layout.
 - **What stays out.**
-    - The logged values (`Historical\History_*.db`) and the alarm history (the alarm events).
+    - The logged values (`Historical\History_*.db`), the alarm history (`AlarmHistory.db`) and this server's storage
+      choice (`DataLocation.json`).
     - SQLite side files (`-wal`, `-shm`).
     - The OPC UA server's certificate. It holds the server's private key, which must never be published.
 - **Empty folders.** Git stores files, not folders, so an empty section folder (Images, Recipes ... with nothing in

@@ -45,8 +45,10 @@ MachineView has two modes:
 | Recipes | Named sets of setpoints. Operators select, edit, upload and download them on the screens. | [Recipes](recipes.html) |
 | Expressions | Formulas over tags that write their result to a tag. They have 60+ functions, IF and CASE. | [Expressions](expressions.html) |
 | E-mail alerts | Messages on tag conditions, alarms, dates or times of day, sent through your SMTP server. | [Email alerts](email-alerts.html) |
-| MQTT broker | A built-in MQTT 3.1.1 / 5.0 broker per project. Devices publish straight to MachineView. | [MQTT broker](mqtt.html) |
-| OPC UA server | A built-in OPC UA server per project. It exposes the project's tags to other systems. | [OPC UA server](opcua.html) |
+| MQTT broker | A built-in MQTT 3.1.1 / 5.0 broker per project, with optional TLS and client certificates. Devices publish straight to MachineView. | [MQTT broker](mqtt.html) |
+| OPC UA server | A built-in OPC UA server per project, with security policies, trusted client certificates and certificate users. It exposes the project's tags to other systems. | [OPC UA server](opcua.html) |
+| Certificates | One certificate store for TLS and OPC UA, and the web server's HTTPS certificate: from IT, Let's Encrypt, or MachineView's own certificate authority. | [Certificates](certificates.html) |
+| Runtime app | The runtime installed as an app (PWA) on PCs, tablets and phones, with its own window and icon. | [Runtime app (PWA)](pwa.html) |
 | Redundancy | A primary and a secondary server with automatic failover and replication. | [Redundancy](redundancy.html) |
 | Backups | Daily automatic and manual project backups, and restore. | [Projects](projects.html#backup-and-restore) |
 | Diagnostic Assistant | An offline assistant that answers from the help, the project, live status and the logs. | [Diagnostic Assistant](ai-assistant.html) |

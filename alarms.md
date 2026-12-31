@@ -164,6 +164,11 @@ recorded.
 
 Events older than 30 days are compressed automatically to save space. This is invisible when you read the history.
 
+The history is stored in `Alarms\AlarmHistory.db` in the project folder, apart from the alarm definitions
+(`Alarms.db`), or on another local disk chosen on the project page ([Data storage](projects.html#data-storage)).
+Projects from before this version have their history moved from `Alarms.db` into `AlarmHistory.db` automatically the
+first time.
+
 ## Import and export
 
 **Tools → Alarm Import / Export...** exchanges alarms with Excel: one row per condition, rows with the same Name form

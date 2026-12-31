@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Maintenance</div>
 <article><h1 id="troubleshooting">Troubleshooting</h1>
 <p>Start with <strong>System → Diagnostics</strong>. <strong>Runtime</strong> shows driver health, <strong>Service Logs</strong> shows errors from every
@@ -31,6 +31,14 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 <tr>
 <td><em>The server cannot be reached</em> with a Reload link</td>
 <td>MachineView.Server is not running, or the network is down. Check the server, then select Reload.</td>
+</tr>
+<tr>
+<td>The installed app shows <em>Cannot reach the MachineView server</em></td>
+<td>Same causes. The app opens by itself when the server answers; <strong>Try now</strong> checks at once.</td>
+</tr>
+<tr>
+<td>The installed app shows the browser's <em>can't reach this page</em> instead</td>
+<td>The browser clears site data on close, which deletes the app's background script: add a cookie exception for the server (see <a href="pwa.html#the-app-shows-the-browsers-error-instead-of-its-own-page">Runtime app (PWA)</a>).</td>
 </tr>
 <tr>
 <td>Every page goes to <strong>setup</strong></td>
@@ -55,6 +63,22 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 <tr>
 <td>Help → License Agreement shows <em>not installed</em></td>
 <td>Copy <code>MachineView_EULA.html</code> into <code>C:\MachineView\Licensing</code>.</td>
+</tr>
+<tr>
+<td>The browser warns about the certificate (<em>Your connection is not private</em>)</td>
+<td>The device does not trust the server's HTTPS certificate. Open <code>/trust</code> on the device and follow the steps, or use a certificate it trusts (see <a href="certificates.html#https-server-certificate">Certificates</a>).</td>
+</tr>
+<tr>
+<td>The warning stays after trusting the certificate</td>
+<td>The address is not in the certificate (for example an IP address with a public certificate): use a covered name, or add the name in <strong>More names / IPs</strong> (MachineView certificate authority). Restart the browser after installing a certificate on Windows.</td>
+</tr>
+<tr>
+<td>The runtime shows <strong>Trust this server</strong> instead of <strong>Install</strong></td>
+<td>Browsers install the app only from a trusted server: see <a href="pwa.html#the-certificate-comes-first">Runtime app (PWA)</a>.</td>
+</tr>
+<tr>
+<td>No <strong>Install</strong> button</td>
+<td>See <a href="pwa.html#no-install-button">Runtime app (PWA)</a>. Firefox needs the <em>PWAs for Firefox</em> add-on.</td>
 </tr>
 </tbody>
 </table>
@@ -94,6 +118,10 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 <tr>
 <td>An MQTT tag has no value</td>
 <td>The broker is running; the device publishes to that exact topic (see the Topics tab); the <code>#field</code> path is right</td>
+</tr>
+<tr>
+<td>An S7 Plus tag lost its value after a PLC download</td>
+<td>The HubService log says why: the symbol is gone (renamed or deleted) or its type changed. Correct the tag's address or data type; moved symbols are followed automatically. See <a href="drivers.html#siemens-s7-plus-symbolic-addresses-after-program-changes">Drivers</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -169,6 +197,14 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 <td>Spans over 15 minutes use logged history. Log the tag.</td>
 </tr>
 <tr>
+<td>No new data, and the service log says the history could not be written</td>
+<td>The project stores its data on another disk (<a href="projects.html#data-storage">Data storage</a>) that is missing or full, or the services' account cannot write there. Fix the disk; samples kept in memory (up to 100,000) are written when it is back.</td>
+</tr>
+<tr>
+<td><strong>Move</strong> in Data storage says a program still has the data open</td>
+<td>Nothing was changed. Try again in a minute; if it keeps happening, restart the MachineView services and try again.</td>
+</tr>
+<tr>
 <td>Reports show <em>sample</em> or empty charts</td>
 <td>The report's tags are not logged, or <em>Hours back</em> covers a time without data.</td>
 </tr>
@@ -198,6 +234,33 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 <tr>
 <td>A scheduled report did not run</td>
 <td>The hub was running at that time; the schedule's date is not in the past</td>
+</tr>
+</tbody>
+</table>
+<h2 id="certificates-and-secure-connections">Certificates and secure connections</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An MQTT driver says <em>The broker may require a client certificate</em></td>
+<td>Choose a <strong>Client Certificate</strong> in the driver, and trust it on the broker</td>
+</tr>
+<tr>
+<td>An OPC UA driver says <em>BadCertificateUntrusted</em></td>
+<td>The server refused MachineView's client certificate: trust it on that server (export it from Tools → Certificates → Own)</td>
+</tr>
+<tr>
+<td>A device's certificate was refused by MachineView</td>
+<td>It is in <strong>Tools → Certificates → Rejected</strong>: check it and select <strong>Trust</strong></td>
+</tr>
+<tr>
+<td><strong>HTTPS Server</strong> shows an error</td>
+<td>The certificate file or password, the key, the end date. The previous certificate stays in use until it is fixed.</td>
 </tr>
 </tbody>
 </table>
@@ -279,5 +342,5 @@ program, and <strong>Event Log</strong> shows who changed what. The status bar s
 doing, what happened and when, and include the version from <strong>Help → About MachineView</strong>.</p></article>
 <nav class="pager"><a class="prev" href="files.html"><span>Previous</span>Files and folders reference</a></nav>
 <footer><span>MachineView Help</span><a href="troubleshooting.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-browser">The browser</a><a href="#values">Values</a><a href="#writes">Writes</a><a href="#alarms">Alarms</a><a href="#historical-and-trends">Historical and trends</a><a href="#e-mail-and-reports">E-mail and reports</a><a href="#designer">Designer</a><a href="#git-and-github">Git and GitHub</a><a href="#services">Services</a><a href="#getting-help">Getting help</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#the-browser">The browser</a><a href="#values">Values</a><a href="#writes">Writes</a><a href="#alarms">Alarms</a><a href="#historical-and-trends">Historical and trends</a><a href="#e-mail-and-reports">E-mail and reports</a><a href="#certificates-and-secure-connections">Certificates and secure connections</a><a href="#designer">Designer</a><a href="#git-and-github">Git and GitHub</a><a href="#services">Services</a><a href="#getting-help">Getting help</a></nav>
 </div></body></html>

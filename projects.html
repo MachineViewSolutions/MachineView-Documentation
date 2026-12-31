@@ -10,7 +10,7 @@
 <div class="layout">
 <aside class="side"><label for="search">Search the documentation</label>
 <input id="search" type="search" placeholder="Search all topics" autocomplete="off"><div id="results" aria-live="polite"></div>
-<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html" aria-current="page">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
+<nav class="topics" aria-label="Topics"><div class="nav-group"><div class="nav-title">Introduction</div><a href="index.html">Welcome to MachineView</a><a href="getting-started.html">Getting started</a><a href="architecture.html">System architecture and installation</a><a href="installation.html">Installing, upgrading and removing</a></div><div class="nav-group"><div class="nav-title">Designer</div><a href="workspace.html">Designer workspace</a><a href="solution-explorer.html">Solution Explorer</a><a href="projects.html" aria-current="page">Projects, backups and restore</a><a href="redundancy.html">Redundancy</a><a href="git.html">Git and GitHub</a></div><div class="nav-group"><div class="nav-title">Data</div><a href="drivers.html">Communication drivers</a><a href="tags.html">Data tags</a><a href="expressions.html">Expressions</a></div><div class="nav-group"><div class="nav-title">Screens</div><a href="diagrams.html">Diagram design</a><a href="animation.html">Tag bindings and animation</a><a href="objects.html">Display objects reference</a><a href="images.html">Images</a></div><div class="nav-group"><div class="nav-title">Process functions</div><a href="alarms.html">Alarms</a><a href="historical.html">Historical data and trends</a><a href="reports.html">Reports</a><a href="recipes.html">Recipes</a><a href="email-alerts.html">Email alerts</a></div><div class="nav-group"><div class="nav-title">Connectivity</div><a href="mqtt.html">MQTT broker</a><a href="opcua.html">OPC UA server</a><a href="certificates.html">Certificates</a></div><div class="nav-group"><div class="nav-title">Operation</div><a href="runtime.html">Runtime operation</a><a href="pwa.html">Runtime app (PWA)</a><a href="security.html">Users and security</a><a href="ai-assistant.html">AI Assistant</a></div><div class="nav-group"><div class="nav-title">Maintenance</div><a href="import-export.html">Import and export</a><a href="maintenance.html">Diagnostics and maintenance</a><a href="files.html">Files and folders reference</a><a href="troubleshooting.html">Troubleshooting</a></div></nav></aside>
 <main><div class="crumbs"><a href="index.html">Documentation</a> &rsaquo; Designer</div>
 <article><h1 id="projects-backups-and-restore">Projects, backups and restore</h1>
 <p>A <em>project</em> holds one complete HMI application: its screens, reports, images, drivers, tags, alarms, logging,
@@ -89,6 +89,10 @@ it read-only.</p>
 <td>Daily backup settings, <strong>Back Up Now...</strong>, and the latest three backups.</td>
 </tr>
 <tr>
+<td><strong>Data storage</strong></td>
+<td>Where the historical data and the alarm history are stored: the project folder, or another local disk (see below).</td>
+</tr>
+<tr>
 <td><strong>Redundancy</strong></td>
 <td>Primary / secondary settings and state, <strong>Compare with Secondary</strong>, <strong>Replicate to Secondary</strong>, <strong>Make Primary Active</strong>. See <a href="redundancy.html">Redundancy</a>.</td>
 </tr>
@@ -121,9 +125,61 @@ mode (for example a dark blue control-room color). Type <code>#rrggbb</code> or 
 project's color. Reports always stay white.</p>
 <p>While the project has a diagram color, Run mode does not show the <strong>Theme</strong> menu, because changing the theme would no
 longer change the screens.</p>
+<h2 id="data-storage">Data storage</h2>
+<p>The historical data (the logged values) and the alarm history are stored in the project folder by default. For more
+space, or to keep them on a separate disk, an administrator can move either one to a folder on <strong>another local disk</strong>
+(a second internal disk, a larger SSD, or a SAN / iSCSI disk that the server sees as a local disk):</p>
+<ol>
+<li>On the project page, under <strong>Data storage</strong>, select <strong>Change...</strong> next to <em>Historical data</em> or <em>Alarm history</em>.</li>
+<li>Choose <strong>A folder on another local or SAN disk</strong> and enter a folder, for example <code>D:\MachineViewData</code>, or click
+   one of the listed disks. The data goes into <code>{folder}\{Project}\Historical</code> or <code>{folder}\{Project}\Alarms</code>.</li>
+<li>Select <strong>Move</strong> and confirm.</li>
+</ol>
+<p>The data is <strong>moved, not copied</strong>. MachineView copies the files while logging goes on, then pauses logging for a few
+seconds, copies the last changes, switches to the new folder and deletes the old files. Samples and alarm events of
+those seconds are kept and written afterwards, so nothing is lost. To bring the data back, select <strong>Change...</strong> →
+<strong>Project folder</strong> → <strong>Move</strong>: it is moved back the same way.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Moved</th>
+<th>Stays in the project folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical data</td>
+<td><code>History_yyyy-MM.db</code> (one per month)</td>
+<td><code>Historical\HistoryConfig.db</code> (which tags are logged)</td>
+</tr>
+<tr>
+<td>Alarm history</td>
+<td><code>AlarmHistory.db</code></td>
+<td><code>Alarms\Alarms.db</code> (the alarm definitions)</td>
+</tr>
+</tbody>
+</table>
+<p>The choice is kept in <code>DataLocation.json</code> in the project folder.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Network drives are not allowed</strong> (mapped drives, <code>\\server\share</code>, NFS / SMB mounts), nor removable disks.
+MachineView's databases use SQLite with WAL journaling, which does not work safely over a network: the files could
+be damaged. The MachineView services' account must be able to write to the folder.</p>
+</div>
+<ul>
+<li><strong>Backups and Git</strong>: data on another disk is outside the project folder, so it is not in project backups or Git.
+  Include that disk in your normal server backups. A restore that replaces the project keeps its storage choice and
+  the data on the other disk; to restore a project under a new name, its data comes back in the project folder.</li>
+<li><strong>Redundancy</strong>: each server keeps its own storage choice and its own history (they are never replicated).</li>
+<li><strong>The disk is missing</strong>: logging cannot write; the historical service keeps up to 100,000 samples in memory and
+  writes them once the disk is back, and the error is in the service log.</li>
+<li><strong>Deleting the project</strong> deletes its data on the other disk too.</li>
+</ul>
 <h2 id="backup-and-restore">Backup and restore</h2>
 <p>A backup is one <code>.zip</code> file of the whole project folder: Project.json, diagrams, reports, images, drivers, tags,
-alarms and their history, logged-tag settings and historical data, recipes, expressions, e-mail alerts, MQTT and OPC
+alarms and their history, logged-tag settings and historical data (when they are in the project folder, see
+<a href="#data-storage">Data storage</a>), recipes, expressions, e-mail alerts, MQTT and OPC
 UA settings, and empty folders. The zip also holds a <code>MachineViewBackup.json</code> that describes the backup. Databases
 are copied with SQLite's online backup, so a backup is consistent even while the services are writing.</p>
 <p>Backups go to <code>C:\MachineView\Backups</code> unless you choose another folder.</p>
@@ -189,7 +245,8 @@ backup of the current project first if you might need it.</p>
 under another name, or stop those services for a moment.</p>
 <h2 id="deleting-a-project">Deleting a project</h2>
 <p>Right-click the project → <strong>Delete Project...</strong>, or <strong>Delete project</strong> on the project page. You are asked to confirm.
-The project folder and everything in it, including historical data and alarm history, is deleted. Backups in
+The project folder and everything in it, including historical data and alarm history (also when they are stored on
+another disk), is deleted. Backups in
 <code>C:\MachineView\Backups</code> are kept.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
@@ -218,5 +275,5 @@ tested. Use it as the project's engineering log.</p>
 another computer, enter the SMTP password again.</p></article>
 <nav class="pager"><a class="prev" href="solution-explorer.html"><span>Previous</span>Solution Explorer</a><a class="next" href="redundancy.html"><span>Next</span>Redundancy</a></nav>
 <footer><span>MachineView Help</span><a href="projects.md">Markdown source</a></footer></main>
-<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-a-project">Creating a project</a><a href="#the-project-page">The project page</a><a href="#the-startup-project">The startup project</a><a href="#main-diagram">Main diagram</a><a href="#diagram-color">Diagram color</a><a href="#backup-and-restore">Backup and restore</a><a href="#deleting-a-project">Deleting a project</a><a href="#changelog">Changelog</a><a href="#copying-a-project-to-another-server">Copying a project to another server</a></nav>
+<nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#creating-a-project">Creating a project</a><a href="#the-project-page">The project page</a><a href="#the-startup-project">The startup project</a><a href="#main-diagram">Main diagram</a><a href="#diagram-color">Diagram color</a><a href="#data-storage">Data storage</a><a href="#backup-and-restore">Backup and restore</a><a href="#deleting-a-project">Deleting a project</a><a href="#changelog">Changelog</a><a href="#copying-a-project-to-another-server">Copying a project to another server</a></nav>
 </div></body></html>

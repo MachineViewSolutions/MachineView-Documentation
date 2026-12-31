@@ -67,6 +67,12 @@ tags, and it also applies to MQTT tags.
     Scaling does not clamp. A raw value outside the raw range gives a value outside the engineering range. Use the
     PLC, or alarm limits, to deal with out-of-range values.
 
+## Choosing tags
+
+Wherever a tag is chosen - screen nodes, alarms, logged tags, expressions (result tag and **Insert tag**), recipe
+ingredients, e-mail alerts, report triggers and Find and Replace - the field opens the same **tag browser**: the Tags
+section's folders, with search. Double-click a tag (or select it and **OK**); **×** clears the choice.
+
 ## Browsing and structures
 
 For drivers that support it (Allen-Bradley Logix, Beckhoff TwinCAT ADS, Siemens S7 Plus), **Browse** next to

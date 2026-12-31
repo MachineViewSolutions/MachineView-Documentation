@@ -40,6 +40,8 @@ line when its output goes to a file), then the system, the package and what is i
 3. **Folders**: the program folder and the data folder.
 4. **Web server**: the HTTPS port (443, or 58303 when 443 is in use) and the certificate: a new **self-signed**
    one for this computer (add the other names users type, such as `scada.plant.local`), or your own `.pfx` file.
+   Later, the designer can replace it without reinstalling (**Tools → Certificates → HTTPS Server**: a certificate from
+   IT, Let's Encrypt, or the MachineView certificate authority - see [Certificates](certificates.html#https-server-certificate)).
 5. **Firewall**: whether other computers may connect.
 
 It shows a summary, checks the computer (rights, disk space, ports, the package's platform), then installs, starts

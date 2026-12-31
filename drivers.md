@@ -13,7 +13,7 @@ PLC.
 | Allen-Bradley CSP (port 2222) | Allen-Bradley | `N7:0` | |
 | Modbus TCP | Modbus | `40001` (holding register), `30001` (input register), `00001` (coil), `10001` (discrete input), `40010.3` (bit of a register) | |
 | Siemens S7 (S7-200 / 300 / 400 / 1200 / 1500) | Siemens | `DB1.DBW0`, `DB1.DBD4`, `DB1.DBX0.0`, `M10.0`, `I0.0`, `Q0.1` | |
-| Siemens S7 Plus (S7-1200 / 1500) | Siemens | Symbolic, picked with Browse | Yes |
+| Siemens S7 Plus (S7-1200 / 1500) | Siemens | Symbolic, picked with Browse (`8A0E0005.A.3\|Tank_DB.Level`), or typed: `"Tank_DB".Level`, `"Motor_On"` | Yes |
 | Mitsubishi MELSEC MC (Q / L series) | Mitsubishi | `D100`, `M10`, `D100.3` (bit of a word) | |
 | Mitsubishi MELSEC MC (iQ-R series) | Mitsubishi | `D100` | |
 | Mitsubishi (CIP) | Mitsubishi | Controller tag names | |
@@ -106,6 +106,45 @@ For **Allen-Bradley Logix (CIP)**, **Beckhoff TwinCAT ADS** and **Siemens S7 Plu
   time.
 
 See [Data tags](tags.html#browsing-and-structures).
+
+## Siemens S7 Plus: symbolic addresses after program changes
+
+S7-1200 and S7-1500 controllers address a variable by an internal *access path* (the block and member numbers, for
+example `8A0E0005.A.3`), not by its name. When the PLC program changes and is downloaded - members inserted, deleted
+or retyped in an **optimized data block**, a data block renumbered - an access path can point at another variable or
+at nothing. So MachineView keeps the **symbol** in the tag address and checks it against the PLC program:
+
+| Address | Meaning |
+|---|---|
+| `8A0E0005.A.3\|Tank_DB.Level` | Written by **Browse**: the access path and the symbol. The driver follows the symbol. |
+| `"Tank_DB".Level`, `"Motor_On"` | Typed by hand, as in TIA Portal: the driver finds the access path. Write names in quotes when they could look like numbers (`"Feed"`). |
+| `8A0E0005.A.3` | The access path only (tags made before this version): used as it is, not revalidated. Use **Update Tag Addresses** (below). |
+
+The driver reads the PLC program's symbols (names, access paths, types) when it connects - a download in STOP drops
+the connection - and checks them again:
+
+- every **SymbolRevalidationSeconds** (advanced setting of the driver, default 300; 0 = only when connecting and when
+  reads fail), for downloads in RUN;
+- soon after reads start failing.
+
+What happens after a program change:
+
+- **A symbol moved** (new access path): the tag follows it at once and keeps reading the right variable.
+- **A symbol is gone** (deleted or renamed): the tag gets bad quality - it is never read from whatever now has its old
+  access path.
+- **A symbol changed its kind of type** (for example Bool → Int, or a number → String): the tag gets bad quality
+  until its data type is corrected.
+- Each change is written once to the HubService log (**Diagnostics → Service Logs**), for example *symbol Tank_DB.Level
+  moved in the PLC program (access path 8A0E0005.A.3 → 8A0E0005.C.3)*.
+
+**Test Connection** shows how many symbols the PLC program has. In the driver's dialog, **Update Tag Addresses**
+reads the PLC program and stores the results in the tags: it adds the symbol to access-path-only addresses (older
+tags) and the current access path to symbols that moved. You are shown how many addresses change before anything is
+saved.
+
+!!! note
+    Arrays are read as a whole value and are not revalidated element by element. Keep **optimized block access** on;
+    absolute addresses (`DB1.DBW0`) belong to the classic Siemens S7 driver and are not protected by this.
 
 ## How tags are read
 
