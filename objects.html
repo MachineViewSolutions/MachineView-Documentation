@@ -307,12 +307,15 @@ unless you set a color.</p>
 </tr>
 <tr>
 <td><strong>Pipe 1</strong> - <strong>Pipe 7</strong></td>
-<td>The older pipe drawings (straight, tee, cross, curve, elbow, 30° bends), also stretchable. Pipe 1 is added 28 high; the others with the same pipe thickness as Pipe 1, so they join up. Pipe fittings (elbows, tees, crosses, reducers) always fill their node, so they stay joined to straight pipes when Run mode spreads the screen to the window.</td>
+<td>The older pipe drawings (straight, tee, cross, curve, elbow, 30° bends), also stretchable. Pipe 1 is added 28 high; the others with the same pipe thickness as Pipe 1, so they join up. Pipe fittings (elbows, tees, crosses, reducers) always fill their node, so they stay joined to straight pipes at every screen size.</td>
 </tr>
 </tbody>
 </table>
-<p>Animated pipes have <strong>Flow color</strong>, <strong>Direction</strong>, <strong>Speed</strong>, <strong>Show flow</strong> and <strong>Run Animation</strong>: moving dashes show
-flow while the tag is not 0. Pipes snap together on drop (hold <kbd>Alt</kbd> to place freely), and <strong>Standard pipe size</strong>
+<p>Animated pipes have <strong>Flow color</strong>, <strong>Direction</strong>, <strong>Speed</strong> and <strong>Run Animation</strong>. The flow is the Run Animation: bind
+a tag to <strong>Run Animation</strong> in the Tags section and the dashes show and move while the tag is not 0; they are hidden
+while it is 0. With no tag, a ticked Run Animation shows the flow all the time. The designer shows the dashes (still)
+while Run Animation is ticked. The flow of straight pipes and belt conveyors keeps moving smoothly even while the
+browser is busy (for example redrawing a trend). Pipes snap together on drop (hold <kbd>Alt</kbd> to place freely), and <strong>Standard pipe size</strong>
 resets a pipe to the standard 32 px (small bore 16 px) thickness. In Run mode, pipes are placed on whole screen pixels,
 so pipe runs stay joined at every resolution.</p>
 <h2 id="recipe">Recipe</h2>
@@ -384,7 +387,7 @@ on the diagram), so one diagram can have several recipe areas. See <a href="reci
 </tr>
 <tr>
 <td><strong>KPI Widget</strong></td>
-<td>A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; follows the theme</td>
+<td>A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; white with dark text in every theme, like the other widgets (its colors can be changed)</td>
 </tr>
 </tbody>
 </table>
@@ -413,8 +416,10 @@ while dragging. <strong>Min</strong>, <strong>Max</strong>, <strong>Step</strong
 </tbody>
 </table>
 <h2 id="tanks">Tanks</h2>
-<p>Tanks 1–31 with <strong>Fill</strong> (0–100 %), <strong>Liquid color</strong>, <strong>Fill change time</strong> (how fast the level moves to a new value)
-and, on agitated tanks, <strong>Run Animation</strong>.</p>
+<p>Tanks 1–31 with <strong>Fill</strong> (0–100 %, the level shown in the designer), <strong>Liquid color</strong>, <strong>Fill change time</strong> (how fast
+the level moves to a new value) and, on agitated tanks, <strong>Run Animation</strong>. In Run mode the <strong>Fill</strong> tag drives the
+level: <strong>Level min</strong> (default 0) is shown as an empty tank and <strong>Level max</strong> (default 100) as a full one, so a tag in
+liters, feet or raw counts needs no scaling expression. Values outside the range show empty or full.</p>
 <h2 id="text">Text</h2>
 <table>
 <thead>

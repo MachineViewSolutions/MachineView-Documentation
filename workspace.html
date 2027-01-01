@@ -161,11 +161,13 @@ A check mark shows the panels that are open. Choose one to open it or bring it t
 </table>
 <h3 id="theme">Theme</h3>
 <p><strong>Light</strong> or <strong>Dark</strong>. The choice is kept in the browser and applies to the designer, the runtime and the sign-in
-pages.</p>
+pages. In Light, the menu bar takes the status bar's blue (the theme's primary color) with white text.</p>
 <p><strong>Customize Colors...</strong> changes the colors of each theme, for every browser and Run screen: pick a <strong>Palette</strong> (for
 example <em>Bright white</em> or <em>Soft gray</em> for Light, <em>Black (OLED)</em>, <em>Slate</em> or <em>Control room</em> for Dark), then override
 single colors: <strong>Background</strong>, <strong>Page background</strong>, <strong>Text</strong>, <strong>Accent</strong> (buttons, selections, links; with ready-made
 swatches) and <strong>Borders</strong>. Empty colors keep the palette's, or the theme's own. <strong>Back to standard</strong> clears everything.
+Light's <strong>Standard</strong> palette is a light gray (a little darker than <em>Soft gray</em>), so white fields, grids and nodes stand
+out; choose <em>Bright white</em> for an all-white page.
 The settings are saved in <code>C:\MachineView\Themes\ThemeColors.json</code>, which can also be edited by hand (colors as
 <code>#rrggbb</code>). Any further CSS can go in <code>C:\MachineView\Themes\Custom.css</code>; it is added after the theme. Open Run
 screens take a change when they are reloaded. Diagrams keep their own colors. Texts with no color of their own follow the theme (black in Light, white in
@@ -275,8 +277,9 @@ open.</p>
 </tr>
 </tbody>
 </table>
-<p>Show Grid and Snap to Grid apply to every open diagram and last until the browser tab is closed. They are not saved
-with the diagram. Lock is saved with the node.</p>
+<p>Show Grid and Snap to Grid apply to every open diagram (or, with a report's tab active, every open report) and last
+until the browser tab is closed. Snap to Grid starts on for reports and off for diagrams. They are not saved with the
+diagram. Lock is saved with the node.</p>
 <h2 id="properties-window">Properties window</h2>
 <p>The Properties window shows the settings of whatever is selected:</p>
 <ul>
@@ -358,12 +361,20 @@ Double-click a node to open the same properties in a dialog.</p>
 <td>Move the selected nodes 1 px (with <kbd>Shift</kbd>: 10 px)</td>
 </tr>
 <tr>
+<td><kbd>Ctrl</kbd>+arrow keys</td>
+<td>Pointer on a resize handle: move that handle's sides 1 px (10 px with <kbd>Shift</kbd>), resizing the node. Anywhere else: move the selected nodes</td>
+</tr>
+<tr>
 <td><kbd>Shift</kbd>+drag on empty space</td>
 <td>Selection box, also in Pan Mode</td>
 </tr>
 <tr>
 <td><kbd>Shift</kbd>+drag a corner handle</td>
 <td>Resize and keep the proportions</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+drag a corner handle</td>
+<td>Resize one side only: sideways keeps the height, up or down keeps the width</td>
 </tr>
 <tr>
 <td><kbd>Alt</kbd> while dropping a pipe</td>

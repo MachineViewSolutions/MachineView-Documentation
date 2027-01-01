@@ -26,8 +26,10 @@ load and the connection to the server opens. It appears only when loading takes 
 | Overlay (top right) | **Home** (back to the Main screen), on screens other than the Main one |
 | Status bar | The server connection |
 
-The screen scales to any window size and keeps its proportions. The layout spreads across wider screens. Resizing
-the window, or going full screen, re-fits the screen.
+The screen scales to any window size as one piece (positions, drawings and text together), so it looks as designed. When the window's shape differs
+from the diagram's, the diagram's **Run mode scaling** setting either keeps the proportions (centered, the background
+color beside it) or stretches the screen to fill the window (see [Choosing a size](diagrams.html#choosing-a-size)).
+Resizing the window, or going full screen, re-fits the screen.
 
 ## Viewing and operating
 

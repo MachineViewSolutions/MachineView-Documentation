@@ -140,10 +140,13 @@ Faceplates display values. For operator setpoint entry, add a Numeric Input or S
 | **Tee**, **Branch** | Tee (branch and inlet), cross, lateral, wye |
 | **Pipe End**, **Reducer**, **Return** | Flange, blind flange, cap; concentric, eccentric; U and bridge returns |
 | **Check Valve / Y Strainer**, **Inline Fitting** | Coupling, expansion joint, flange pair, sight glass, union |
-| **Pipe 1** - **Pipe 7** | The older pipe drawings (straight, tee, cross, curve, elbow, 30° bends), also stretchable. Pipe 1 is added 28 high; the others with the same pipe thickness as Pipe 1, so they join up. Pipe fittings (elbows, tees, crosses, reducers) always fill their node, so they stay joined to straight pipes when Run mode spreads the screen to the window. |
+| **Pipe 1** - **Pipe 7** | The older pipe drawings (straight, tee, cross, curve, elbow, 30° bends), also stretchable. Pipe 1 is added 28 high; the others with the same pipe thickness as Pipe 1, so they join up. Pipe fittings (elbows, tees, crosses, reducers) always fill their node, so they stay joined to straight pipes at every screen size. |
 
-Animated pipes have **Flow color**, **Direction**, **Speed**, **Show flow** and **Run Animation**: moving dashes show
-flow while the tag is not 0. Pipes snap together on drop (hold <kbd>Alt</kbd> to place freely), and **Standard pipe size**
+Animated pipes have **Flow color**, **Direction**, **Speed** and **Run Animation**. The flow is the Run Animation: bind
+a tag to **Run Animation** in the Tags section and the dashes show and move while the tag is not 0; they are hidden
+while it is 0. With no tag, a ticked Run Animation shows the flow all the time. The designer shows the dashes (still)
+while Run Animation is ticked. The flow of straight pipes and belt conveyors keeps moving smoothly even while the
+browser is busy (for example redrawing a trend). Pipes snap together on drop (hold <kbd>Alt</kbd> to place freely), and **Standard pipe size**
 resets a pipe to the standard 32 px (small bore 16 px) thickness. In Run mode, pipes are placed on whole screen pixels,
 so pipe runs stay joined at every resolution.
 
@@ -172,7 +175,7 @@ Trends over logged history, for screens and for [reports](reports.html):
 | **Column Trend** | Average per interval, as columns |
 | **Stock Trend** | Open / high / low / close per interval (candlesticks) |
 | **Pie Chart** | A slice per tag: current values, or average / minimum / maximum / last logged value over the hours back |
-| **KPI Widget** | A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; follows the theme |
+| **KPI Widget** | A key figure: metric, trend, sparkline, progress, gauge, or several tags as bars, donut, breakdown or status list; white with dark text in every theme, like the other widgets (its colors can be changed) |
 
 Each trend and chart lists its tags with a color per tag, and has a check box per tag in Run mode, a right-click
 **Properties...** (this screen only) and **Export to CSV...**. Without data, a sample curve marked *sample* is shown in the designer. See [Historical data and trends](historical.html).
@@ -191,8 +194,10 @@ while dragging. **Min**, **Max**, **Step**, **Decimals**, **Title**, **Units** a
 
 ## Tanks
 
-Tanks 1–31 with **Fill** (0–100 %), **Liquid color**, **Fill change time** (how fast the level moves to a new value)
-and, on agitated tanks, **Run Animation**.
+Tanks 1–31 with **Fill** (0–100 %, the level shown in the designer), **Liquid color**, **Fill change time** (how fast
+the level moves to a new value) and, on agitated tanks, **Run Animation**. In Run mode the **Fill** tag drives the
+level: **Level min** (default 0) is shown as an empty tank and **Level max** (default 100) as a full one, so a tag in
+liters, feet or raw counts needs no scaling expression. Values outside the range show empty or full.
 
 ## Text
 

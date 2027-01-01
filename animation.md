@@ -29,7 +29,7 @@ tag's name. Remove a tag with its delete button; its animations go with it.
 |---|---|---|
 | **Run Animation** | Symbols with moving parts: fans, pumps, blowers, motors, agitators, mixers, conveyors, animated pipes | Runs while the tag is not 0. |
 | **Color** | Symbols with state colors: blowers, boilers, conveyors, fans, indicators, motors, pumps, valves, mixers, mining and industrial symbols; ISA symbols; pushbuttons; the Button | Recolors the object by the tag's value (see [Color and states](#color-and-states)). ISA symbols use an active line color while the tag is not 0. |
-| **Fill** | Tanks, mixers, reactors | Fill level from 0 to 100 % |
+| **Fill** | Tanks, mixers, reactors | Fill level: **Level min** (default 0) = empty, **Level max** (default 100) = full |
 | **Visibility** | Almost every object | Shows the object only while the tag equals **Visible value** |
 | **On Press** / **On Release** | Every object except Navigation Buttons | Writes to the tag when the object is pressed / released (see [Touch actions](#touch-actions)) |
 | **Mode** | Buttons and pushbuttons | Momentary or Maintained write (see [Buttons](objects.html#buttons)) |

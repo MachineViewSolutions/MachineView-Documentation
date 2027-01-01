@@ -41,9 +41,19 @@ reset button) uses the project's color, or the theme's when the project has none
 ### Choosing a size
 
 Design every full diagram at the resolution of your most common operator monitor, for example 1920 × 1080. In Run
-mode, the diagram is scaled to fit the window and keeps its proportions. On a wider screen, the layout is also spread
-across the extra width, so pipes and conveyors stay joined. Popups keep their size, and are scaled down only when the
-window is too small for them.
+mode the whole screen is scaled to the window as one piece: a 1920 × 1080 diagram on a 2560 × 1440 monitor is drawn
+4/3 larger - positions, sizes, drawings, text and borders together - so it looks exactly as it does in the designer.
+When the window changes size (or goes full screen) the screen is scaled again.
+
+The window is rarely exactly the diagram's shape (the menu bar takes some height, monitors differ). **Run mode
+scaling** in the diagram's Properties decides what happens then:
+
+| Setting | Run mode |
+|---|---|
+| **Keep proportions** (default) | Everything is scaled evenly and looks exactly as designed. The screen is centered; the space beside it (or above and below) takes the diagram's background color. |
+| **Stretch to fill** | The screen reaches every edge of the window. Everything, drawings and text included, is stretched a little across or down, and still joins up as designed. |
+
+Popups keep their size, and are scaled down only when the window is too small for them.
 
 ## The Diagrams list
 
@@ -78,12 +88,17 @@ Anything outside the page is not shown in Run mode.
 
 - Drag a selected node to move it. Several selected nodes move together.
 - Or press the **arrow keys**: the selection moves 1 px per press, 10 px with <kbd>Shift</kbd>. Locked nodes do not move.
-- Drag a corner or edge handle to resize. Hold <kbd>Shift</kbd> to keep the proportions.
+  <kbd>Ctrl</kbd>+arrow does the same, unless the pointer is on a resize handle (below).
+- Drag a corner handle to resize. Hold <kbd>Shift</kbd> to keep the proportions. Hold <kbd>Ctrl</kbd> to change one
+  side only: dragged sideways the node keeps its height, dragged up or down it keeps its width.
+- With the pointer on a corner handle, <kbd>Ctrl</kbd>+arrow moves that handle's sides 1 px (10 px with
+  <kbd>Shift</kbd>). On a right-hand handle <kbd>Ctrl</kbd>+<kbd>→</kbd> makes the node wider to the right; on a
+  left-hand handle it makes it narrower from the left. The opposite sides stay where they are.
 - Drag the round handle above the node to rotate it. Trends and alarm banners cannot be rotated.
 - Type exact values in **X**, **Y**, **Width**, **Height** and **Rotation** in Properties. The status bar shows them
   while you drag.
 - The grid is shown by default (**Show Grid** in the toolbar hides it). With **Snap to Grid** on, dropped nodes land
-  on the 20 px grid.
+  on the 20 px grid. Reports snap to the grid by default; diagrams do not.
 
 ### Pipes snap together
 

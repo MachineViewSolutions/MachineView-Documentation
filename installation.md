@@ -22,13 +22,22 @@ A MachineView package is a folder (or a `.zip` for Windows, a `.tar.gz` for Linu
 | `MachineView.Installer.exe` (Windows) / `MachineView.Installer` (Linux) | The installer |
 | `payload\` | The programs (Hub, Server, Alarms, Historical, AI), the help, the license agreement, the release notes and (optionally) AI model files |
 
-Use the package for the computer's platform: `win-x64`, `linux-x64` or `linux-arm64`.
+Use the package for the computer's platform: `win-x64`, `linux-x64` or `linux-arm64`. The installer itself detects
+whether it runs on Windows or Linux and installs the way that system needs (Windows services, the registry and Windows
+Firewall; or systemd units, the `machineview` user and firewalld / ufw). Each package carries the installer built for its
+platform, because a program built for Windows cannot start on Linux and the other way round; a package for the wrong
+platform (or processor) is refused before anything is changed.
 
 ## Installing
 
 **Windows**: unzip the package, then double-click `MachineView.Installer.exe` (or run it from an administrator
 command prompt). **Linux**: `tar -xzf MachineView-<version>-linux-x64.tar.gz`, then
 `sudo ./MachineView-<version>-linux-x64/MachineView.Installer`.
+
+While it works, the installer prints everything it does, like a Linux installation: each step, every system command
+(`sc`, `netsh`, `systemctl`, `useradd` ...) with its output as it comes, every folder created and every file copied
+or written. Checks that print a lot show their first lines only. Add `--brief` to see only the steps. Everything is
+also written to the installer log (`C:\ProgramData\MachineView\installer.log`, `/etc/machineview/installer.log`).
 
 The installer starts with the MachineView logo and name drawn in characters (smaller in a narrow window, one plain
 line when its output goes to a file), then the system, the package and what is installed already. It asks, in order
@@ -113,6 +122,7 @@ MachineView.Installer --install --accept-license --yes --pfx D:\certs\scada.pfx 
 MachineView.Installer --upgrade --yes
 MachineView.Installer --remove --yes            (keeps the data; add --delete-data to delete it)
 MachineView.Installer --install --dry-run       (shows every command and file; changes nothing)
+MachineView.Installer --install --brief         (only the steps on screen; the details still go to the log)
 ```
 
 `--help` lists them all. Exit code 0 = done, 1 = failed, 2 = cancelled or not accepted, 77 = not an

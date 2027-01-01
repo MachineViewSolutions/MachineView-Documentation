@@ -64,11 +64,19 @@ servers) and over SSH or Remote Desktop.</p>
 </tr>
 </tbody>
 </table>
-<p>Use the package for the computer's platform: <code>win-x64</code>, <code>linux-x64</code> or <code>linux-arm64</code>.</p>
+<p>Use the package for the computer's platform: <code>win-x64</code>, <code>linux-x64</code> or <code>linux-arm64</code>. The installer itself detects
+whether it runs on Windows or Linux and installs the way that system needs (Windows services, the registry and Windows
+Firewall; or systemd units, the <code>machineview</code> user and firewalld / ufw). Each package carries the installer built for its
+platform, because a program built for Windows cannot start on Linux and the other way round; a package for the wrong
+platform (or processor) is refused before anything is changed.</p>
 <h2 id="installing">Installing</h2>
 <p><strong>Windows</strong>: unzip the package, then double-click <code>MachineView.Installer.exe</code> (or run it from an administrator
 command prompt). <strong>Linux</strong>: <code>tar -xzf MachineView-&lt;version&gt;-linux-x64.tar.gz</code>, then
 <code>sudo ./MachineView-&lt;version&gt;-linux-x64/MachineView.Installer</code>.</p>
+<p>While it works, the installer prints everything it does, like a Linux installation: each step, every system command
+(<code>sc</code>, <code>netsh</code>, <code>systemctl</code>, <code>useradd</code> ...) with its output as it comes, every folder created and every file copied
+or written. Checks that print a lot show their first lines only. Add <code>--brief</code> to see only the steps. Everything is
+also written to the installer log (<code>C:\ProgramData\MachineView\installer.log</code>, <code>/etc/machineview/installer.log</code>).</p>
 <p>The installer starts with the MachineView logo and name drawn in characters (smaller in a narrow window, one plain
 line when its output goes to a file), then the system, the package and what is installed already. It asks, in order
 (press Enter to keep the value shown):</p>
@@ -222,6 +230,7 @@ MachineView.Installer --install --accept-license --yes --pfx D:\certs\scada.pfx 
 MachineView.Installer --upgrade --yes
 MachineView.Installer --remove --yes            (keeps the data; add --delete-data to delete it)
 MachineView.Installer --install --dry-run       (shows every command and file; changes nothing)
+MachineView.Installer --install --brief         (only the steps on screen; the details still go to the log)
 </code></pre>
 <p><code>--help</code> lists them all. Exit code 0 = done, 1 = failed, 2 = cancelled or not accepted, 77 = not an
 administrator.</p>

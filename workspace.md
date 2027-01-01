@@ -73,12 +73,14 @@ A check mark shows the panels that are open. Choose one to open it or bring it t
 ### Theme
 
 **Light** or **Dark**. The choice is kept in the browser and applies to the designer, the runtime and the sign-in
-pages.
+pages. In Light, the menu bar takes the status bar's blue (the theme's primary color) with white text.
 
 **Customize Colors...** changes the colors of each theme, for every browser and Run screen: pick a **Palette** (for
 example *Bright white* or *Soft gray* for Light, *Black (OLED)*, *Slate* or *Control room* for Dark), then override
 single colors: **Background**, **Page background**, **Text**, **Accent** (buttons, selections, links; with ready-made
 swatches) and **Borders**. Empty colors keep the palette's, or the theme's own. **Back to standard** clears everything.
+Light's **Standard** palette is a light gray (a little darker than *Soft gray*), so white fields, grids and nodes stand
+out; choose *Bright white* for an all-white page.
 The settings are saved in `C:\MachineView\Themes\ThemeColors.json`, which can also be edited by hand (colors as
 `#rrggbb`). Any further CSS can go in `C:\MachineView\Themes\Custom.css`; it is added after the theme. Open Run
 screens take a change when they are reloaded. Diagrams keep their own colors. Texts with no color of their own follow the theme (black in Light, white in
@@ -123,8 +125,9 @@ open.
 | **Snap to Grid** | Dropped nodes land on the grid. |
 | **Lock** / **Unlock** | Locks the selected nodes so they cannot be moved, resized, rotated or deleted. |
 
-Show Grid and Snap to Grid apply to every open diagram and last until the browser tab is closed. They are not saved
-with the diagram. Lock is saved with the node.
+Show Grid and Snap to Grid apply to every open diagram (or, with a report's tab active, every open report) and last
+until the browser tab is closed. Snap to Grid starts on for reports and off for diagrams. They are not saved with the
+diagram. Lock is saved with the node.
 
 ## Properties window
 
@@ -162,8 +165,10 @@ Double-click a node to open the same properties in a dialog.
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> | Copy / paste the selected nodes. Each paste lands 20 px further down and right; you can paste into another open diagram. |
 | <kbd>Delete</kbd> | Delete the selected nodes |
 | Arrow keys | Move the selected nodes 1 px (with <kbd>Shift</kbd>: 10 px) |
+| <kbd>Ctrl</kbd>+arrow keys | Pointer on a resize handle: move that handle's sides 1 px (10 px with <kbd>Shift</kbd>), resizing the node. Anywhere else: move the selected nodes |
 | <kbd>Shift</kbd>+drag on empty space | Selection box, also in Pan Mode |
 | <kbd>Shift</kbd>+drag a corner handle | Resize and keep the proportions |
+| <kbd>Ctrl</kbd>+drag a corner handle | Resize one side only: sideways keeps the height, up or down keeps the width |
 | <kbd>Alt</kbd> while dropping a pipe | Place it without snapping to other pipes |
 | <kbd>Esc</kbd> | Cancel a Toolbox item picked for drawing |
 | Mouse wheel | Zoom at the pointer |
